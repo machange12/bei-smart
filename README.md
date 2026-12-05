@@ -11,16 +11,16 @@ _Scan to open the app on your phone._
 ## Live numbers
 
 <!-- stats:start -->
-_Updated automatically by the monthly refresh on 2026-11-15._
+_Updated automatically by the monthly refresh on 2026-12-05._
 
 | | |
 |---|---|
 | Forecast series served | 283 (262 with data under 6 months old) |
-| Markets / commodities | 84 / 23 |
+| Markets / commodities | 83 / 22 |
 | Regions covered | 8 of 8 |
 | Median forecast error (12-month holdout) | 8.4% |
-| Models serving | Chronos 169, blend of 2 models 114 |
-| Price alerts | 35 spikes, 8 crashes across 790 monitored series |
+| Models serving | Chronos 171, blend of 2 models 112 |
+| Price alerts | 36 spikes, 7 crashes across 790 monitored series |
 | Prices observed up to | October 2026 |
 <!-- stats:end -->
 

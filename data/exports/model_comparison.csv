@@ -1,298 +1,298 @@
 commodity,market,pricetype,chronos_mape,lgbm_mape,selected,final_mape,prophet_mape,sarima_mape
-Beans (dry),Nakuru,Retail,4.85,5.2,chronos,4.85,,
-Beans (mixed),Ahero,Retail,3.45,7.17,chronos,3.45,,
-Beans (mixed),Bomet,Retail,12.16,9.95,ensemble,12.01,18.52,11.81
-Beans (mixed),Butere,Retail,20.91,9.95,ensemble,15.18,24.32,7.8
-Beans (mixed),Eldoret,Retail,10.77,13.17,chronos,10.77,,
-Beans (mixed),Embu-Mbeere,Retail,5.09,9.81,ensemble,10.29,6.48,10.8
-Beans (mixed),Gakoromere,Retail,5.12,9.63,ensemble,4.68,4.5,9.87
-Beans (mixed),Gatundu,Retail,2.28,5.73,ensemble,2.45,4.16,11.87
-Beans (mixed),Githurai,Retail,12.08,18.58,ensemble,13.28,11.1,15.38
-Beans (mixed),Hola,Retail,14.67,12.35,chronos,14.67,,
-Beans (mixed),Iciara,Retail,11.39,10.59,chronos,11.39,,
-Beans (mixed),Kajiado,Retail,25.77,31.05,chronos,25.77,,
-Beans (mixed),Kakamega,Retail,22.76,20.71,ensemble,32.73,55.22,41.46
-Beans (mixed),Kalundu,Retail,1.96,4.42,ensemble,1.95,15.46,3.54
-Beans (mixed),Kapsabet,Retail,5.31,6.9,ensemble,4.58,16.15,7.02
-Beans (mixed),Karatina,Retail,6.81,7.08,ensemble,6.26,8.74,9.44
-Beans (mixed),Kerugoya,Retail,8.75,20.23,ensemble,12.4,15.71,17.73
-Beans (mixed),Kerugoya,Wholesale,33.26,17.19,chronos,33.26,,
-Beans (mixed),Kiambu,Retail,4.77,2.88,chronos,4.77,,
-Beans (mixed),Kianjai,Retail,7.07,12.19,ensemble,9.3,16.82,13.34
-Beans (mixed),Kibuye,Retail,5.44,4.03,chronos,5.44,,
-Beans (mixed),Kilifi,Retail,5.86,5.16,ensemble,5.14,13.67,9.0
-Beans (mixed),Kimulot,Retail,7.99,7.99,ensemble,7.08,10.49,7.91
-Beans (mixed),Kipkaren,Retail,12.43,13.17,ensemble,14.52,15.44,18.56
-Beans (mixed),Kiritiri,Retail,16.05,10.16,chronos,16.05,,
-Beans (mixed),Kisumu,Wholesale,8.65,11.03,chronos,8.65,,
-Beans (mixed),Kitale,Retail,6.71,12.04,ensemble,8.12,13.35,10.88
-Beans (mixed),Kitale Municipality,Retail,20.72,23.84,chronos,20.72,,
-Beans (mixed),Kitale Municipality,Wholesale,24.82,39.66,chronos,24.82,,
-Beans (mixed),Kitui,Retail,2.46,5.28,ensemble,3.22,20.74,4.0
-Beans (mixed),Kongowea,Retail,11.1,8.26,ensemble,10.06,34.92,7.43
-Beans (mixed),Kutus,Retail,1.86,14.42,ensemble,5.17,3.52,5.49
-Beans (mixed),Lamu,Retail,2.62,7.56,ensemble,2.03,3.59,3.07
-Beans (mixed),Majengo,Retail,9.41,3.03,ensemble,7.58,31.5,6.14
-Beans (mixed),Makueni,Retail,4.19,6.17,ensemble,4.27,5.87,3.83
-Beans (mixed),Marsabit,Retail,2.87,6.74,ensemble,3.66,13.05,3.82
-Beans (mixed),Maua,Retail,6.08,31.7,chronos,6.08,,
-Beans (mixed),Mbale,Retail,2.99,4.38,chronos,2.99,,
-Beans (mixed),Meru,Retail,23.79,15.61,ensemble,22.92,22.08,20.92
-Beans (mixed),Migori,Retail,3.5,8.58,chronos,3.5,,
-Beans (mixed),Mulot,Retail,11.42,4.27,ensemble,14.68,18.69,7.28
-Beans (mixed),Mumias,Retail,9.19,9.0,ensemble,8.96,12.38,7.86
-Beans (mixed),Nairobi,Wholesale,5.58,5.19,chronos,5.58,,
-Beans (mixed),Nanyuki,Retail,8.3,10.22,chronos,8.3,,
-Beans (mixed),Nyeri,Retail,8.91,11.06,ensemble,8.01,8.5,8.02
-Beans (mixed),Nyeri-Kieni,Retail,11.42,20.11,ensemble,17.35,10.14,24.2
-Beans (mixed),Runyenjes,Retail,12.25,7.83,ensemble,10.69,18.41,16.26
-Beans (mixed),Siakago,Retail,9.69,5.9,chronos,9.69,,
-Beans (mixed),Sotik,Retail,7.1,4.55,ensemble,7.17,7.55,13.88
-Beans (mixed),Taita Taveta,Retail,6.45,6.08,ensemble,5.71,14.32,5.33
-Beans (mixed),Thika,Retail,2.55,4.72,ensemble,2.8,3.96,13.28
-Beans (mixed),Turbo,Retail,14.58,12.59,ensemble,13.58,9.77,14.28
-Beans (mixed),Wote,Retail,3.18,6.43,ensemble,5.12,4.53,8.59
-Beans (rosecoco),Eldoret,Wholesale,17.18,21.23,ensemble,18.04,19.57,18.59
-Beans (rosecoco),Kisumu,Wholesale,8.42,11.57,ensemble,9.29,15.97,10.09
-Beans (rosecoco),Mombasa,Wholesale,34.3,34.36,ensemble,31.9,36.97,29.25
-Beans (rosecoco),Nairobi,Wholesale,1.84,5.92,ensemble,2.62,31.62,6.66
-Beans (yellow),Kisumu,Wholesale,4.1,10.1,chronos,4.1,,
-Beans (yellow),Nairobi,Wholesale,9.63,18.66,chronos,9.63,,
-Beans (yellow-green),Ahero,Retail,4.32,5.35,chronos,4.32,,
-Beans (yellow-green),Ahero,Wholesale,2.92,10.8,chronos,2.92,,
-Beans (yellow-green),Kagio,Retail,8.44,8.4,chronos,8.44,,
-Beans (yellow-green),Kagio,Wholesale,16.63,35.31,chronos,16.63,,
-Beans (yellow-green),Kangeta,Retail,8.24,25.72,chronos,8.24,,
-Beans (yellow-green),Kangeta,Wholesale,9.14,19.24,chronos,9.14,,
-Beans (yellow-green),Katito,Retail,6.03,10.88,chronos,6.03,,
-Beans (yellow-green),Katito,Wholesale,4.72,7.06,chronos,4.72,,
-Beans (yellow-green),Kerugoya,Wholesale,4.08,3.97,chronos,4.08,,
-Beans (yellow-green),Kibuye,Retail,4.65,6.39,chronos,4.65,,
-Beans (yellow-green),Kisasi,Retail,8.73,18.31,chronos,8.73,,
-Beans (yellow-green),Kisasi,Wholesale,9.21,21.19,chronos,9.21,,
-Beans (yellow-green),Kitale Municipality,Retail,38.18,49.0,chronos,38.18,,
-Beans (yellow-green),Kitale Municipality,Wholesale,47.78,63.96,chronos,47.78,,
-Beans (yellow-green),Kutus,Retail,14.47,22.65,chronos,14.47,,
-Beans (yellow-green),Kutus,Wholesale,20.39,24.94,chronos,20.39,,
-Beans (yellow-green),Makutano Kirinyaga,Retail,12.98,23.36,chronos,12.98,,
-Beans (yellow-green),Makutano Kirinyaga,Wholesale,12.85,28.43,chronos,12.85,,
-Beans (yellow-green),Maua,Retail,7.77,16.91,chronos,7.77,,
-Beans (yellow-green),Maua,Wholesale,12.76,20.91,chronos,12.76,,
-Beans (yellow-green),Muhoroni,Retail,13.16,14.89,chronos,13.16,,
-Beans (yellow-green),Muhoroni,Wholesale,10.45,10.83,chronos,10.45,,
-Beans (yellow-green),Ngurubani,Retail,8.43,11.92,chronos,8.43,,
-Beans (yellow-green),Ngurubani,Wholesale,5.12,20.91,chronos,5.12,,
-Beans (yellow-green),Nkubu,Retail,8.87,22.54,chronos,8.87,,
-Beans (yellow-green),Nkubu,Wholesale,10.64,28.0,chronos,10.64,,
-Beans red haricot (wairimu),Ahero,Retail,6.1,7.63,chronos,6.1,,
-Beans red haricot (wairimu),Ahero,Wholesale,6.82,11.0,chronos,6.82,,
-Beans red haricot (wairimu),Kitale Municipality,Retail,8.94,15.25,chronos,8.94,,
-Beans red haricot (wairimu),Kitale Municipality,Wholesale,13.69,23.49,chronos,13.69,,
-Beans red haricot (wairimu),Kutus,Retail,17.76,25.77,chronos,17.76,,
-Beans red haricot (wairimu),Kutus,Wholesale,17.02,35.97,chronos,17.02,,
-Beans red haricot (wairimu),Ngurubani,Retail,9.87,12.68,chronos,9.87,,
-Beans red haricot (wairimu),Ngurubani,Wholesale,4.01,13.69,chronos,4.01,,
-Beans red haricot (wairimu),Nkubu,Retail,13.81,5.71,chronos,13.81,,
-Beans red haricot (wairimu),Nkubu,Wholesale,15.87,5.48,chronos,15.87,,
-Beans rosecoco,Ahero,Retail,8.85,11.06,chronos,8.85,,
-Beans rosecoco,Ahero,Wholesale,8.31,11.19,chronos,8.31,,
-Beans rosecoco,Kibuye,Retail,3.17,7.68,chronos,3.17,,
-Beans rosecoco,Nkubu,Retail,9.88,21.57,chronos,9.88,,
-Beans rosecoco,Nkubu,Wholesale,16.29,11.34,chronos,16.29,,
-Bread,Nairobi,Retail,1.67,1.21,ensemble,1.17,5.35,1.36
-Finger millet,Ahero,Retail,6.36,6.69,chronos,6.36,,
-Finger millet,Ahero,Wholesale,9.67,11.37,chronos,9.67,,
-Finger millet,Katito,Retail,5.12,5.95,chronos,5.12,,
-Finger millet,Katito,Wholesale,5.41,9.22,chronos,5.41,,
-Finger millet,Kibuye,Retail,3.04,13.82,chronos,3.04,,
-Finger millet,Kitale Municipality,Retail,14.33,11.89,chronos,14.33,,
-Finger millet,Kitale Municipality,Wholesale,12.8,12.38,chronos,12.8,,
-Finger millet,Maua,Retail,11.86,10.9,chronos,11.86,,
-Finger millet,Maua,Wholesale,10.91,10.27,chronos,10.91,,
-Finger millet,Nkubu,Retail,9.56,10.99,chronos,9.56,,
-Finger millet,Nkubu,Wholesale,10.14,10.01,chronos,10.14,,
-Goats,Baringo,Retail,3.86,3.36,ensemble,3.31,4.64,3.42
-Goats,Embu-Mbeere,Retail,6.71,5.9,ensemble,6.06,10.08,8.97
-Goats,Garissa,Retail,14.06,12.13,ensemble,13.09,15.04,10.24
-Goats,Isiolo,Retail,4.24,4.49,ensemble,3.61,6.53,4.12
-Goats,Kajiado,Retail,7.97,6.73,ensemble,5.07,4.57,4.32
-Goats,Kilifi,Retail,4.1,3.64,ensemble,4.47,5.81,5.43
-Goats,Kitui,Retail,8.55,7.4,ensemble,7.96,4.37,7.12
-Goats,Kwale,Retail,23.89,21.39,ensemble,24.54,32.9,26.47
-Goats,Laikipia,Retail,7.71,7.88,ensemble,6.79,5.7,5.91
-Goats,Lamu,Retail,6.56,6.18,ensemble,6.53,8.95,4.82
-Goats,Makueni,Retail,11.03,10.89,ensemble,8.62,6.05,7.61
-Goats,Mandera,Retail,32.7,44.62,ensemble,33.88,34.79,39.59
-Goats,Marsabit,Retail,4.68,6.06,ensemble,4.97,5.11,7.47
-Goats,Meru,Retail,27.79,30.87,ensemble,30.98,38.67,31.09
-Goats,Narok,Retail,6.38,6.17,ensemble,6.19,6.56,6.54
-Goats,Samburu,Retail,4.04,2.99,ensemble,2.35,3.16,2.86
-Goats,Taita Taveta,Retail,6.89,5.79,ensemble,7.92,4.75,9.38
-Goats,Tana River,Retail,6.79,6.44,ensemble,5.8,6.4,6.03
-Goats,Tharaka Nithi,Retail,14.24,11.24,ensemble,12.58,16.2,18.89
-Goats,Turkana,Retail,5.43,5.07,ensemble,5.4,6.55,5.23
-Goats,Wajir,Retail,18.59,18.11,ensemble,20.08,21.33,18.05
-Goats,West Pokot,Retail,6.14,7.25,ensemble,6.83,6.9,6.77
-Green maize,Kagio,Retail,13.03,11.79,chronos,13.03,,
-Green maize,Kagio,Wholesale,12.29,14.29,chronos,12.29,,
-Green maize,Kangeta,Retail,0.32,5.19,chronos,0.32,,
-Green maize,Kangeta,Wholesale,0.08,5.51,chronos,0.08,,
-Green maize,Kerugoya,Retail,13.95,15.54,chronos,13.95,,
-Green maize,Kinango,Retail,4.13,5.71,chronos,4.13,,
-Green maize,Kinango,Wholesale,4.75,13.41,chronos,4.75,,
-Green maize,Kutus,Retail,21.01,13.15,chronos,21.01,,
-Green maize,Kutus,Wholesale,30.26,21.72,chronos,30.26,,
-Green maize,Ngurubani,Retail,11.87,15.51,chronos,11.87,,
-Green maize,Ngurubani,Wholesale,12.23,19.94,chronos,12.23,,
-Ground nuts,Ahero,Retail,11.19,8.21,chronos,11.19,,
-Ground nuts,Ahero,Wholesale,10.7,9.9,chronos,10.7,,
-Ground nuts,Kerugoya,Retail,6.64,11.77,chronos,6.64,,
-Ground nuts,Kerugoya,Wholesale,7.15,7.53,chronos,7.15,,
-Ground nuts,Kibuye,Retail,8.04,4.96,chronos,8.04,,
-Ground nuts,Kitale Municipality,Retail,7.65,6.14,chronos,7.65,,
-Ground nuts,Kitale Municipality,Wholesale,4.7,8.26,chronos,4.7,,
-Maize,Ahero,Retail,5.03,4.02,chronos,5.03,,
-Maize,Ahero,Wholesale,9.98,13.15,chronos,9.98,,
-Maize,Baringo,Retail,10.74,17.19,ensemble,6.22,11.92,7.38
-Maize,Bomet,Retail,5.79,5.5,ensemble,3.59,7.8,15.82
-Maize,Busia,Retail,16.62,14.04,chronos,16.62,,
-Maize,Butere,Retail,5.68,9.26,ensemble,6.74,14.07,17.79
-Maize,Chuka,Retail,5.89,9.65,chronos,5.89,,
-Maize,Eldoret,Retail,20.33,22.55,ensemble,20.65,51.65,27.15
-Maize,Eldoret,Wholesale,14.0,15.4,ensemble,13.95,26.32,18.87
-Maize,Embu,Retail,13.31,13.4,ensemble,13.26,25.48,15.96
-Maize,Embu-Mbeere,Retail,14.43,10.75,ensemble,7.23,7.22,9.36
-Maize,Gakoromere,Retail,3.85,6.96,ensemble,4.37,27.52,4.47
-Maize,Gakoromone,Retail,6.28,11.0,chronos,6.28,,
-Maize,Gakoromone,Wholesale,7.27,7.12,chronos,7.27,,
-Maize,Garissa,Retail,1.02,10.83,ensemble,1.59,8.83,2.36
-Maize,Gatundu,Retail,6.38,13.34,chronos,6.38,,
-Maize,Githurai,Retail,22.54,4.99,ensemble,12.89,35.57,32.47
-Maize,Hola,Retail,8.88,10.93,ensemble,8.94,8.56,7.62
-Maize,Iciara,Retail,13.88,15.8,chronos,13.88,,
-Maize,Isiolo,Retail,10.66,17.69,ensemble,10.23,7.44,9.66
-Maize,Kagio,Retail,4.46,6.54,chronos,4.46,,
-Maize,Kagio,Wholesale,5.92,7.22,chronos,5.92,,
-Maize,Kajiado,Retail,8.49,14.67,ensemble,6.52,3.65,3.78
-Maize,Kakamega,Retail,12.95,13.02,chronos,12.95,,
-Maize,Kalundu,Retail,10.29,6.38,ensemble,7.69,7.15,5.8
-Maize,Kangemi,Wholesale,10.41,7.34,chronos,10.41,,
-Maize,Kangeta,Retail,14.77,8.88,chronos,14.77,,
-Maize,Kangeta,Wholesale,7.88,6.55,chronos,7.88,,
-Maize,Kapkwen,Retail,18.11,22.63,chronos,18.11,,
-Maize,Kapkwen,Wholesale,8.89,6.61,chronos,8.89,,
-Maize,Kapsabet,Retail,8.39,6.16,ensemble,6.15,11.34,8.64
-Maize,Karatina,Retail,4.68,3.81,ensemble,3.51,29.13,4.19
-Maize,Katito,Retail,17.05,11.37,chronos,17.05,,
-Maize,Katito,Wholesale,24.25,20.03,chronos,24.25,,
-Maize,Kerugoya,Retail,7.03,8.38,ensemble,6.48,10.22,7.99
-Maize,Kibuye,Retail,7.37,7.46,chronos,7.37,,
-Maize,Kibuye,Wholesale,9.35,11.36,chronos,9.35,,
-Maize,Kilifi,Retail,4.19,6.06,ensemble,5.51,12.57,7.01
-Maize,Kimulot,Retail,6.98,4.08,ensemble,4.55,7.39,5.59
-Maize,Kipkaren,Retail,15.49,17.95,ensemble,21.09,22.45,28.92
-Maize,Kiritiri,Retail,6.12,8.55,chronos,6.12,,
-Maize,Kisasi,Retail,13.79,12.18,chronos,13.79,,
-Maize,Kisasi,Wholesale,14.72,14.22,chronos,14.72,,
-Maize,Kisumu,Wholesale,10.39,12.14,ensemble,11.34,11.71,10.78
-Maize,Kitui,Retail,3.01,4.19,ensemble,5.6,8.49,7.66
-Maize,Kongowea,Retail,10.48,9.16,ensemble,10.06,12.43,9.77
-Maize,Kutus,Retail,11.14,9.78,ensemble,7.73,16.74,6.46
-Maize,Kutus,Wholesale,22.72,12.56,chronos,22.72,,
-Maize,Kwale,Retail,19.35,17.45,ensemble,20.81,21.37,22.27
-Maize,Laikipia,Retail,7.24,7.42,ensemble,6.84,14.93,6.58
-Maize,Lamu,Retail,1.78,4.65,ensemble,5.91,7.55,4.74
-Maize,Lodwar,Retail,20.74,12.77,ensemble,23.55,30.52,39.71
-Maize,Majengo,Retail,10.71,10.91,ensemble,7.33,36.52,8.61
-Maize,Makueni,Retail,12.34,3.1,ensemble,5.15,4.96,3.04
-Maize,Mandera,Retail,11.2,17.05,ensemble,6.1,11.84,6.44
-Maize,Marsabit,Retail,9.48,9.26,ensemble,7.11,12.53,5.76
-Maize,Maua,Retail,4.77,4.46,chronos,4.77,,
-Maize,Maua,Wholesale,4.91,8.17,chronos,4.91,,
-Maize,Mbale,Retail,10.12,9.48,chronos,10.12,,
-Maize,Meru,Retail,22.16,14.25,ensemble,11.53,8.76,21.25
-Maize,Migori,Retail,7.43,10.91,ensemble,8.43,9.05,27.57
-Maize,Mombasa,Wholesale,16.61,17.1,ensemble,15.67,25.14,15.52
-Maize,Muhoroni,Retail,33.5,27.44,chronos,33.5,,
-Maize,Muhoroni,Wholesale,23.23,12.79,chronos,23.23,,
-Maize,Mulot,Retail,7.75,9.48,ensemble,8.14,18.69,14.3
-Maize,Mumias,Retail,13.43,17.68,ensemble,13.97,19.04,24.68
-Maize,Nairobi,Wholesale,13.05,9.8,ensemble,11.13,35.05,23.69
-Maize,Nakuru,Retail,4.09,2.78,chronos,4.09,,
-Maize,Nanyuki,Retail,36.56,33.42,chronos,36.56,,
-Maize,Narok,Retail,8.12,11.78,ensemble,5.71,5.96,8.32
-Maize,Ngurubani,Retail,22.9,17.65,chronos,22.9,,
-Maize,Ngurubani,Wholesale,22.99,19.16,chronos,22.99,,
-Maize,Nkubu,Retail,4.3,4.38,chronos,4.3,,
-Maize,Nkubu,Wholesale,5.34,4.32,chronos,5.34,,
-Maize,Nyeri,Retail,3.6,5.34,ensemble,4.19,10.21,5.78
-Maize,Nyeri-Kieni,Retail,9.69,7.85,ensemble,8.65,13.14,6.44
-Maize,Runyenjes,Retail,6.5,8.08,chronos,6.5,,
-Maize,Samburu,Retail,5.02,5.08,ensemble,5.04,9.17,3.66
-Maize,Siakago,Retail,6.25,8.82,chronos,6.25,,
-Maize,Sotik,Retail,28.66,17.73,ensemble,22.06,12.61,22.9
-Maize,Taita Taveta,Retail,4.54,3.22,ensemble,2.48,10.87,3.44
-Maize,Tana River,Retail,4.72,5.51,ensemble,5.37,19.59,6.81
-Maize,Tharaka Nithi,Retail,11.03,6.51,ensemble,7.27,9.0,7.5
-Maize,Thika,Retail,13.02,7.31,ensemble,7.98,29.2,20.01
-Maize,Turbo,Retail,8.81,7.09,ensemble,7.14,19.94,23.22
-Maize,Turkana,Retail,5.88,14.15,ensemble,5.56,4.61,5.14
-Maize,Wajir,Retail,5.54,9.14,ensemble,5.76,15.61,8.0
-Maize,West Pokot,Retail,13.19,14.6,ensemble,9.54,13.44,8.71
-Maize flour,Ahero,Retail,3.82,4.72,chronos,3.82,,
-Maize flour,Ahero,Wholesale,4.79,5.14,chronos,4.79,,
-Maize flour,Nairobi Supermarkets,Retail,7.46,7.35,chronos,7.46,,
-Maize meal,Nairobi,Retail,5.25,10.85,ensemble,4.35,4.39,3.63
-Pearl rush millet,Kangeta,Retail,17.44,16.18,chronos,17.44,,
-Pearl rush millet,Kangeta,Wholesale,15.87,14.45,chronos,15.87,,
-Pearl rush millet,Kisasi,Retail,21.19,10.05,chronos,21.19,,
-Pearl rush millet,Kisasi,Wholesale,20.26,8.75,chronos,20.26,,
-Pearl rush millet,Kutus,Retail,25.91,23.84,chronos,25.91,,
-Pearl rush millet,Kutus,Wholesale,24.84,23.85,chronos,24.84,,
-Pearl rush millet,Maua,Retail,17.52,15.33,chronos,17.52,,
-Pearl rush millet,Maua,Wholesale,21.68,16.96,chronos,21.68,,
-Pearl rush millet,Nkubu,Retail,21.11,20.03,chronos,21.11,,
-Pearl rush millet,Nkubu,Wholesale,25.06,23.98,chronos,25.06,,
-Potatoes (Irish),Kitui,Wholesale,19.26,51.38,ensemble,21.94,24.35,25.84
-Potatoes (Irish),Nairobi,Wholesale,11.64,35.56,ensemble,35.91,52.54,36.33
-Rice,Ahero,Retail,6.95,5.4,chronos,6.95,,
-Rice,Ahero,Wholesale,10.31,4.71,chronos,10.31,,
-Rice,Kagio,Retail,8.38,10.01,chronos,8.38,,
-Rice,Kagio,Wholesale,11.74,24.72,chronos,11.74,,
-Rice,Kawangware,Retail,7.03,7.23,chronos,7.03,,
-Rice,Kibuye,Retail,7.0,11.74,chronos,7.0,,
-Rice,Kitale Municipality,Retail,11.92,10.19,chronos,11.92,,
-Rice,Kitale Municipality,Wholesale,18.93,12.9,chronos,18.93,,
-Rice,Kutus,Retail,13.31,10.57,chronos,13.31,,
-Rice,Kutus,Wholesale,14.76,11.51,chronos,14.76,,
-Rice,Ngurubani,Retail,2.01,2.38,chronos,2.01,,
-Rice,Ngurubani,Wholesale,2.28,2.83,chronos,2.28,,
-Sorghum,Ahero,Retail,11.99,7.43,chronos,11.99,,
-Sorghum,Ahero,Wholesale,11.49,10.85,chronos,11.49,,
-Sorghum,Eldoret,Wholesale,20.96,12.01,ensemble,12.04,21.1,12.06
-Sorghum,Kangeta,Retail,14.08,11.31,chronos,14.08,,
-Sorghum,Kangeta,Wholesale,10.85,10.97,chronos,10.85,,
-Sorghum,Katito,Retail,9.8,15.49,chronos,9.8,,
-Sorghum,Katito,Wholesale,18.51,16.67,chronos,18.51,,
-Sorghum,Kibuye,Retail,7.77,4.48,chronos,7.77,,
-Sorghum,Kisasi,Retail,16.06,11.87,chronos,16.06,,
-Sorghum,Kisasi,Wholesale,14.42,12.2,chronos,14.42,,
-Sorghum,Kisumu,Wholesale,10.34,10.24,ensemble,11.37,15.93,13.28
-Sorghum,Kitale Municipality,Retail,6.41,8.01,chronos,6.41,,
-Sorghum,Kitale Municipality,Wholesale,12.35,14.59,chronos,12.35,,
-Sorghum,Kutus,Retail,15.37,13.51,chronos,15.37,,
-Sorghum,Kutus,Wholesale,14.36,11.53,chronos,14.36,,
-Sorghum,Maua,Retail,19.1,13.21,chronos,19.1,,
-Sorghum,Maua,Wholesale,20.91,14.94,chronos,20.91,,
-Sorghum,Muhoroni,Retail,7.39,6.96,chronos,7.39,,
-Sorghum,Muhoroni,Wholesale,9.68,6.75,chronos,9.68,,
-Sorghum,Nairobi,Wholesale,10.26,14.18,ensemble,9.42,9.32,8.59
-Tea (Mombasa),Composite,Export,7.58,7.47,ensemble,6.71,5.68,8.69
-Wheat,Kibuye,Retail,6.52,23.2,chronos,6.52,,
-Wheat,Maua,Retail,2.93,0.85,chronos,2.93,,
-Wheat,Maua,Wholesale,9.96,10.11,chronos,9.96,,
-Wheat flour,Nairobi Supermarkets,Retail,1.79,3.16,chronos,1.79,,
-White sorghum,Maua,Retail,16.56,11.62,chronos,16.56,,
-White sorghum,Maua,Wholesale,18.36,12.04,chronos,18.36,,
-White sorghum,Nkubu,Retail,14.12,8.91,chronos,14.12,,
-White sorghum,Nkubu,Wholesale,9.39,8.98,chronos,9.39,,
+Beans (dry),Nakuru,Retail,4.85,5.25,chronos,4.85,,
+Beans (mixed),Ahero,Retail,3.45,7.08,chronos,3.45,,
+Beans (mixed),Bomet,Retail,12.16,10.0,ensemble,12.01,18.52,11.81
+Beans (mixed),Butere,Retail,20.91,10.76,ensemble,15.18,24.32,7.8
+Beans (mixed),Eldoret,Retail,10.77,13.27,chronos,10.77,,
+Beans (mixed),Embu-Mbeere,Retail,4.87,7.62,ensemble,5.9,7.63,10.2
+Beans (mixed),Gakoromere,Retail,5.12,9.48,ensemble,4.68,4.5,9.87
+Beans (mixed),Gatundu,Retail,2.28,5.45,ensemble,2.4,4.16,11.87
+Beans (mixed),Githurai,Retail,12.08,18.9,ensemble,13.28,11.1,15.38
+Beans (mixed),Hola,Retail,14.67,12.34,chronos,14.67,,
+Beans (mixed),Iciara,Retail,11.39,10.98,chronos,11.39,,
+Beans (mixed),Kajiado,Retail,25.77,31.81,chronos,25.77,,
+Beans (mixed),Kakamega,Retail,22.76,20.44,ensemble,31.26,55.22,41.46
+Beans (mixed),Kalundu,Retail,1.96,4.53,ensemble,1.92,15.46,3.54
+Beans (mixed),Kapsabet,Retail,5.09,6.71,ensemble,4.6,16.15,7.02
+Beans (mixed),Karatina,Retail,6.81,6.8,ensemble,6.17,8.74,9.44
+Beans (mixed),Kerugoya,Retail,8.49,20.06,ensemble,12.33,15.71,17.73
+Beans (mixed),Kerugoya,Wholesale,33.26,17.12,chronos,33.26,,
+Beans (mixed),Kiambu,Retail,4.77,2.93,chronos,4.77,,
+Beans (mixed),Kianjai,Retail,7.07,12.45,ensemble,9.24,16.82,13.34
+Beans (mixed),Kibuye,Retail,3.77,4.0,chronos,3.77,,
+Beans (mixed),Kilifi,Retail,9.44,4.83,ensemble,7.22,15.41,17.59
+Beans (mixed),Kimulot,Retail,7.99,8.03,ensemble,7.08,10.49,7.91
+Beans (mixed),Kipkaren,Retail,12.43,13.47,ensemble,14.52,15.44,18.56
+Beans (mixed),Kiritiri,Retail,16.05,10.28,chronos,16.05,,
+Beans (mixed),Kisumu,Wholesale,8.55,11.56,chronos,8.55,,
+Beans (mixed),Kitale,Retail,6.71,12.07,ensemble,8.13,13.36,10.88
+Beans (mixed),Kitale Municipality,Retail,20.79,20.22,chronos,20.79,,
+Beans (mixed),Kitale Municipality,Wholesale,24.94,34.37,chronos,24.94,,
+Beans (mixed),Kitui,Retail,2.68,4.27,ensemble,4.42,21.13,4.74
+Beans (mixed),Kongowea,Retail,11.1,8.55,ensemble,10.04,34.92,7.43
+Beans (mixed),Kutus,Retail,1.86,14.51,ensemble,5.22,3.52,5.49
+Beans (mixed),Lamu,Retail,2.39,8.48,ensemble,2.38,2.97,3.75
+Beans (mixed),Majengo,Retail,9.21,2.71,ensemble,7.56,31.5,6.14
+Beans (mixed),Makueni,Retail,4.63,4.45,ensemble,5.21,6.31,3.04
+Beans (mixed),Marsabit,Retail,4.19,5.6,ensemble,3.8,12.14,4.54
+Beans (mixed),Maua,Retail,6.93,28.57,chronos,6.93,,
+Beans (mixed),Mbale,Retail,2.99,3.84,chronos,2.99,,
+Beans (mixed),Meru,Retail,18.84,14.68,ensemble,16.25,23.39,17.08
+Beans (mixed),Migori,Retail,3.56,7.59,chronos,3.56,,
+Beans (mixed),Mulot,Retail,11.42,4.23,ensemble,14.64,18.69,7.28
+Beans (mixed),Mumias,Retail,9.27,8.97,ensemble,9.09,12.39,7.86
+Beans (mixed),Nairobi,Wholesale,5.2,6.33,chronos,5.2,,
+Beans (mixed),Nanyuki,Retail,8.22,10.15,chronos,8.22,,
+Beans (mixed),Nyeri,Retail,8.91,11.34,ensemble,8.01,8.5,8.02
+Beans (mixed),Nyeri-Kieni,Retail,11.94,22.7,ensemble,17.18,11.24,23.43
+Beans (mixed),Runyenjes,Retail,12.25,8.12,ensemble,10.8,18.41,16.26
+Beans (mixed),Siakago,Retail,9.69,6.02,chronos,9.69,,
+Beans (mixed),Sotik,Retail,6.89,4.48,ensemble,7.25,7.55,13.88
+Beans (mixed),Taita Taveta,Retail,5.51,6.65,ensemble,6.15,11.34,6.99
+Beans (mixed),Thika,Retail,2.55,4.97,ensemble,2.79,3.96,13.28
+Beans (mixed),Turbo,Retail,14.58,13.36,ensemble,13.96,9.77,14.28
+Beans (mixed),Wote,Retail,3.18,6.37,ensemble,5.02,4.53,8.59
+Beans (rosecoco),Eldoret,Wholesale,15.93,21.35,ensemble,18.12,19.46,19.78
+Beans (rosecoco),Kisumu,Wholesale,8.43,9.62,ensemble,9.14,16.25,10.51
+Beans (rosecoco),Mombasa,Wholesale,34.3,34.31,ensemble,31.89,36.71,29.25
+Beans (rosecoco),Nairobi,Wholesale,3.69,5.39,ensemble,4.13,28.4,9.89
+Beans (yellow),Kisumu,Wholesale,4.01,9.45,chronos,4.01,,
+Beans (yellow),Nairobi,Wholesale,10.45,15.49,chronos,10.45,,
+Beans (yellow-green),Ahero,Retail,4.32,5.41,chronos,4.32,,
+Beans (yellow-green),Ahero,Wholesale,2.82,9.21,chronos,2.82,,
+Beans (yellow-green),Kagio,Retail,8.01,10.44,chronos,8.01,,
+Beans (yellow-green),Kagio,Wholesale,16.76,35.99,chronos,16.76,,
+Beans (yellow-green),Kangeta,Retail,8.45,25.0,chronos,8.45,,
+Beans (yellow-green),Kangeta,Wholesale,9.46,18.38,chronos,9.46,,
+Beans (yellow-green),Katito,Retail,6.03,11.06,chronos,6.03,,
+Beans (yellow-green),Katito,Wholesale,4.72,6.97,chronos,4.72,,
+Beans (yellow-green),Kerugoya,Wholesale,4.08,5.63,chronos,4.08,,
+Beans (yellow-green),Kibuye,Retail,4.65,5.89,chronos,4.65,,
+Beans (yellow-green),Kisasi,Retail,8.98,18.73,chronos,8.98,,
+Beans (yellow-green),Kisasi,Wholesale,8.4,21.05,chronos,8.4,,
+Beans (yellow-green),Kitale Municipality,Retail,38.17,48.71,chronos,38.17,,
+Beans (yellow-green),Kitale Municipality,Wholesale,48.21,59.82,chronos,48.21,,
+Beans (yellow-green),Kutus,Retail,14.47,24.31,chronos,14.47,,
+Beans (yellow-green),Kutus,Wholesale,20.39,24.28,chronos,20.39,,
+Beans (yellow-green),Makutano Kirinyaga,Retail,12.98,24.53,chronos,12.98,,
+Beans (yellow-green),Makutano Kirinyaga,Wholesale,12.85,28.28,chronos,12.85,,
+Beans (yellow-green),Maua,Retail,8.21,17.33,chronos,8.21,,
+Beans (yellow-green),Maua,Wholesale,12.51,23.67,chronos,12.51,,
+Beans (yellow-green),Muhoroni,Retail,13.02,14.57,chronos,13.02,,
+Beans (yellow-green),Muhoroni,Wholesale,9.79,10.71,chronos,9.79,,
+Beans (yellow-green),Ngurubani,Retail,8.5,11.7,chronos,8.5,,
+Beans (yellow-green),Ngurubani,Wholesale,4.94,21.66,chronos,4.94,,
+Beans (yellow-green),Nkubu,Retail,8.7,23.07,chronos,8.7,,
+Beans (yellow-green),Nkubu,Wholesale,10.53,29.29,chronos,10.53,,
+Beans red haricot (wairimu),Ahero,Retail,6.14,8.49,chronos,6.14,,
+Beans red haricot (wairimu),Ahero,Wholesale,6.33,10.97,chronos,6.33,,
+Beans red haricot (wairimu),Kitale Municipality,Retail,8.81,14.02,chronos,8.81,,
+Beans red haricot (wairimu),Kitale Municipality,Wholesale,13.49,22.37,chronos,13.49,,
+Beans red haricot (wairimu),Kutus,Retail,17.87,24.88,chronos,17.87,,
+Beans red haricot (wairimu),Kutus,Wholesale,17.07,34.36,chronos,17.07,,
+Beans red haricot (wairimu),Ngurubani,Retail,9.92,12.46,chronos,9.92,,
+Beans red haricot (wairimu),Ngurubani,Wholesale,3.97,15.86,chronos,3.97,,
+Beans red haricot (wairimu),Nkubu,Retail,13.09,6.31,chronos,13.09,,
+Beans red haricot (wairimu),Nkubu,Wholesale,13.78,5.66,chronos,13.78,,
+Beans rosecoco,Ahero,Retail,8.88,11.35,chronos,8.88,,
+Beans rosecoco,Ahero,Wholesale,8.45,10.91,chronos,8.45,,
+Beans rosecoco,Kibuye,Retail,3.17,6.7,chronos,3.17,,
+Beans rosecoco,Nkubu,Retail,8.23,22.81,chronos,8.23,,
+Beans rosecoco,Nkubu,Wholesale,14.27,13.42,chronos,14.27,,
+Bread,Nairobi,Retail,1.93,0.98,ensemble,1.16,4.69,1.4
+Finger millet,Ahero,Retail,6.36,7.0,chronos,6.36,,
+Finger millet,Ahero,Wholesale,9.67,11.55,chronos,9.67,,
+Finger millet,Katito,Retail,5.12,5.83,chronos,5.12,,
+Finger millet,Katito,Wholesale,5.41,9.17,chronos,5.41,,
+Finger millet,Kibuye,Retail,3.04,13.48,chronos,3.04,,
+Finger millet,Kitale Municipality,Retail,14.26,11.86,chronos,14.26,,
+Finger millet,Kitale Municipality,Wholesale,12.45,12.35,chronos,12.45,,
+Finger millet,Maua,Retail,11.89,10.98,chronos,11.89,,
+Finger millet,Maua,Wholesale,11.64,10.2,chronos,11.64,,
+Finger millet,Nkubu,Retail,9.42,11.17,chronos,9.42,,
+Finger millet,Nkubu,Wholesale,9.65,9.9,chronos,9.65,,
+Goats,Baringo,Retail,3.23,3.39,ensemble,3.79,4.96,4.09
+Goats,Embu-Mbeere,Retail,5.83,7.3,ensemble,4.61,7.72,5.52
+Goats,Garissa,Retail,11.21,13.11,ensemble,11.19,15.63,9.96
+Goats,Isiolo,Retail,3.62,4.32,ensemble,3.82,7.63,5.88
+Goats,Kajiado,Retail,10.16,7.2,ensemble,6.19,4.98,5.41
+Goats,Kilifi,Retail,3.92,3.53,ensemble,4.72,5.45,5.99
+Goats,Kitui,Retail,10.08,8.56,ensemble,7.92,5.06,7.21
+Goats,Kwale,Retail,20.99,18.73,ensemble,19.82,31.21,21.28
+Goats,Laikipia,Retail,6.97,6.87,ensemble,6.51,6.85,6.3
+Goats,Lamu,Retail,7.63,7.32,ensemble,6.96,9.29,5.47
+Goats,Makueni,Retail,9.65,7.98,ensemble,6.31,5.72,5.41
+Goats,Mandera,Retail,22.32,23.31,ensemble,25.05,29.04,20.55
+Goats,Marsabit,Retail,4.21,5.29,ensemble,4.23,5.01,6.32
+Goats,Meru,Retail,33.11,38.0,ensemble,38.23,41.48,38.41
+Goats,Narok,Retail,6.73,6.73,ensemble,7.14,7.62,7.62
+Goats,Samburu,Retail,5.97,6.48,ensemble,5.11,3.92,3.46
+Goats,Taita Taveta,Retail,7.0,4.03,ensemble,8.12,4.34,10.89
+Goats,Tana River,Retail,8.89,10.35,ensemble,6.12,6.18,6.18
+Goats,Tharaka Nithi,Retail,10.83,10.34,ensemble,10.72,15.13,14.25
+Goats,Turkana,Retail,5.49,5.81,ensemble,5.21,5.87,6.23
+Goats,Wajir,Retail,19.68,17.79,ensemble,21.08,22.06,18.57
+Goats,West Pokot,Retail,6.85,10.91,ensemble,7.35,7.9,12.47
+Green maize,Kagio,Retail,13.33,11.82,chronos,13.33,,
+Green maize,Kagio,Wholesale,12.82,14.06,chronos,12.82,,
+Green maize,Kangeta,Retail,0.11,5.61,chronos,0.11,,
+Green maize,Kangeta,Wholesale,0.31,5.61,chronos,0.31,,
+Green maize,Kerugoya,Retail,13.95,15.22,chronos,13.95,,
+Green maize,Kinango,Retail,4.15,5.48,chronos,4.15,,
+Green maize,Kinango,Wholesale,4.0,13.78,chronos,4.0,,
+Green maize,Kutus,Retail,16.66,13.2,chronos,16.66,,
+Green maize,Kutus,Wholesale,24.33,21.64,chronos,24.33,,
+Green maize,Ngurubani,Retail,12.09,15.85,chronos,12.09,,
+Green maize,Ngurubani,Wholesale,12.15,20.21,chronos,12.15,,
+Ground nuts,Ahero,Retail,13.63,8.13,chronos,13.63,,
+Ground nuts,Ahero,Wholesale,13.08,10.21,chronos,13.08,,
+Ground nuts,Kerugoya,Retail,6.64,13.02,chronos,6.64,,
+Ground nuts,Kerugoya,Wholesale,7.15,7.84,chronos,7.15,,
+Ground nuts,Kibuye,Retail,8.04,5.22,chronos,8.04,,
+Ground nuts,Kitale Municipality,Retail,7.68,6.39,chronos,7.68,,
+Ground nuts,Kitale Municipality,Wholesale,4.67,8.37,chronos,4.67,,
+Maize,Ahero,Retail,5.11,4.02,chronos,5.11,,
+Maize,Ahero,Wholesale,9.75,14.73,chronos,9.75,,
+Maize,Baringo,Retail,9.5,19.23,ensemble,5.57,9.56,9.15
+Maize,Bomet,Retail,5.57,5.95,ensemble,3.49,7.8,15.82
+Maize,Busia,Retail,16.91,14.15,chronos,16.91,,
+Maize,Butere,Retail,5.68,9.45,ensemble,7.01,14.07,17.79
+Maize,Chuka,Retail,5.82,9.09,chronos,5.82,,
+Maize,Eldoret,Retail,20.33,23.74,ensemble,21.32,51.65,27.15
+Maize,Eldoret,Wholesale,16.99,11.96,ensemble,14.57,24.47,14.44
+Maize,Embu,Retail,13.31,13.48,ensemble,13.25,25.48,15.96
+Maize,Embu-Mbeere,Retail,8.67,6.17,ensemble,6.6,8.08,7.87
+Maize,Gakoromere,Retail,3.97,7.93,ensemble,4.83,27.52,4.47
+Maize,Gakoromone,Retail,6.28,11.63,chronos,6.28,,
+Maize,Gakoromone,Wholesale,7.27,6.66,chronos,7.27,,
+Maize,Garissa,Retail,1.91,11.53,ensemble,2.89,9.07,1.15
+Maize,Gatundu,Retail,6.36,14.02,chronos,6.36,,
+Maize,Githurai,Retail,22.63,7.64,ensemble,19.68,35.57,32.47
+Maize,Hola,Retail,8.67,10.39,ensemble,8.21,8.59,7.62
+Maize,Iciara,Retail,13.96,15.59,chronos,13.96,,
+Maize,Isiolo,Retail,12.49,19.45,ensemble,12.82,5.96,13.22
+Maize,Kagio,Retail,4.46,6.62,chronos,4.46,,
+Maize,Kagio,Wholesale,5.92,7.74,chronos,5.92,,
+Maize,Kajiado,Retail,11.38,15.04,ensemble,9.49,3.39,8.02
+Maize,Kakamega,Retail,11.0,12.93,chronos,11.0,,
+Maize,Kalundu,Retail,10.29,5.96,ensemble,7.64,7.15,5.8
+Maize,Kangemi,Wholesale,10.14,7.22,chronos,10.14,,
+Maize,Kangeta,Retail,11.61,8.66,chronos,11.61,,
+Maize,Kangeta,Wholesale,7.18,6.41,chronos,7.18,,
+Maize,Kapkwen,Retail,16.43,23.49,chronos,16.43,,
+Maize,Kapkwen,Wholesale,8.06,7.13,chronos,8.06,,
+Maize,Kapsabet,Retail,8.31,5.92,ensemble,6.09,11.34,8.64
+Maize,Karatina,Retail,4.95,3.84,ensemble,3.59,29.13,4.19
+Maize,Katito,Retail,17.05,11.92,chronos,17.05,,
+Maize,Katito,Wholesale,24.25,21.31,chronos,24.25,,
+Maize,Kerugoya,Retail,6.97,8.72,ensemble,7.74,10.22,7.99
+Maize,Kibuye,Retail,7.37,7.04,chronos,7.37,,
+Maize,Kibuye,Wholesale,9.35,11.69,chronos,9.35,,
+Maize,Kilifi,Retail,6.89,7.9,ensemble,11.83,14.05,10.87
+Maize,Kimulot,Retail,6.89,3.82,ensemble,4.62,7.39,5.59
+Maize,Kipkaren,Retail,15.49,18.05,ensemble,15.87,22.45,28.92
+Maize,Kiritiri,Retail,6.21,8.25,chronos,6.21,,
+Maize,Kisasi,Retail,14.06,12.45,chronos,14.06,,
+Maize,Kisasi,Wholesale,15.79,15.71,chronos,15.79,,
+Maize,Kisumu,Wholesale,14.83,18.73,ensemble,8.88,9.86,15.82
+Maize,Kitui,Retail,2.23,4.69,ensemble,6.99,8.15,9.55
+Maize,Kongowea,Retail,10.57,9.21,ensemble,9.45,12.43,9.77
+Maize,Kutus,Retail,11.14,9.8,ensemble,7.76,16.74,6.46
+Maize,Kutus,Wholesale,22.72,12.94,chronos,22.72,,
+Maize,Kwale,Retail,23.81,15.98,ensemble,24.43,16.69,25.07
+Maize,Laikipia,Retail,6.74,6.01,ensemble,6.04,14.01,7.45
+Maize,Lamu,Retail,2.83,3.74,ensemble,5.69,8.6,5.61
+Maize,Lodwar,Retail,19.05,12.79,ensemble,28.51,30.24,39.71
+Maize,Majengo,Retail,10.2,11.59,ensemble,7.39,36.52,8.61
+Maize,Makueni,Retail,4.01,3.03,ensemble,2.2,5.59,3.99
+Maize,Mandera,Retail,6.02,9.59,ensemble,8.25,11.99,6.63
+Maize,Marsabit,Retail,3.77,6.98,ensemble,3.32,12.06,4.69
+Maize,Maua,Retail,3.59,4.43,chronos,3.59,,
+Maize,Maua,Wholesale,5.36,7.74,chronos,5.36,,
+Maize,Mbale,Retail,10.46,10.48,chronos,10.46,,
+Maize,Meru,Retail,8.77,9.78,ensemble,9.37,9.92,11.28
+Maize,Migori,Retail,7.35,11.17,ensemble,8.58,9.05,27.57
+Maize,Mombasa,Wholesale,15.4,17.01,ensemble,15.36,24.98,15.52
+Maize,Muhoroni,Retail,33.5,28.66,chronos,33.5,,
+Maize,Muhoroni,Wholesale,23.23,12.7,chronos,23.23,,
+Maize,Mulot,Retail,7.85,9.85,ensemble,8.61,18.69,14.3
+Maize,Mumias,Retail,13.62,16.93,ensemble,14.96,19.04,24.68
+Maize,Nairobi,Wholesale,11.28,10.77,ensemble,10.79,33.48,18.26
+Maize,Nakuru,Retail,4.28,3.1,chronos,4.28,,
+Maize,Nanyuki,Retail,36.56,33.58,chronos,36.56,,
+Maize,Narok,Retail,6.23,18.89,ensemble,5.79,6.36,8.12
+Maize,Ngurubani,Retail,18.01,18.32,chronos,18.01,,
+Maize,Ngurubani,Wholesale,19.29,20.08,chronos,19.29,,
+Maize,Nkubu,Retail,1.95,6.1,chronos,1.95,,
+Maize,Nkubu,Wholesale,4.86,4.29,chronos,4.86,,
+Maize,Nyeri,Retail,3.81,6.19,ensemble,4.68,10.21,5.78
+Maize,Nyeri-Kieni,Retail,10.8,9.41,ensemble,9.52,13.39,6.74
+Maize,Runyenjes,Retail,6.45,7.77,chronos,6.45,,
+Maize,Samburu,Retail,5.58,7.33,ensemble,6.41,7.87,4.54
+Maize,Siakago,Retail,6.23,9.1,chronos,6.23,,
+Maize,Sotik,Retail,27.94,16.86,ensemble,21.25,12.61,22.9
+Maize,Taita Taveta,Retail,4.1,2.78,ensemble,3.58,9.99,9.01
+Maize,Tana River,Retail,5.91,4.78,ensemble,6.25,19.83,6.63
+Maize,Tharaka Nithi,Retail,8.77,6.5,ensemble,6.53,8.65,8.54
+Maize,Thika,Retail,13.18,7.59,ensemble,8.05,29.2,20.01
+Maize,Turbo,Retail,9.02,6.53,ensemble,6.73,19.94,23.22
+Maize,Turkana,Retail,6.33,18.75,ensemble,6.81,4.08,7.68
+Maize,Wajir,Retail,4.87,10.85,ensemble,5.82,15.37,7.9
+Maize,West Pokot,Retail,13.35,15.9,ensemble,13.29,13.99,11.94
+Maize flour,Ahero,Retail,3.83,4.74,chronos,3.83,,
+Maize flour,Ahero,Wholesale,4.12,5.41,chronos,4.12,,
+Maize flour,Nairobi Supermarkets,Retail,5.65,5.54,chronos,5.65,,
+Maize meal,Nairobi,Retail,11.69,16.57,ensemble,10.19,3.03,9.12
+Pearl rush millet,Kangeta,Retail,18.77,15.99,chronos,18.77,,
+Pearl rush millet,Kangeta,Wholesale,17.04,14.4,chronos,17.04,,
+Pearl rush millet,Kisasi,Retail,21.61,9.58,chronos,21.61,,
+Pearl rush millet,Kisasi,Wholesale,20.17,7.3,chronos,20.17,,
+Pearl rush millet,Kutus,Retail,24.48,23.53,chronos,24.48,,
+Pearl rush millet,Kutus,Wholesale,24.05,23.4,chronos,24.05,,
+Pearl rush millet,Maua,Retail,19.9,15.41,chronos,19.9,,
+Pearl rush millet,Maua,Wholesale,21.94,17.43,chronos,21.94,,
+Pearl rush millet,Nkubu,Retail,21.11,19.48,chronos,21.11,,
+Pearl rush millet,Nkubu,Wholesale,25.28,23.94,chronos,25.28,,
+Potatoes (Irish),Kitui,Wholesale,23.16,47.95,ensemble,38.53,23.8,28.9
+Potatoes (Irish),Nairobi,Wholesale,11.7,33.76,ensemble,34.96,51.46,36.33
+Rice,Ahero,Retail,5.92,4.1,chronos,5.92,,
+Rice,Ahero,Wholesale,8.09,4.51,chronos,8.09,,
+Rice,Kagio,Retail,8.38,9.86,chronos,8.38,,
+Rice,Kagio,Wholesale,11.74,25.66,chronos,11.74,,
+Rice,Kawangware,Retail,7.03,7.44,chronos,7.03,,
+Rice,Kibuye,Retail,7.0,12.69,chronos,7.0,,
+Rice,Kitale Municipality,Retail,12.24,9.79,chronos,12.24,,
+Rice,Kitale Municipality,Wholesale,19.05,13.57,chronos,19.05,,
+Rice,Kutus,Retail,13.39,9.3,chronos,13.39,,
+Rice,Kutus,Wholesale,14.69,10.66,chronos,14.69,,
+Rice,Ngurubani,Retail,1.83,2.46,chronos,1.83,,
+Rice,Ngurubani,Wholesale,2.27,2.74,chronos,2.27,,
+Sorghum,Ahero,Retail,11.13,7.1,chronos,11.13,,
+Sorghum,Ahero,Wholesale,9.33,10.9,chronos,9.33,,
+Sorghum,Eldoret,Wholesale,20.77,12.03,ensemble,12.03,20.99,12.06
+Sorghum,Kangeta,Retail,14.8,11.03,chronos,14.8,,
+Sorghum,Kangeta,Wholesale,11.08,10.2,chronos,11.08,,
+Sorghum,Katito,Retail,9.8,15.35,chronos,9.8,,
+Sorghum,Katito,Wholesale,18.51,16.47,chronos,18.51,,
+Sorghum,Kibuye,Retail,7.77,4.68,chronos,7.77,,
+Sorghum,Kisasi,Retail,17.84,12.15,chronos,17.84,,
+Sorghum,Kisasi,Wholesale,15.48,10.55,chronos,15.48,,
+Sorghum,Kisumu,Wholesale,10.18,8.88,ensemble,9.45,15.52,12.45
+Sorghum,Kitale Municipality,Retail,6.45,7.72,chronos,6.45,,
+Sorghum,Kitale Municipality,Wholesale,12.48,14.14,chronos,12.48,,
+Sorghum,Kutus,Retail,15.37,12.64,chronos,15.37,,
+Sorghum,Kutus,Wholesale,14.36,10.94,chronos,14.36,,
+Sorghum,Maua,Retail,18.43,12.98,chronos,18.43,,
+Sorghum,Maua,Wholesale,20.08,14.76,chronos,20.08,,
+Sorghum,Muhoroni,Retail,7.39,6.83,chronos,7.39,,
+Sorghum,Muhoroni,Wholesale,9.5,6.95,chronos,9.5,,
+Sorghum,Nairobi,Wholesale,2.88,7.35,ensemble,3.87,10.19,4.82
+Tea (Mombasa),Composite,Export,7.58,8.26,ensemble,6.68,5.6,8.69
+Wheat,Kibuye,Retail,6.52,21.36,chronos,6.52,,
+Wheat,Maua,Retail,3.22,1.17,chronos,3.22,,
+Wheat,Maua,Wholesale,10.61,10.22,chronos,10.61,,
+Wheat flour,Nairobi Supermarkets,Retail,1.61,1.68,chronos,1.61,,
+White sorghum,Maua,Retail,16.64,11.77,chronos,16.64,,
+White sorghum,Maua,Wholesale,18.46,12.29,chronos,18.46,,
+White sorghum,Nkubu,Retail,13.64,9.17,chronos,13.64,,
+White sorghum,Nkubu,Wholesale,9.41,9.44,chronos,9.41,,
