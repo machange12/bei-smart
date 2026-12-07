@@ -2102,6 +2102,7 @@ FAO_FPMA,Nairobi,,Bread,Retail,KG,KES,2026-07-01,130.0
 FAO_FPMA,Nairobi,,Bread,Retail,KG,KES,2026-08-01,136.0
 FAO_FPMA,Nairobi,,Bread,Retail,KG,KES,2026-09-01,136.0
 FAO_FPMA,Nairobi,,Bread,Retail,KG,KES,2026-10-01,136.0
+FAO_FPMA,Nairobi,,Bread,Retail,KG,KES,2026-11-01,136.0
 FAO_FPMA,Eldoret,Rift Valley,Maize,Wholesale,KG,KES,2006-01-01,12.963000000000001
 FAO_FPMA,Eldoret,Rift Valley,Maize,Wholesale,KG,KES,2006-02-01,13.124
 FAO_FPMA,Eldoret,Rift Valley,Maize,Wholesale,KG,KES,2006-03-01,13.312000000000001
@@ -6125,6 +6126,8 @@ FAO_FPMA,National Average,,Maize (grain),Retail,KG,KES,2026-05-01,71.69
 FAO_FPMA,National Average,,Maize (grain),Retail,KG,KES,2026-06-01,70.4
 FAO_FPMA,National Average,,Maize (grain),Retail,KG,KES,2026-07-01,72.45
 FAO_FPMA,National Average,,Maize (grain),Retail,KG,KES,2026-08-01,72.23
+FAO_FPMA,National Average,,Maize (grain),Retail,KG,KES,2026-10-01,72.23
+FAO_FPMA,National Average,,Maize (grain),Retail,KG,KES,2026-11-01,72.97
 FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2006-01-01,25.345
 FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2006-02-01,26.285
 FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2006-03-01,26.24
@@ -6361,3 +6364,4 @@ FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2026-07-01,77.5
 FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2026-08-01,81.0
 FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2026-09-01,81.0
 FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2026-10-01,81.0
+FAO_FPMA,Nairobi,,Maize meal,Retail,KG,KES,2026-11-01,83.5
