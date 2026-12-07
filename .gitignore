@@ -34,3 +34,6 @@ data/exports/experiments/chain_snapshot.csv
 # New-source pulls: raw caches are regenerable; only the FPMA long CSV is a pipeline input
 data/raw/new_sources/_*/
 data/raw/new_sources/rtfp_kenya_long.csv
+
+# Promo video lives on its own branch (promo-video); keep it out of main
+promo-video/

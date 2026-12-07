@@ -1,0 +1,31 @@
+name: Keep Streamlit app awake
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"   # every 4h; Streamlit sleeps after ~12h without visitors
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install playwright && playwright install --with-deps chromium
+
+      - name: Visit app (and wake it if asleep)
+        shell: python
+        run: |
+          from playwright.sync_api import sync_playwright
+          URL = "https://bei-smart.streamlit.app/"
+          with sync_playwright() as p:
+              page = p.chromium.launch().new_page()
+              page.goto(URL, timeout=90_000)
+              wake = page.get_by_role("button", name="get this app back up", exact=False)
+              try:
+                  wake.wait_for(timeout=15_000)
+                  wake.click()
+                  print("App was asleep, clicked wake button")
+                  page.wait_for_timeout(120_000)  # let it boot
+              except Exception:
+                  print("App awake")
+                  page.wait_for_timeout(20_000)   # stay long enough to count as a visit
