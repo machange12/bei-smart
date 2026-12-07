@@ -12,7 +12,9 @@ Streamlit secrets or environment variables override them.
 from __future__ import annotations
 
 import os
+import pathlib
 import re
+import sys
 
 import requests
 import streamlit as st
@@ -45,23 +47,44 @@ def normalise_phone(raw: str) -> str | None:
     return f"+254{m.group(1)}" if m else None
 
 
-def _rpc(fn: str, payload: dict) -> bool:
+def _rpc(fn: str, payload: dict) -> requests.Response | None:
     key = _cfg("SUPABASE_KEY")
     try:
         r = requests.post(f"{_cfg('SUPABASE_URL').rstrip('/')}/rest/v1/rpc/{fn}", json=payload, timeout=15,
                           headers={"apikey": key, "Authorization": f"Bearer {key}"})
-        return r.ok
+        return r if r.ok else None
     except requests.RequestException:
-        return False
+        return None
 
 
-def subscribe(phone: str, commodities: list[str], markets: list[str], lang: str) -> bool:
-    return _rpc("subscribe_sms", {"p_phone": phone, "p_commodities": commodities,
-                                  "p_markets": markets, "p_lang": lang})
+def subscribe(phone: str, commodities: list[str], markets: list[str], lang: str) -> bool | None:
+    """None = failed; True = saved and a welcome text is due; False = saved, no welcome
+    (already welcomed in the last 30 days, or the daily welcome cap is hit -- enforced in the database)."""
+    r = _rpc("subscribe_sms", {"p_phone": phone, "p_commodities": commodities,
+                               "p_markets": markets, "p_lang": lang})
+    return None if r is None else r.json() is True
 
 
 def unsubscribe(phone: str) -> bool:
-    return _rpc("unsubscribe_sms", {"p_phone": phone})
+    return _rpc("unsubscribe_sms", {"p_phone": phone}) is not None
+
+
+def send_welcome(phone: str, commodities: list[str], markets: list[str], lang: str) -> bool:
+    """Text the latest alerts for their picks now. False when SMS is not configured or the send fails."""
+    username, api_key = _cfg("AT_USERNAME"), _cfg("AT_API_KEY")
+    if not (username and api_key):
+        return False
+    scripts = str(pathlib.Path(__file__).resolve().parents[2] / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import pandas as pd
+    import send_alerts as sa
+    sub = {"commodities": commodities, "markets": markets, "lang": lang}
+    try:
+        text = sa.welcome_for(sub, sa.active_alerts(pd.read_csv(sa.ANOMALIES)))
+        return sa.send_sms(phone, text, username, api_key) == "Success"
+    except Exception:  # a failed welcome must not break sign-up
+        return False
 
 
 if __name__ == "__main__":

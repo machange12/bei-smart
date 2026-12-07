@@ -36,10 +36,14 @@ FRESH_MONTHS = 2     # an alert on a price older than this is not news
 TEXT = {
     "en": {"SPIKE": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% above normal",
            "CRASH": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% below normal",
-           "Wholesale": "wholesale", "Retail": "retail", "head": "head", "more": "More"},
+           "Wholesale": "wholesale", "Retail": "retail", "head": "head", "more": "More",
+           "calm": "AgriPulse: you're subscribed. No unusual prices for your picks in the latest update; "
+                   "we'll text you when there are"},
     "sw": {"SPIKE": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% juu ya kawaida",
            "CRASH": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% chini ya kawaida",
-           "Wholesale": "jumla", "Retail": "rejareja", "head": "kichwa", "more": "Zaidi"},
+           "Wholesale": "jumla", "Retail": "rejareja", "head": "kichwa", "more": "Zaidi",
+           "calm": "AgriPulse: umejiunga. Hakuna bei isiyo ya kawaida kwa bidhaa zako kwenye taarifa ya karibuni; "
+                   "tutakutumia ujumbe zikitokea"},
 }
 
 
@@ -66,6 +70,12 @@ def message_for(sub: dict, alerts: pd.DataFrame) -> str | None:
              for r in a.head(MAX_ALERTS).itertuples()]
     extra = f" (+{len(a) - MAX_ALERTS})" if len(a) > MAX_ALERTS else ""
     return f"AgriPulse: {'; '.join(lines)}{extra}. {t['more']}: {APP_URL}"
+
+
+def welcome_for(sub: dict, alerts: pd.DataFrame) -> str:
+    """First text right after sign-up: the latest alerts for their picks, or an all-clear."""
+    t = TEXT.get(sub.get("lang", "en"), TEXT["en"])
+    return message_for(sub, alerts) or f"{t['calm']}. {t['more']}: {APP_URL}"
 
 
 def send_sms(phone: str, text: str, username: str, api_key: str) -> str:
@@ -144,6 +154,8 @@ def demo() -> None:
     assert en == f"AgriPulse: Maize Kitale wholesale KES 62/kg, 18% above normal. More: {APP_URL}", en
     assert "12% chini ya kawaida" in message_for({"lang": "sw", "commodities": ["Maize"]}, al)
     assert message_for({"commodities": ["Rice"]}, al) is None
+    assert welcome_for({"commodities": ["Rice"]}, al).startswith("AgriPulse: you're subscribed")
+    assert welcome_for({"markets": ["Kitale"]}, al) == en
     assert PHONE_RE.match("+254712345678") and not PHONE_RE.match("0712345678")
     print("demo ok")
 

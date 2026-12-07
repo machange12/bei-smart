@@ -168,13 +168,16 @@ if subscribe.configured():
         elif join and not consent:
             st.error(t("Tick the box to agree before subscribing.", "Weka alama kwenye kisanduku kukubali kwanza."))
         else:
-            ok = (subscribe.subscribe(number, want_commodities, want_markets, "sw" if sms_lang == "Kiswahili" else "en")
-                  if join else subscribe.unsubscribe(number))
-            if not ok:
+            lang = "sw" if sms_lang == "Kiswahili" else "en"
+            ok = subscribe.subscribe(number, want_commodities, want_markets, lang) if join else subscribe.unsubscribe(number)
+            if ok is None or (leave and not ok):
                 st.error(t("That did not go through. Please try again later.", "Haikufanikiwa. Tafadhali jaribu tena baadaye."))
+            elif join and ok and subscribe.send_welcome(number, want_commodities, want_markets, lang):
+                st.success(t("Subscribed. We've just texted you the latest update for your picks.",
+                             "Umejiunga. Tumekutumia taarifa ya karibuni kwa bidhaa zako."))
             elif join:
-                st.success(t("Subscribed. Your first text comes with the next monthly update.",
-                             "Umejiunga. Ujumbe wa kwanza utakuja na taarifa ya mwezi ujao."))
+                st.success(t("Subscribed. Your next text comes with the monthly update.",
+                             "Umejiunga. Ujumbe unaofuata utakuja na taarifa ya mwezi."))
             else:
                 st.success(t("If that number was subscribed, it has been removed.",
                              "Kama namba hiyo ilikuwa imejiunga, imeondolewa."))
