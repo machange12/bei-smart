@@ -152,6 +152,10 @@ Python, pandas · statsmodels (SARIMA), Prophet, Amazon Chronos-2, LightGBM · X
 | Mohamed Abdirahman |
 | Marren Ojode |
 
+## License
+
+All rights reserved by the team above. You can view this repository, but you may not copy, reuse or deploy it without written permission. See [`LICENSE`](LICENSE).
+
 ## Deliverables
 
 CRISP-DM data report (`reports/`) · notebooks · this repository · slide deck · deployment: [https://bei-smart.streamlit.app/](https://bei-smart.streamlit.app/)

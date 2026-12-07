@@ -1,0 +1,16 @@
+Copyright (c) 2025-2026 Mathews Machanje, Millicent Onchari, James Wakhu,
+Esther Muchoki, Mohamed Abdirahman, Marren Ojode. All rights reserved.
+
+This repository (code, models, processed datasets, forecasts, reports and
+documentation) is published for viewing and evaluation only. No permission is
+granted to copy, modify, distribute, sublicense, deploy or use any part of it,
+commercially or otherwise, without prior written permission from the copyright
+holders.
+
+Raw data from third-party sources (KAMIS, FEWS NET, WFP via HDX, FAO GIEWS,
+KNBS, ERA5 / World Bank CCKP, NOAA, World Bank, OpenStreetMap, OCHA) remains
+under its original owners' terms; see README.md for the list of sources.
+
+THE SOFTWARE AND DATA ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THIS REPOSITORY.
