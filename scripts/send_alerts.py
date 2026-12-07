@@ -38,14 +38,16 @@ FRESH_MONTHS = 2     # an alert on a price older than this is not news
 TEXT = {
     "en": {"SPIKE": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% above normal",
            "CRASH": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% below normal",
+           "NORMAL": "{c} {m} {pt} KES {p:.0f}/{u}, normal",
            "Wholesale": "wholesale", "Retail": "retail", "head": "head", "more": "More",
-           "calm": "AgriPulse: you're subscribed. No unusual prices for your picks in the latest update; "
-                   "we'll text you when there are"},
+           "calm": "AgriPulse: you're subscribed. No recent prices for your picks yet; "
+                   "they'll come with the next monthly update"},
     "sw": {"SPIKE": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% juu ya kawaida",
            "CRASH": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% chini ya kawaida",
+           "NORMAL": "{c} {m} {pt} KES {p:.0f}/{u}, kawaida",
            "Wholesale": "jumla", "Retail": "rejareja", "head": "kichwa", "more": "Zaidi",
-           "calm": "AgriPulse: umejiunga. Hakuna bei isiyo ya kawaida kwa bidhaa zako kwenye taarifa ya karibuni; "
-                   "tutakutumia ujumbe zikitokea"},
+           "calm": "AgriPulse: umejiunga. Bado hakuna bei za karibuni za bidhaa zako; "
+                   "zitakuja na taarifa ya mwezi ujao"},
 }
 
 
@@ -76,6 +78,12 @@ def active_alerts(anomalies: pd.DataFrame) -> pd.DataFrame:
     return a[a["status"] != "NORMAL"].sort_values("deviation_pct", ascending=False)
 
 
+def updates(anomalies: pd.DataFrame) -> pd.DataFrame:
+    """Every recent price, alerts first (biggest deviation first), then normal prices."""
+    a = fresh(anomalies).assign(_alert=lambda d: d["status"] != "NORMAL")
+    return a.sort_values(["_alert", "deviation_pct", "commodity"], ascending=[False, False, True])
+
+
 def picks(sub: dict, rows: pd.DataFrame) -> pd.DataFrame:
     """Only the commodities / markets this subscriber follows (empty choice = all)."""
     if sub.get("commodities"):
@@ -89,8 +97,7 @@ def email_for(sub: dict, anomalies: pd.DataFrame) -> tuple[str, str]:
     """(plain text, HTML) email: every recent price for their picks, alerts first."""
     import html
     t, e = TEXT.get(sub.get("lang", "en"), TEXT["en"]), EMAIL.get(sub.get("lang", "en"), EMAIL["en"])
-    rows = picks(sub, fresh(anomalies)).assign(_alert=lambda d: d["status"] != "NORMAL")
-    rows = rows.sort_values(["_alert", "deviation_pct", "commodity"], ascending=[False, False, True])
+    rows = picks(sub, updates(anomalies))
     table = [[r.commodity, r.market, t.get(r.pricetype, r.pricetype).capitalize(),
               f"{r.latest_price:,.0f}/{t['head'] if r.commodity == 'Goats' else 'kg'}",
               e[r.status] + (f" ({r.deviation_pct:.0f}%)" if r.status != "NORMAL" else ""),
@@ -111,9 +118,10 @@ def email_for(sub: dict, anomalies: pd.DataFrame) -> tuple[str, str]:
     return text, html_body
 
 
-def message_for(sub: dict, alerts: pd.DataFrame) -> str | None:
-    """The text for one subscriber, or None when nothing they follow is flagged."""
-    a = picks(sub, alerts)
+def message_for(sub: dict, rows: pd.DataFrame) -> str | None:
+    """The SMS for one subscriber: top prices for their picks from `rows` (pass updates(...) for
+    alerts-then-normal, or active_alerts(...) for alerts only). None when nothing matches."""
+    a = picks(sub, rows)
     if a.empty:
         return None
     t = TEXT.get(sub.get("lang", "en"), TEXT["en"])
@@ -192,13 +200,13 @@ def main(args) -> int:
         print("[alerts] --send needs AT_USERNAME + AT_API_KEY and/or GMAIL_ADDRESS + GMAIL_APP_PASSWORD", file=sys.stderr)
         return 1
     anomalies = pd.read_csv(ANOMALIES)
-    alerts = active_alerts(anomalies)
+    alerts, rows = active_alerts(anomalies), updates(anomalies)
     sent = failed = 0
     for sub in subs:
         phone, email = str(sub.get("phone") or ""), str(sub.get("email") or "")
-        text = message_for(sub, alerts)
+        text = message_for(sub, rows)  # monthly update for every pick, not only alerts
         if text is None:
-            print(f"[quiet] {mask(phone or email)}: nothing flagged")
+            print(f"[quiet] {mask(phone or email)}: no recent prices for their picks")
             continue
         targets = []
         if phone and PHONE_RE.match(phone):
@@ -240,6 +248,9 @@ def demo() -> None:
     assert en == f"AgriPulse: Maize Kitale wholesale KES 62/kg, 18% above normal. More: {APP_URL}", en
     assert "12% chini ya kawaida" in message_for({"lang": "sw", "commodities": ["Maize"]}, al)
     assert message_for({"commodities": ["Rice"]}, al) is None
+    upd = message_for({"markets": ["Kitale"]}, updates(an))  # monthly update: alert first, then normal prices
+    assert upd == (f"AgriPulse: Maize Kitale wholesale KES 62/kg, 18% above normal; "
+                   f"Beans Kitale retail KES 150/kg, normal. More: {APP_URL}"), upd
     assert welcome_for({"commodities": ["Rice"]}, al).startswith("AgriPulse: you're subscribed")
     assert welcome_for({"markets": ["Kitale"]}, al) == en
     assert PHONE_RE.match("+254712345678") and not PHONE_RE.match("0712345678")

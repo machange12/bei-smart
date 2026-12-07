@@ -145,23 +145,27 @@ with map_tab:
 if subscribe.configured():
     st.divider()
     st.subheader(t("Get alerts by SMS or email", "Pata tahadhari kwa SMS au barua pepe"))
-    st.caption(t("One message a month, only when a price you follow is unusual. Free. Unsubscribe here any time.",
-                 "Ujumbe mmoja kwa mwezi, pale tu bei unayofuatilia si ya kawaida. Bure. Unaweza kujiondoa hapa wakati wowote."))
-    with st.form("sms_signup", border=True):
+    st.caption(t("One message a month with the latest prices for what you follow, unusual ones first. "
+                 "Free. Unsubscribe here any time.",
+                 "Ujumbe mmoja kwa mwezi wenye bei za karibuni za unachofuatilia, zisizo za kawaida kwanza. "
+                 "Bure. Unaweza kujiondoa hapa wakati wowote."))
+    # not st.form: the market list must update as soon as commodities are picked
+    with st.container(border=True):
         p1, p2 = st.columns(2)
         phone = p1.text_input(t("Mobile number (optional)", "Namba ya simu (si lazima)"), placeholder="0712 345 678")
         email_raw = p2.text_input(t("Email (optional)", "Barua pepe (si lazima)"), placeholder="name@example.com")
         c1, c2 = st.columns(2)
         want_commodities = c1.multiselect(t("Commodities (empty = all)", "Bidhaa (wazi = zote)"),
                                           sorted(anomalies["commodity"].unique()))
+        sold_in = anomalies[anomalies["commodity"].isin(want_commodities)] if want_commodities else anomalies
         want_markets = c2.multiselect(t("Markets (empty = all)", "Masoko (wazi = yote)"),
-                                      sorted(anomalies["market"].unique()))
+                                      sorted(sold_in["market"].unique()))
         sms_lang = st.radio(t("Message language", "Lugha ya ujumbe"), ["English", "Kiswahili"], horizontal=True)
         consent = st.checkbox(t("I agree to receive price alerts on this number / email.",
                                 "Nakubali kupokea tahadhari za bei kwenye namba / barua pepe hii."))
         b1, b2 = st.columns(2)
-        join = b1.form_submit_button(t("Subscribe", "Jiunge"), type="primary")
-        leave = b2.form_submit_button(t("Unsubscribe", "Jiondoe"))
+        join = b1.button(t("Subscribe", "Jiunge"), type="primary")
+        leave = b2.button(t("Unsubscribe", "Jiondoe"))
     if join or leave:
         number = subscribe.normalise_phone(phone) if phone.strip() else None
         email = subscribe.valid_email(email_raw) if email_raw.strip() else None

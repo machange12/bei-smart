@@ -89,7 +89,7 @@ def send_welcome(phone: str | None, commodities: list[str], markets: list[str], 
                 ("email", email, sa.send_email, ("GMAIL_ADDRESS", "GMAIL_APP_PASSWORD"))]
     ok = False
     for name, to, send, keys in channels:
-        text = sa.welcome_for(sub, sa.active_alerts(anomalies)) if name == "sms" else sa.email_for(sub, anomalies)
+        text = sa.welcome_for(sub, sa.updates(anomalies)) if name == "sms" else sa.email_for(sub, anomalies)
         if not to:
             continue
         creds = [_cfg(k) for k in keys]
