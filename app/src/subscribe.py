@@ -73,6 +73,7 @@ def send_welcome(phone: str, commodities: list[str], markets: list[str], lang: s
     """Text the latest alerts for their picks now. False when SMS is not configured or the send fails."""
     username, api_key = _cfg("AT_USERNAME"), _cfg("AT_API_KEY")
     if not (username and api_key):
+        print("[welcome] AT_USERNAME / AT_API_KEY missing from secrets")
         return False
     scripts = str(pathlib.Path(__file__).resolve().parents[2] / "scripts")
     if scripts not in sys.path:
@@ -82,8 +83,12 @@ def send_welcome(phone: str, commodities: list[str], markets: list[str], lang: s
     sub = {"commodities": commodities, "markets": markets, "lang": lang}
     try:
         text = sa.welcome_for(sub, sa.active_alerts(pd.read_csv(sa.ANOMALIES)))
-        return sa.send_sms(phone, text, username, api_key) == "Success"
-    except Exception:  # a failed welcome must not break sign-up
+        status = sa.send_sms(phone, text, username, api_key)
+        print(f"[welcome] ...{phone[-3:]}: {status} (username={username})")
+        return status == "Success"
+    except Exception as e:  # a failed welcome must not break sign-up; the reason goes to the app logs
+        body = getattr(getattr(e, "response", None), "text", "")[:200]
+        print(f"[welcome] ...{phone[-3:]}: {type(e).__name__} {e} {body}")
         return False
 
 
