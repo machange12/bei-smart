@@ -1,4 +1,4 @@
-"""Text this month's price alerts to subscribers by SMS (Africa's Talking).
+"""Send this month's price alerts to subscribers by SMS (Africa's Talking) and/or email (Gmail SMTP).
 
 Dry run by default: prints every message and sends nothing.
 
@@ -10,10 +10,12 @@ Subscribers come from, in order: --subscribers <file>; the Supabase `subscribers
 table (people who signed up on the Alerts page) when SUPABASE_URL and
 SUPABASE_SECRET_KEY are set; else the ALERT_SUBSCRIBERS environment variable.
 Phone numbers never go in the repo. The file / variable is a JSON list:
-    [{"phone": "+254712345678", "commodities": ["Maize"], "markets": ["Kitale"], "lang": "sw"}]
-An empty or missing "commodities" / "markets" means all of them; "lang" is "en" or "sw".
+    [{"phone": "+254712345678", "email": "a@b.co", "commodities": ["Maize"], "markets": ["Kitale"], "lang": "sw"}]
+"phone" and "email" are each optional (at least one). An empty or missing "commodities" / "markets"
+means all of them; "lang" is "en" or "sw".
 
-Sending needs AT_USERNAME and AT_API_KEY (username "sandbox" uses the sandbox).
+SMS needs AT_USERNAME and AT_API_KEY (username "sandbox" uses the sandbox).
+Email needs GMAIL_ADDRESS and GMAIL_APP_PASSWORD. A channel without credentials is skipped.
 """
 from __future__ import annotations
 
@@ -88,6 +90,26 @@ def send_sms(phone: str, text: str, username: str, api_key: str) -> str:
     return r.json()["SMSMessageData"]["Recipients"][0]["status"]
 
 
+def send_email(to: str, text: str, sender: str, password: str) -> str:
+    import smtplib
+    from email.message import EmailMessage
+    msg = EmailMessage()
+    msg["Subject"], msg["From"], msg["To"] = "AgriPulse price alerts", f"AgriPulse <{sender}>", to
+    msg.set_content(text)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+        smtp.login(sender, password)
+        smtp.send_message(msg)
+    return "Success"
+
+
+def mask(contact: str) -> str:
+    """Logs are public in CI: never print a full number or address."""
+    if "@" in contact:
+        user, domain = contact.split("@", 1)
+        return f"{user[:1]}***@{domain}"
+    return f"...{contact[-3:]}"
+
+
 def load_subscribers(path: str | None) -> list[dict]:
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SECRET_KEY")
     if path:
@@ -95,7 +117,7 @@ def load_subscribers(path: str | None) -> list[dict]:
     if url and key:
         import requests
         r = requests.get(f"{url.rstrip('/')}/rest/v1/subscribers", timeout=30,
-                         params={"active": "eq.true", "select": "phone,commodities,markets,lang"},
+                         params={"active": "eq.true", "select": "phone,email,commodities,markets,lang"},
                          headers={"apikey": key, "Authorization": f"Bearer {key}"})
         r.raise_for_status()
         return r.json()
@@ -111,31 +133,40 @@ def main(args) -> int:
     if not subs:
         print("[alerts] no subscribers configured; nothing to do")
         return 0
-    username, api_key = os.environ.get("AT_USERNAME"), os.environ.get("AT_API_KEY")
-    if args.send and not (username and api_key):
-        print("[alerts] --send needs AT_USERNAME and AT_API_KEY", file=sys.stderr)
+    creds = {"sms": (os.environ.get("AT_USERNAME"), os.environ.get("AT_API_KEY")),
+             "email": (os.environ.get("GMAIL_ADDRESS"), os.environ.get("GMAIL_APP_PASSWORD"))}
+    if args.send and not any(all(c) for c in creds.values()):
+        print("[alerts] --send needs AT_USERNAME + AT_API_KEY and/or GMAIL_ADDRESS + GMAIL_APP_PASSWORD", file=sys.stderr)
         return 1
     alerts = active_alerts(pd.read_csv(ANOMALIES))
     sent = failed = 0
     for sub in subs:
-        phone = str(sub.get("phone", ""))
-        tail = phone[-3:]  # logs are public in CI: never print a full number
-        if not PHONE_RE.match(phone):
-            print(f"[skip] ...{tail}: not a +254 mobile number")
-            continue
+        phone, email = str(sub.get("phone") or ""), str(sub.get("email") or "")
         text = message_for(sub, alerts)
         if text is None:
-            print(f"[quiet] ...{tail}: nothing flagged")
+            print(f"[quiet] {mask(phone or email)}: nothing flagged")
             continue
-        if not args.send:
-            print(f"[dry-run] ...{tail} ({len(text)} chars): {text}")
-            continue
-        try:
-            print(f"[sent] ...{tail}: {send_sms(phone, text, username, api_key)}")
-            sent += 1
-        except Exception as e:  # one bad number must not stop the rest
-            print(f"[fail] ...{tail}: {type(e).__name__}", file=sys.stderr)
-            failed += 1
+        targets = []
+        if phone and PHONE_RE.match(phone):
+            targets.append(("sms", phone))
+        elif phone:
+            print(f"[skip] {mask(phone)}: not a +254 mobile number")
+        if email:
+            targets.append(("email", email))
+        for channel, to in targets:
+            if not args.send:
+                print(f"[dry-run] {channel} {mask(to)} ({len(text)} chars): {text}")
+                continue
+            if not all(creds[channel]):
+                print(f"[skip] {channel} {mask(to)}: no {channel} credentials")
+                continue
+            try:
+                send = send_sms if channel == "sms" else send_email
+                print(f"[sent] {channel} {mask(to)}: {send(to, text, *creds[channel])}")
+                sent += 1
+            except Exception as e:  # one bad contact must not stop the rest
+                print(f"[fail] {channel} {mask(to)}: {type(e).__name__}", file=sys.stderr)
+                failed += 1
     print(f"[alerts] {len(alerts)} active alerts, {len(subs)} subscribers, sent {sent}, failed {failed}")
     return 1 if failed and not sent else 0
 
@@ -157,6 +188,7 @@ def demo() -> None:
     assert welcome_for({"commodities": ["Rice"]}, al).startswith("AgriPulse: you're subscribed")
     assert welcome_for({"markets": ["Kitale"]}, al) == en
     assert PHONE_RE.match("+254712345678") and not PHONE_RE.match("0712345678")
+    assert mask("+254712345678") == "...678" and mask("jane@mail.com") == "j***@mail.com"
     print("demo ok")
 
 

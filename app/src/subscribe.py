@@ -57,39 +57,52 @@ def _rpc(fn: str, payload: dict) -> requests.Response | None:
         return None
 
 
-def subscribe(phone: str, commodities: list[str], markets: list[str], lang: str) -> bool | None:
-    """None = failed; True = saved and a welcome text is due; False = saved, no welcome
+def valid_email(raw: str) -> str | None:
+    email = (raw or "").strip().lower()
+    return email if len(email) <= 254 and re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email) else None
+
+
+def subscribe(phone: str | None, commodities: list[str], markets: list[str], lang: str,
+              email: str | None = None) -> bool | None:
+    """None = failed; True = saved and a welcome is due; False = saved, no welcome
     (already welcomed in the last 30 days, or the daily welcome cap is hit -- enforced in the database)."""
-    r = _rpc("subscribe_sms", {"p_phone": phone, "p_commodities": commodities,
+    r = _rpc("subscribe_sms", {"p_phone": phone, "p_email": email, "p_commodities": commodities,
                                "p_markets": markets, "p_lang": lang})
     return None if r is None else r.json() is True
 
 
-def unsubscribe(phone: str) -> bool:
-    return _rpc("unsubscribe_sms", {"p_phone": phone}) is not None
+def unsubscribe(phone: str | None, email: str | None = None) -> bool:
+    return _rpc("unsubscribe_sms", {"p_phone": phone, "p_email": email}) is not None
 
 
-def send_welcome(phone: str, commodities: list[str], markets: list[str], lang: str) -> bool:
-    """Text the latest alerts for their picks now. False when SMS is not configured or the send fails."""
-    username, api_key = _cfg("AT_USERNAME"), _cfg("AT_API_KEY")
-    if not (username and api_key):
-        print("[welcome] AT_USERNAME / AT_API_KEY missing from secrets", file=sys.stderr, flush=True)
-        return False
+def send_welcome(phone: str | None, commodities: list[str], markets: list[str], lang: str,
+                 email: str | None = None) -> bool:
+    """Send the latest alerts for their picks now, by SMS and/or email. True when any channel got through."""
     scripts = str(pathlib.Path(__file__).resolve().parents[2] / "scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
     import pandas as pd
     import send_alerts as sa
-    sub = {"commodities": commodities, "markets": markets, "lang": lang}
-    try:
-        text = sa.welcome_for(sub, sa.active_alerts(pd.read_csv(sa.ANOMALIES)))
-        status = sa.send_sms(phone, text, username, api_key)
-        print(f"[welcome] ...{phone[-3:]}: {status} (username={username})", file=sys.stderr, flush=True)
-        return status == "Success"
-    except Exception as e:  # a failed welcome must not break sign-up; the reason goes to the app logs
-        body = getattr(getattr(e, "response", None), "text", "")[:200]
-        print(f"[welcome] ...{phone[-3:]}: {type(e).__name__} {e} {body}", file=sys.stderr, flush=True)
-        return False
+    text = sa.welcome_for({"commodities": commodities, "markets": markets, "lang": lang},
+                          sa.active_alerts(pd.read_csv(sa.ANOMALIES)))
+    channels = [("sms", phone, sa.send_sms, ("AT_USERNAME", "AT_API_KEY")),
+                ("email", email, sa.send_email, ("GMAIL_ADDRESS", "GMAIL_APP_PASSWORD"))]
+    ok = False
+    for name, to, send, keys in channels:
+        if not to:
+            continue
+        creds = [_cfg(k) for k in keys]
+        if not all(creds):
+            print(f"[welcome] {name}: {' / '.join(keys)} missing from secrets", file=sys.stderr, flush=True)
+            continue
+        try:  # a failed welcome must not break sign-up; the reason goes to the app logs
+            status = send(to, text, *creds)
+            print(f"[welcome] {name} {sa.mask(to)}: {status}", file=sys.stderr, flush=True)
+            ok |= status == "Success"
+        except Exception as e:
+            body = getattr(getattr(e, "response", None), "text", "")[:200]
+            print(f"[welcome] {name} {sa.mask(to)}: {type(e).__name__} {e} {body}", file=sys.stderr, flush=True)
+    return ok
 
 
 if __name__ == "__main__":
@@ -97,4 +110,6 @@ if __name__ == "__main__":
         assert normalise_phone(raw) in ("+254712345678", "+254112345678"), raw
     for raw in ("", "12345", "0812345678", "+255712345678", "07123456789"):
         assert normalise_phone(raw) is None, raw
+    assert valid_email(" Jane@Mail.com ") == "jane@mail.com"
+    assert valid_email("nope") is None and valid_email("a@b") is None
     print("subscribe ok")

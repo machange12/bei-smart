@@ -141,46 +141,55 @@ with map_tab:
                  f"Masoko {len(by_market)} kati ya {filtered['market'].nunique()} yako kwenye ramani; "
                  "machache yamewekwa katikati ya kaunti."))
 
-# --- SMS sign-up (hidden until the subscriber store is configured) ---
+# --- SMS / email sign-up (hidden until the subscriber store is configured) ---
 if subscribe.configured():
     st.divider()
-    st.subheader(t("Get alerts by SMS", "Pata tahadhari kwa SMS"))
-    st.caption(t("One text a month, only when a price you follow is unusual. Free. Unsubscribe here any time.",
+    st.subheader(t("Get alerts by SMS or email", "Pata tahadhari kwa SMS au barua pepe"))
+    st.caption(t("One message a month, only when a price you follow is unusual. Free. Unsubscribe here any time.",
                  "Ujumbe mmoja kwa mwezi, pale tu bei unayofuatilia si ya kawaida. Bure. Unaweza kujiondoa hapa wakati wowote."))
     with st.form("sms_signup", border=True):
-        phone = st.text_input(t("Mobile number", "Namba ya simu"), placeholder="0712 345 678")
+        p1, p2 = st.columns(2)
+        phone = p1.text_input(t("Mobile number (optional)", "Namba ya simu (si lazima)"), placeholder="0712 345 678")
+        email_raw = p2.text_input(t("Email (optional)", "Barua pepe (si lazima)"), placeholder="name@example.com")
         c1, c2 = st.columns(2)
         want_commodities = c1.multiselect(t("Commodities (empty = all)", "Bidhaa (wazi = zote)"),
                                           sorted(anomalies["commodity"].unique()))
         want_markets = c2.multiselect(t("Markets (empty = all)", "Masoko (wazi = yote)"),
                                       sorted(anomalies["market"].unique()))
         sms_lang = st.radio(t("Message language", "Lugha ya ujumbe"), ["English", "Kiswahili"], horizontal=True)
-        consent = st.checkbox(t("I agree to receive price alerts by SMS on this number.",
-                                "Nakubali kupokea tahadhari za bei kwa SMS kwenye namba hii."))
+        consent = st.checkbox(t("I agree to receive price alerts on this number / email.",
+                                "Nakubali kupokea tahadhari za bei kwenye namba / barua pepe hii."))
         b1, b2 = st.columns(2)
         join = b1.form_submit_button(t("Subscribe", "Jiunge"), type="primary")
-        leave = b2.form_submit_button(t("Unsubscribe this number", "Ondoa namba hii"))
+        leave = b2.form_submit_button(t("Unsubscribe", "Jiondoe"))
     if join or leave:
-        number = subscribe.normalise_phone(phone)
-        if number is None:
+        number = subscribe.normalise_phone(phone) if phone.strip() else None
+        email = subscribe.valid_email(email_raw) if email_raw.strip() else None
+        if not phone.strip() and not email_raw.strip():
+            st.error(t("Enter a mobile number, an email, or both.", "Weka namba ya simu, barua pepe, au zote mbili."))
+        elif phone.strip() and number is None:
             st.error(t("Enter a Kenyan mobile number, for example 0712 345 678.",
                        "Weka namba ya simu ya Kenya, kwa mfano 0712 345 678."))
+        elif email_raw.strip() and email is None:
+            st.error(t("Enter a valid email, for example name@example.com.",
+                       "Weka barua pepe sahihi, kwa mfano name@example.com."))
         elif join and not consent:
             st.error(t("Tick the box to agree before subscribing.", "Weka alama kwenye kisanduku kukubali kwanza."))
         else:
             lang = "sw" if sms_lang == "Kiswahili" else "en"
-            ok = subscribe.subscribe(number, want_commodities, want_markets, lang) if join else subscribe.unsubscribe(number)
+            ok = (subscribe.subscribe(number, want_commodities, want_markets, lang, email) if join
+                  else subscribe.unsubscribe(number, email))
             if ok is None or (leave and not ok):
                 st.error(t("That did not go through. Please try again later.", "Haikufanikiwa. Tafadhali jaribu tena baadaye."))
-            elif join and ok and subscribe.send_welcome(number, want_commodities, want_markets, lang):
-                st.success(t("Subscribed. We've just texted you the latest update for your picks.",
+            elif join and ok and subscribe.send_welcome(number, want_commodities, want_markets, lang, email):
+                st.success(t("Subscribed. We've just sent you the latest update for your picks.",
                              "Umejiunga. Tumekutumia taarifa ya karibuni kwa bidhaa zako."))
             elif join:
-                st.success(t("Subscribed. Your next text comes with the monthly update.",
+                st.success(t("Subscribed. Your next message comes with the monthly update.",
                              "Umejiunga. Ujumbe unaofuata utakuja na taarifa ya mwezi."))
             else:
-                st.success(t("If that number was subscribed, it has been removed.",
-                             "Kama namba hiyo ilikuwa imejiunga, imeondolewa."))
+                st.success(t("If that number or email was subscribed, it has been removed.",
+                             "Kama namba au barua pepe hiyo ilikuwa imejiunga, imeondolewa."))
 
 st.divider()
 LABELS = {

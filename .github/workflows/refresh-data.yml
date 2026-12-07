@@ -72,7 +72,7 @@ jobs:
       - name: Rebuild anomalies
         run: python scripts/rebuild_anomalies.py
 
-      - name: Text price alerts   # no-op until ALERT_SUBSCRIBERS + AT_* secrets are set
+      - name: Send price alerts   # no-op until subscribers + AT_* / GMAIL_* secrets are set
         continue-on-error: true
         env:
           ALERT_SUBSCRIBERS: ${{ secrets.ALERT_SUBSCRIBERS }}
@@ -80,6 +80,8 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           AT_USERNAME: ${{ secrets.AT_USERNAME }}
           AT_API_KEY: ${{ secrets.AT_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python scripts/send_alerts.py --send
 
       - name: Rebuild forecasts
