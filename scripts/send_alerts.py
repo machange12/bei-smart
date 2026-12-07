@@ -49,21 +49,71 @@ TEXT = {
 }
 
 
-def active_alerts(anomalies: pd.DataFrame) -> pd.DataFrame:
-    a = anomalies[anomalies["status"] != "NORMAL"].copy()
+EMAIL = {  # column headers, status words and framing for the email table
+    "en": {"cols": ["Commodity", "Market", "Type", "Price (KES)", "vs normal", "Date"],
+           "SPIKE": "Above normal", "CRASH": "Below normal", "NORMAL": "Normal",
+           "intro": "Latest prices for the goods you follow, unusual ones first.",
+           "none": "No recent prices for your picks yet.",
+           "outro": "Forecasts and maps", "stop": "To stop these emails, unsubscribe on the Alerts page."},
+    "sw": {"cols": ["Bidhaa", "Soko", "Aina", "Bei (KES)", "Ikilinganishwa", "Tarehe"],
+           "SPIKE": "Juu ya kawaida", "CRASH": "Chini ya kawaida", "NORMAL": "Kawaida",
+           "intro": "Bei za karibuni za bidhaa unazofuatilia, zisizo za kawaida kwanza.",
+           "none": "Bado hakuna bei za karibuni za bidhaa zako.",
+           "outro": "Utabiri na ramani", "stop": "Kuacha barua pepe hizi, jiondoe kwenye ukurasa wa Tahadhari."},
+}
+MAX_EMAIL_ROWS = 40  # someone who picked "all" should not get a 600-row email
+
+
+def fresh(anomalies: pd.DataFrame) -> pd.DataFrame:
+    """Rows whose price is recent enough to be news."""
+    a = anomalies.copy()
     a["latest_date"] = pd.to_datetime(a["latest_date"])
-    newest = pd.to_datetime(anomalies["latest_date"]).max()
-    a = a[a["latest_date"] >= newest - pd.DateOffset(months=FRESH_MONTHS)]
-    return a.sort_values("deviation_pct", ascending=False)
+    return a[a["latest_date"] >= a["latest_date"].max() - pd.DateOffset(months=FRESH_MONTHS)]
+
+
+def active_alerts(anomalies: pd.DataFrame) -> pd.DataFrame:
+    a = fresh(anomalies)
+    return a[a["status"] != "NORMAL"].sort_values("deviation_pct", ascending=False)
+
+
+def picks(sub: dict, rows: pd.DataFrame) -> pd.DataFrame:
+    """Only the commodities / markets this subscriber follows (empty choice = all)."""
+    if sub.get("commodities"):
+        rows = rows[rows["commodity"].str.lower().isin([c.lower() for c in sub["commodities"]])]
+    if sub.get("markets"):
+        rows = rows[rows["market"].str.lower().isin([m.lower() for m in sub["markets"]])]
+    return rows
+
+
+def email_for(sub: dict, anomalies: pd.DataFrame) -> tuple[str, str]:
+    """(plain text, HTML) email: every recent price for their picks, alerts first."""
+    import html
+    t, e = TEXT.get(sub.get("lang", "en"), TEXT["en"]), EMAIL.get(sub.get("lang", "en"), EMAIL["en"])
+    rows = picks(sub, fresh(anomalies)).assign(_alert=lambda d: d["status"] != "NORMAL")
+    rows = rows.sort_values(["_alert", "deviation_pct", "commodity"], ascending=[False, False, True])
+    table = [[r.commodity, r.market, t.get(r.pricetype, r.pricetype).capitalize(),
+              f"{r.latest_price:,.0f}/{t['head'] if r.commodity == 'Goats' else 'kg'}",
+              e[r.status] + (f" ({r.deviation_pct:.0f}%)" if r.status != "NORMAL" else ""),
+              f"{r.latest_date:%b %Y}", r.status] for r in rows.head(MAX_EMAIL_ROWS).itertuples()]
+    link = f"https://{APP_URL}"
+    text = "\n".join([e["intro"], ""] + [" | ".join(row[:6]) for row in table] + ([e["none"]] if not table else [])
+                     + ["", f"{e['outro']}: {link}", e["stop"]])
+    colour = {"SPIKE": "#b42318", "CRASH": "#175cd3", "NORMAL": "#344054"}
+    cell = 'style="padding:6px 10px;border-bottom:1px solid #e4e7ec;text-align:left"'
+    body = "".join(f"<tr style=\"color:{colour[row[6]]}\">" + "".join(f"<td {cell}>{html.escape(str(v))}</td>"
+                                                                       for v in row[:6]) + "</tr>" for row in table)
+    head = "".join(f"<th {cell}>{c}</th>" for c in e["cols"])
+    html_body = (f'<div style="font-family:Arial,sans-serif;font-size:14px;color:#101828">'
+                 f"<h2 style=\"margin:0 0 8px\">AgriPulse</h2><p>{e['intro']}</p>"
+                 + (f'<table style="border-collapse:collapse"><tr>{head}</tr>{body}</table>' if table
+                    else f"<p>{e['none']}</p>")
+                 + f'<p><a href="{link}">{e["outro"]}</a></p><p style="color:#667085;font-size:12px">{e["stop"]}</p></div>')
+    return text, html_body
 
 
 def message_for(sub: dict, alerts: pd.DataFrame) -> str | None:
     """The text for one subscriber, or None when nothing they follow is flagged."""
-    a = alerts
-    if sub.get("commodities"):
-        a = a[a["commodity"].str.lower().isin([c.lower() for c in sub["commodities"]])]
-    if sub.get("markets"):
-        a = a[a["market"].str.lower().isin([m.lower() for m in sub["markets"]])]
+    a = picks(sub, alerts)
     if a.empty:
         return None
     t = TEXT.get(sub.get("lang", "en"), TEXT["en"])
@@ -90,12 +140,15 @@ def send_sms(phone: str, text: str, username: str, api_key: str) -> str:
     return r.json()["SMSMessageData"]["Recipients"][0]["status"]
 
 
-def send_email(to: str, text: str, sender: str, password: str) -> str:
+def send_email(to: str, content: tuple[str, str], sender: str, password: str) -> str:
+    """content is (plain text, HTML) from email_for."""
     import smtplib
     from email.message import EmailMessage
     msg = EmailMessage()
     msg["Subject"], msg["From"], msg["To"] = "AgriPulse price alerts", f"AgriPulse <{sender}>", to
-    msg.set_content(text)
+    msg["List-Unsubscribe"] = f"<mailto:{sender}?subject=unsubscribe>"  # spam filters look for this
+    msg.set_content(content[0])
+    msg.add_alternative(content[1], subtype="html")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
         smtp.login(sender, password)
         smtp.send_message(msg)
@@ -138,7 +191,8 @@ def main(args) -> int:
     if args.send and not any(all(c) for c in creds.values()):
         print("[alerts] --send needs AT_USERNAME + AT_API_KEY and/or GMAIL_ADDRESS + GMAIL_APP_PASSWORD", file=sys.stderr)
         return 1
-    alerts = active_alerts(pd.read_csv(ANOMALIES))
+    anomalies = pd.read_csv(ANOMALIES)
+    alerts = active_alerts(anomalies)
     sent = failed = 0
     for sub in subs:
         phone, email = str(sub.get("phone") or ""), str(sub.get("email") or "")
@@ -154,15 +208,16 @@ def main(args) -> int:
         if email:
             targets.append(("email", email))
         for channel, to in targets:
+            content = text if channel == "sms" else email_for(sub, anomalies)
             if not args.send:
-                print(f"[dry-run] {channel} {mask(to)} ({len(text)} chars): {text}")
+                print(f"[dry-run] {channel} {mask(to)}: {text if channel == 'sms' else content[0]}")
                 continue
             if not all(creds[channel]):
                 print(f"[skip] {channel} {mask(to)}: no {channel} credentials")
                 continue
             try:
                 send = send_sms if channel == "sms" else send_email
-                print(f"[sent] {channel} {mask(to)}: {send(to, text, *creds[channel])}")
+                print(f"[sent] {channel} {mask(to)}: {send(to, content, *creds[channel])}")
                 sent += 1
             except Exception as e:  # one bad contact must not stop the rest
                 print(f"[fail] {channel} {mask(to)}: {type(e).__name__}", file=sys.stderr)
@@ -189,6 +244,12 @@ def demo() -> None:
     assert welcome_for({"markets": ["Kitale"]}, al) == en
     assert PHONE_RE.match("+254712345678") and not PHONE_RE.match("0712345678")
     assert mask("+254712345678") == "...678" and mask("jane@mail.com") == "j***@mail.com"
+    txt, htm = email_for({"commodities": ["Maize"]}, an)
+    lines = txt.splitlines()
+    assert lines[2].startswith("Maize | Kitale") and lines[3].startswith("Maize | Busia"), txt  # alerts first
+    assert "Garissa" not in email_for({}, an)[0] and "<table" in htm                                         # stale row dropped
+    assert "Bidhaa" in email_for({"lang": "sw"}, an)[1]
+    assert "No recent prices" in email_for({"commodities": ["Rice"]}, an)[0]
     print("demo ok")
 
 

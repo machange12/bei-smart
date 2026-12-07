@@ -83,12 +83,13 @@ def send_welcome(phone: str | None, commodities: list[str], markets: list[str], 
         sys.path.insert(0, scripts)
     import pandas as pd
     import send_alerts as sa
-    text = sa.welcome_for({"commodities": commodities, "markets": markets, "lang": lang},
-                          sa.active_alerts(pd.read_csv(sa.ANOMALIES)))
+    sub = {"commodities": commodities, "markets": markets, "lang": lang}
+    anomalies = pd.read_csv(sa.ANOMALIES)
     channels = [("sms", phone, sa.send_sms, ("AT_USERNAME", "AT_API_KEY")),
                 ("email", email, sa.send_email, ("GMAIL_ADDRESS", "GMAIL_APP_PASSWORD"))]
     ok = False
     for name, to, send, keys in channels:
+        text = sa.welcome_for(sub, sa.active_alerts(anomalies)) if name == "sms" else sa.email_for(sub, anomalies)
         if not to:
             continue
         creds = [_cfg(k) for k in keys]
