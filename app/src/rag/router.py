@@ -12,7 +12,8 @@ import re
 
 SWAHILI_MARKERS = [
     "bei", "mahindi", "maharagwe", "ngapi", "wapi", "soko", "mwezi",
-    "gharama", "jumla", "reja",
+    "gharama", "jumla", "reja", "rejareja", "jinsi", "ukurasa", "jiunge", "kujiunga", "ramani",
+    "masoko", "nini", "vipi", "barua pepe",
 ]
 
 _WORD_RE = re.compile(r"[a-zA-Z']+")
@@ -22,7 +23,8 @@ def detect_language(text: str) -> str:
     """Return 'en' or 'sw'. Swahili markers are checked before langdetect,
     which is unreliable on short mixed-language queries."""
     words = set(_WORD_RE.findall(text.lower()))
-    if any(marker in words or marker in text.lower() for marker in SWAHILI_MARKERS):
+    # whole words only for one-word markers: "bei" must not fire on "being"
+    if any(marker in words if " " not in marker else marker in text.lower() for marker in SWAHILI_MARKERS):
         return "sw"
 
     try:
@@ -71,6 +73,44 @@ _INTENT_KEYWORDS = {
     ],
 }
 
+# "Where is <market>" style questions. Checked first, but only when no compare
+# keyword is present: "where is maize cheapest" is a price comparison, not a map
+# question. A location question that names no known market falls back to explain.
+_LOCATION_KEYWORDS = [
+    "where is", "where's", "located", "location of", "directions to", "how do i get to",
+    "on the map", "liko wapi", "iko wapi", "lipo wapi", "yuko wapi", "mahali pa soko",
+    "kwenye ramani", "markets in", "masoko yaliyoko", "masoko gani yako", "masoko ya kaunti",
+]
+
+# Questions about the app itself (pages, sign-up, how to use a feature) go to the
+# knowledge base. Matched as whole words so "app" does not fire on "happen".
+_APP_HELP_RE = re.compile(r"\b(" + "|".join(map(re.escape, [
+    "app", "agripulse", "bei smart", "page", "pages", "ukurasa", "kurasa", "programu", "website", "tovuti",
+    "how do i", "how can i", "how to", "jinsi ya", "namna ya", "what can you", "what can i", "unaweza kufanya",
+    "what does", "inafanya nini", "feature", "features",
+    "subscribe", "subscribed", "unsubscribe", "sign up", "signup", "register", "sms", "text message", "email",
+    "e-mail", "barua pepe", "jiunge", "kujiunga", "nijiunge", "jiondoe", "kujiondoa", "ujumbe",
+    "where to sell", "wapi kuuza", "coming soon", "inakuja", "cheap or expensive", "nafuu au ghali", "classify",
+    "classification", "home page", "nyumbani", "map", "ramani", "chat", "chatbot", "language", "lugha",
+    "share", "link", "kiungo", "download", "csv", "transport cost", "gharama ya usafiri", "spam", "dnd",
+    "what is a", "what is an", "what does", "mean", "means", "meaning", "maana", "what can you do",
+    "private", "privacy", "phone number", "my number", "namba yangu", "siri", "data source", "data sources",
+]) ) + r")\b")
+
+
+def mentions_price(text: str) -> bool:
+    """Any price-intent keyword at all. Without one, and with no commodity or market
+    named, a question is not about prices and goes to the guarded knowledge base."""
+    lower = text.lower()
+    return any(k in lower for intent in _INTENT_ORDER for k in _INTENT_KEYWORDS[intent])
+
+
+def is_location_question(text: str) -> bool:
+    lower = text.lower()
+    return (any(k in lower for k in _LOCATION_KEYWORDS)
+            and not any(k in lower for k in _INTENT_KEYWORDS["compare"]))
+
+
 # seasonality and history are checked ahead of forecast/compare/alert since
 # a question like "when is maize cheapest to sell" or "what was the price"
 # would otherwise fall through to the forecast/compare default.
@@ -82,6 +122,13 @@ def classify_intent(text: str, llm_fallback=None) -> str:
     so a question that mentions both "why" and "price" is treated as an
     explanation request. Falls back to an LLM only when no keyword hits."""
     lower = text.lower()
+
+    # "which markets are in Nakuru county" lists a county's markets (location lookup), not a price compare
+    if is_location_question(text) or (any(w in lower for w in ("county", "kaunti"))
+                                      and any(w in lower for w in ("markets", "masoko"))):
+        return "location"
+    if _APP_HELP_RE.search(lower):
+        return "explain"
 
     for intent in _INTENT_ORDER:
         if any(keyword in lower for keyword in _INTENT_KEYWORDS[intent]):

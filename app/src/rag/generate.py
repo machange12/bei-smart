@@ -378,13 +378,15 @@ def build_seasonality_answer(result: dict, language: str) -> str:
 
 
 def generate_explain_answer(question: str, chunks: list[dict], language: str) -> str:
-    if not chunks:
+    if not chunks:  # no-result guard: fixed message, the LLM is never called
         if language == "sw":
-            return "Sina taarifa za kutosha kujibu swali hilo kutoka kwenye hifadhi ya maarifa."
-        return "I don't have enough information in the knowledge base to answer that."
+            return ("Sina taarifa za kutosha kujibu swali hilo. Ninaweza kujibu kuhusu bei, utabiri, "
+                    "tahadhari, mahali pa masoko na jinsi ya kutumia kurasa za AgriPulse.")
+        return ("I don't have enough information to answer that. I can help with prices, forecasts, "
+                "alerts, market locations and how to use the AgriPulse pages.")
 
-    context = "\n\n".join(f"[{c['title']}]\n{c['text']}" for c in chunks)
-    deterministic_fallback = chunks[0]["text"]
+    context = "\n\n".join(f"[{i}] {c['title']}\n{c['text']}" for i, c in enumerate(chunks, 1))
+    deterministic_fallback = chunks[0]["text"].split("\n", 1)[-1]  # already in the asker's language
 
     lang_instruction = (
         "Answer entirely in Swahili." if language == "sw" else "Answer entirely in English."
@@ -392,7 +394,9 @@ def generate_explain_answer(question: str, chunks: list[dict], language: str) ->
     prompt = (
         f"Context from the AgriPulse knowledge base:\n{context}\n\n"
         f"Question: {question}\n\n{lang_instruction} "
-        "Answer only using the context above."
+        "Answer only using the context above. If it is a how-to question about the app, give the "
+        "steps as a short numbered list. Include the relevant page link from the context as a markdown "
+        "link, copied exactly. If the context does not answer the question, say so in one sentence."
     )
     try:
         return llm.generate(prompt, SYSTEM_PROMPT)

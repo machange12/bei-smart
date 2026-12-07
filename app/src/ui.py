@@ -381,8 +381,8 @@ CHAT_DRAG_JS = """
 
 CHAT_EXAMPLES = [
     "What is the maize price forecast for Nairobi wholesale next month?",
-    "Bei ya mahindi itakuwa ngapi Nairobi jumla mwezi ujao?",
-    "Why do prices vary so much by region?",
+    "Where is Kitale market?",
+    "Nawezaje kujiunga na tahadhari za SMS?",
 ]
 
 
@@ -406,8 +406,8 @@ def _chat_dialog() -> None:
     close it; history lives in session_state and follows the user across pages."""
     from src.rag import pipeline  # lazy: chroma + embeddings only load once someone chats
 
-    st.caption("Ask about forecasts, price alerts, or which market is cheapest -- "
-               "in English or Kiswahili.")
+    st.caption("Ask about forecasts, price alerts, which market is cheapest, where a market is, "
+               "or how to use any page -- in English or Kiswahili.")
     st.session_state.setdefault("chat_history", [])
     st.session_state.setdefault("pending_followup", None)
 

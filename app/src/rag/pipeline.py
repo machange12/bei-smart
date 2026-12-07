@@ -295,11 +295,60 @@ def _answer_seasonality(question: str, entities: dict, language: str) -> dict:
 
 
 def _answer_explain(question: str, language: str) -> dict:
-    chunks = vectorstore.query(question, n_results=3)
+    # No-result guard lives in vectorstore.query: [] means nothing relevant, and
+    # generate_explain_answer then returns a fixed message without calling the LLM.
+    chunks = vectorstore.query(question, n_results=3, language=language)
     text = generate.generate_explain_answer(question, chunks, language)
     status = "found" if chunks else "no_context"
     sources = [c["source"] for c in chunks]
     return {"answer": text, "status": status, "sources": sources, "confidence": None}
+
+
+def _answer_location(question: str, language: str) -> dict:
+    """Where a market is, with links. Built from data only (no LLM), so links and
+    coordinates are exact. County-wide or no-market questions go to the knowledge base."""
+    lower = question.lower()
+    sw = language == "sw"
+    if any(w in lower for w in ("county", "kaunti", "markets", "masoko")):
+        found = lookup.get_county_markets(question)
+        if found["status"] != "found":
+            return _answer_explain(question, language)
+        from urllib.parse import quote
+        links = ", ".join(f"[{m}]({lookup.APP_URL}/Alerts?market={quote(m)})" if m in found["mapped"] else m
+                          for m in found["markets"])
+        text = (f"AgriPulse inafuatilia masoko {len(found['markets'])} katika kaunti ya **{found['county']}**: {links}. "
+                "Bofya soko kulifungua kwenye ramani." if sw else
+                f"AgriPulse tracks {len(found['markets'])} market{'s' if len(found['markets']) != 1 else ''} in "
+                f"**{found['county']}** county: {links}. Click a market to open it on the map.")
+        return {"answer": text, "status": "found", "sources": ["bei_smart_forecasting_chained.csv"],
+                "confidence": None}
+    loc = lookup.get_market_location(question)
+    if loc["status"] != "found":
+        return _answer_explain(question, language)
+    county = loc["county"] or ("haijulikani" if sw else "unknown")
+    approx = (" (mahali pa takriban: katikati ya kaunti)" if sw else " (approximate: centre of the county)"
+              ) if loc["approx"] else ""
+    goods = ", ".join(loc["commodities"][:8]) + (" …" if len(loc["commodities"]) > 8 else "")
+    if sw:
+        text = (f"Soko la **{loc['market']}** liko kaunti ya **{county}**, "
+                f"kwenye {loc['lat']:.4f}, {loc['lon']:.4f}{approx}.")
+        if goods:
+            text += f" Bei zinazofuatiliwa hapa: {goods}."
+        text += (f"\n\n📍 [Lifungue kwenye ramani ya AgriPulse]({loc['app_map_url']}) · "
+                 f"[Google Maps]({loc['google_maps_url']})")
+        if loc["forecast_url"]:
+            text += f" · [Angalia utabiri]({loc['forecast_url']})"
+    else:
+        text = (f"**{loc['market']}** market is in **{county}** county, "
+                f"at {loc['lat']:.4f}, {loc['lon']:.4f}{approx}.")
+        if goods:
+            text += f" Prices tracked there: {goods}."
+        text += (f"\n\n📍 [Open it on the AgriPulse map]({loc['app_map_url']}) · "
+                 f"[Google Maps]({loc['google_maps_url']})")
+        if loc["forecast_url"]:
+            text += f" · [See forecasts]({loc['forecast_url']})"
+    return {"answer": text, "status": "found", "sources": ["bei_smart_forecasting_chained.csv",
+                                                           "market_coords.json"], "confidence": None}
 
 
 _FOLLOWUP_STATUSES = {"missing_commodity", "missing_market", "missing_both"}
@@ -308,6 +357,8 @@ _FOLLOWUP_STATUSES = {"missing_commodity", "missing_market", "missing_both"}
 def _dispatch(intent: str, question: str, entities: dict, language: str) -> dict:
     if intent == "explain":
         return _answer_explain(question, language)
+    if intent == "location":
+        return _answer_location(question, language)
     if intent == "seasonality":
         return _answer_seasonality(question, entities, language)
     if intent == "history":
@@ -351,6 +402,11 @@ def answer(question: str) -> dict:
     language = router.detect_language(question)
     intent = router.classify_intent(question)
     entities = lookup.extract_entities(question)
+    # Off-topic ("who won the world cup") used to fall through to a forecast follow-up;
+    # the knowledge base's no-result guard answers it properly instead.
+    if (intent == "forecast" and not entities.get("commodity") and not entities.get("market")
+            and not router.mentions_price(question)):
+        intent = "explain"
     result = _dispatch(intent, question, entities, language)
     return _finalize(intent, language, entities, result)
 

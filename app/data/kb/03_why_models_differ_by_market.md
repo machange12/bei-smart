@@ -1,7 +1,15 @@
-# Why Different Markets Use Different Models
+# Why Different Markets Use Different Models / Kwa nini masoko tofauti hutumia modeli tofauti
 
+## English
 AgriPulse does not use one model for every market. Testing showed that no single approach wins everywhere, so each live series is assigned whichever model performed best on its own twelve-month test window — or, for series with fewer than 84 months of history, whichever model scores best on the test window alone, since there is not enough data to set aside a separate validation window.
 
 Where a series is long enough for a real contest, Prophet is picked where it shows visible regime shifts — sudden trend changes — since it explicitly detects those changepoints. SARIMA is picked for smoother, more persistent series. Chronos, a foundation model that requires no training, is picked for noisy series where fitting parameters to local observations tends to overfit. A fourth model, LightGBM, learns from every market at once and often joins the blend for long series. In practice Chronos ends up serving just over half of all series on its own, largely because it copes well with the short, noisy histories many markets have.
 
 Sorghum is where blending was first tried. In early versions, none of the three models were reliable enough on their own for most Sorghum markets, and averaging them brought two of those markets back under the 25% error threshold. That idea is now applied everywhere: whenever a weighted blend of a series' two best models beats the single winner by more than 2 points of error, the blend is served instead. Series that still fail the threshold even when blended are not served.
+
+## Kiswahili
+AgriPulse haitumii modeli moja kwa kila soko. Majaribio yalionyesha kwamba hakuna njia moja inayoshinda kila mahali, kwa hiyo kila bei inapewa modeli iliyofanya vizuri zaidi kwenye kipindi chake cha majaribio cha miezi kumi na miwili — au, kwa bei zenye historia ya chini ya miezi 84, modeli iliyopata alama bora kwenye kipindi cha majaribio peke yake, kwa kuwa hakuna data ya kutosha kutenga kipindi tofauti cha uthibitisho.
+
+Pale bei ina historia ndefu ya kutosha kwa ushindani wa kweli, Prophet huchaguliwa pale bei inapoonyesha mabadiliko ya ghafla ya mwelekeo, kwa sababu hutambua mabadiliko hayo moja kwa moja. SARIMA huchaguliwa kwa bei zilizo tulivu na zinazoendelea kwa mtindo mmoja. Chronos, modeli isiyohitaji kufunzwa, huchaguliwa kwa bei zinazoruka-ruka ambapo kufunza modeli kwa data ya soko moja huelekea kukariri kelele. Modeli ya nne, LightGBM, hujifunza kutoka masoko yote kwa wakati mmoja na mara nyingi hujiunga na mchanganyiko kwa bei zenye historia ndefu. Kwa vitendo, Chronos peke yake hutoa zaidi kidogo ya nusu ya bei zote, hasa kwa sababu inamudu vizuri historia fupi na zenye kelele ambazo masoko mengi yanazo.
+
+Mtama (sorghum) ndio ulikuwa wa kwanza kujaribiwa kwa mchanganyiko. Katika matoleo ya mwanzo, hakuna modeli kati ya tatu iliyokuwa ya kuaminika peke yake kwa masoko mengi ya mtama, na kuzichanganya kulirudisha masoko mawili chini ya kikomo cha kosa la asilimia 25. Wazo hilo sasa linatumika kila mahali: kila mara mchanganyiko wenye uzito wa modeli mbili bora za bei unapomshinda mshindi mmoja kwa zaidi ya alama 2 za kosa, mchanganyiko ndio hutolewa. Bei ambazo bado zinashindwa kufikia kikomo hata zikichanganywa hazitolewi.

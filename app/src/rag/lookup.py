@@ -155,6 +155,8 @@ def _windows(text: str, max_len: int = 3) -> list[str]:
 _STOPWORDS = {
     "price", "prices", "priced", "pricing", "cost", "costs", "costing",
     "market", "markets", "forecast", "forecasts",
+    # "what" scores 88.9 against "Wheat", so every "what ..." question used to be about wheat
+    "what", "whats", "that",
 }
 
 
@@ -735,3 +737,66 @@ def get_seasonality(entities: dict) -> dict:
         "n_years": int(sub["date"].dt.year.nunique()),
         "monthly_averages": {int(m): float(v) for m, v in monthly_avg.items()},
     }
+
+
+# ---------------------------------------------------------------------------
+# Market locations
+# ---------------------------------------------------------------------------
+
+APP_URL = "https://bei-smart.streamlit.app"
+
+
+def _locations() -> pd.DataFrame:
+    from src.sell import market_coords
+
+    return market_coords(HISTORICAL).set_index("market")
+
+
+LOCATIONS = _locations()
+
+
+def get_market_location(question: str) -> dict:
+    """Where a named market is: county, coordinates, what is priced there, and map links.
+
+    Matches against every market with coordinates (wider than the forecast/alert sets),
+    so "where is Gikomba" works even with no forecast there.
+    """
+    from urllib.parse import quote
+
+    choices = list(LOCATIONS.index) + list(MARKET_ALIASES.keys())
+    match, _ = _best_fuzzy_match(question, choices)
+    if match is None:
+        return {"status": "no_market"}
+    market = MARKET_ALIASES.get(match.lower(), match)
+    if market not in LOCATIONS.index:
+        return {"status": "no_market", "requested": market}
+    row = LOCATIONS.loc[market]
+    recent = HISTORICAL[(HISTORICAL["market"] == market)
+                        & (HISTORICAL["date"] >= HISTORICAL_MAX_DATE - pd.DateOffset(months=12))]
+    fc = FORECASTS[FORECASTS["market"] == market]["commodity"]
+    fc_commodity = "Maize" if (fc == "Maize").any() else (fc.iloc[0] if len(fc) else None)
+    return {
+        "status": "found",
+        "market": market,
+        "county": MARKET_REGION_MAP.get(market),
+        "lat": float(row["lat"]),
+        "lon": float(row["lon"]),
+        "approx": bool(row["approx"]),
+        "commodities": sorted(recent["commodity"].unique().tolist()),
+        "app_map_url": f"{APP_URL}/Alerts?market={quote(market)}",
+        "google_maps_url": f"https://www.google.com/maps?q={row['lat']:.5f},{row['lon']:.5f}",
+        "forecast_url": (f"{APP_URL}/Forecast?commodity={quote(fc_commodity)}&market={quote(market)}"
+                         if fc_commodity else None),
+    }
+
+
+def get_county_markets(question: str) -> dict:
+    """Markets AgriPulse tracks in the county the question names (fuzzy, so 'Uasin Gishu' or 'nakuru')."""
+    counties = sorted({c for c in MARKET_REGION_MAP.values() if isinstance(c, str)})
+    match, _ = _best_fuzzy_match(question.replace("-", " "), counties + [c.replace("-", " ") for c in counties])
+    if match is None:
+        return {"status": "no_county", "counties": counties}
+    county = next(c for c in counties if c.replace("-", " ").lower() == match.replace("-", " ").lower())
+    markets = sorted(m for m, c in MARKET_REGION_MAP.items() if c == county)
+    return {"status": "found", "county": county, "markets": markets,
+            "mapped": [m for m in markets if m in LOCATIONS.index]}

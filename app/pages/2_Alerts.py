@@ -101,6 +101,31 @@ def alert_card(row) -> None:
                                        "pricetype": row["pricetype"]})
 
 
+# ?market=Kitale (links from the chat): show that market on its own zoomed-in map first.
+focus = st.query_params.get("market")
+spot = coords[coords["market"] == focus]
+if focus and not spot.empty:
+    lat, lon = float(spot["lat"].iloc[0]), float(spot["lon"].iloc[0])
+    here = anomalies[anomalies["market"] == focus]
+    with st.container(border=True):
+        st.markdown(f"#### 📍 {focus}" + (f" · {market_region_map[focus]}" if market_region_map.get(focus) else ""))
+        unusual = here[here["status"] != "NORMAL"]
+        st.caption(t(f"{len(here)} prices monitored here · {len(unusual)} unusual",
+                     f"Bei {len(here)} zinafuatiliwa hapa · {len(unusual)} si za kawaida")
+                   + (t(" · placed at the centre of its county", " · imewekwa katikati ya kaunti")
+                      if bool(spot["approx"].iloc[0]) else ""))
+        fmap = folium.Map(location=[lat, lon], zoom_start=12)
+        folium.Marker([lat, lon], tooltip=focus,
+                      popup=folium.Popup(f"<b>{focus}</b><br>" + "<br>".join(
+                          f"{r.commodity} ({r.pricetype}): KES {r.latest_price:.0f} · {r.status}"
+                          for r in here.itertuples()), max_width=320)).add_to(fmap)
+        st_folium(fmap, use_container_width=True, height=360, returned_objects=[], key="focus_map")
+        st.link_button(t("Open in Google Maps", "Fungua kwenye Google Maps"),
+                       f"https://www.google.com/maps?q={lat:.5f},{lon:.5f}")
+elif focus:
+    st.info(t(f"No map location for “{focus}”. Showing all markets.",
+              f"Hakuna mahali pa “{focus}” kwenye ramani. Masoko yote yanaonyeshwa."))
+
 list_tab, map_tab = st.tabs([t("List", "Orodha"), t("Map", "Ramani")])
 
 with list_tab:

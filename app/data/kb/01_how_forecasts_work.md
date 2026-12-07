@@ -1,7 +1,15 @@
-# How AgriPulse Forecasts Are Made
+# How AgriPulse Forecasts Are Made / Jinsi utabiri wa bei wa AgriPulse unavyotengenezwa
 
+## English
 AgriPulse serves around 270 live forecast series across about 80 markets in all eight of Kenya's regions. Most are maize, beans, sorghum, millet and rice, with a few others such as groundnuts, maize flour and wheat. Each series has forecasts at three horizons: 3, 6, and 12 months. Every series is modelled on its own rather than pooled together, because a single model trained across all series learns an average that fits none of them well.
 
 Four models are used: Prophet, SARIMA, Chronos-2 (a pre-trained foundation model that needs no fitting and forecasts related series together), and a LightGBM model trained across all series at once. Series with seven or more years of history are served as a weighted blend of the two models that did best on a validation year, with the more accurate one counting for more; this is roughly four series in ten. Shorter series, the majority, are served by Chronos-2 alone, because there is not enough history to pick between models fairly. Accuracy is then measured on a further twelve months that played no part in the choice. Across all served series the typical (median) test error is around 8–10%, and every forecast is refitted each month when new data arrives.
 
 The forecasts you see are pre-computed from this pipeline, not generated on the spot. Each one carries the model that produced it, its measured test error, and a confidence label, so the number comes with a sense of how much to trust it.
+
+## Kiswahili
+AgriPulse ina takriban bei 270 zinazotabiriwa moja kwa moja katika masoko karibu 80, kwenye maeneo yote manane ya Kenya. Nyingi ni mahindi (maize), maharagwe (beans), mtama (sorghum), wimbi/mawele (millet) na mchele (rice), pamoja na chache nyingine kama njugu (groundnuts), unga wa mahindi (maize flour) na ngano (wheat). Kila bei ina utabiri wa vipindi vitatu: miezi 3, 6 na 12. Kila bei inaundiwa modeli yake peke yake badala ya kuchanganywa na nyingine, kwa sababu modeli moja iliyofunzwa kwa bei zote hujifunza wastani usiofaa yoyote kati yao vizuri.
+
+Modeli nne hutumika: Prophet, SARIMA, Chronos-2 (modeli iliyofunzwa tayari isiyohitaji kufunzwa upya na inayotabiri bei zinazohusiana pamoja), na modeli ya LightGBM iliyofunzwa kwa bei zote kwa wakati mmoja. Bei zenye historia ya miaka saba au zaidi hutabiriwa kwa mchanganyiko wenye uzito wa modeli mbili zilizofanya vizuri zaidi kwenye mwaka wa majaribio, ile sahihi zaidi ikipewa uzito zaidi; hizi ni takriban bei nne kati ya kumi. Bei zenye historia fupi, ambazo ndizo nyingi, hutabiriwa na Chronos-2 peke yake, kwa sababu hakuna historia ya kutosha kuchagua kati ya modeli kwa haki. Usahihi kisha hupimwa kwenye miezi kumi na miwili mingine ambayo haikutumika kuchagua. Kwa bei zote zinazotolewa, kosa la kawaida (la kati) la majaribio ni karibu asilimia 8–10, na kila utabiri hufanywa upya kila mwezi data mpya inapofika.
+
+Utabiri unaouona umekokotolewa mapema kupitia mfumo huu, haukokotolewi papo hapo. Kila utabiri unaonyesha modeli iliyoutoa, kosa lake lililopimwa, na kiwango cha uaminifu, ili namba ije pamoja na kiasi gani cha kuiamini.
