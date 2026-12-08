@@ -1,4 +1,4 @@
-"""Where to sell: wholesale prices in other markets, net of an adjustable transport cost."""
+"""Where to sell: wholesale prices in other markets, net of an estimated transport cost (vehicle + diesel price)."""
 
 import sys
 from pathlib import Path
@@ -63,27 +63,23 @@ vehicle = st.segmented_control(
     format_func=lambda v: t("Lorry (about 10 t)", "Lori (takriban tani 10)") if v == "lorry"
     else t("Canter / pickup (about 3 t)", "Canter / pick-up (takriban tani 3)"),
 ) or "lorry"
-c3, c4 = st.columns(2)
-qty = c3.number_input(t(f"How much to sell ({'bags' if bag else 'kg'})", f"Kiasi cha kuuza ({'magunia' if bag else 'kilo'})"),
+qty = st.number_input(t(f"How much to sell ({'bags' if bag else 'kg'})", f"Kiasi cha kuuza ({'magunia' if bag else 'kilo'})"),
                       min_value=1, value=10 if bag else 900, step=1 if bag else 90, key=f"qty_{unit_kg}")
 diesel = latest_diesel()
 litres, payload = VEHICLES[vehicle]
-rate = diesel_rate(None if diesel is None else diesel["diesel_nairobi_ksh_l"], vehicle)
-fuel_note = ("" if diesel is None else
-             t(f" Worked out from diesel at KES {diesel['diesel_nairobi_ksh_l']:,.0f}/L (Nairobi, "
-               f"{month_year(diesel['month'])}, EPRA): about {litres} L per 100 km carrying {payload:,} kg, "
-               f"coming back half-loaded, with fuel about {FUEL_SHARE:.0%} of the trip cost.",
-               f" Imekokotolewa kutoka bei ya dizeli KES {diesel['diesel_nairobi_ksh_l']:,.0f} kwa lita (Nairobi, "
-               f"{month_year(diesel['month'], 'sw')}, EPRA): takriban lita {litres} kila km 100 ikibeba kilo "
-               f"{payload:,}, ikirudi na nusu mzigo, na mafuta yakiwa takriban {FUEL_SHARE:.0%} ya gharama ya safari."))
-per_unit = c4.number_input(
-    t(f"Transport cost (KES per {unit} for every 100 km)", f"Gharama ya usafiri (KES kwa {unit} kila km 100)"),
-    min_value=0 if bag else 0.0, value=round(rate * unit_kg) if bag else round(rate, 2),
-    step=10 if bag else 0.1, key=f"rate_{unit_kg}_{vehicle}",
-    help=t("An estimate, not a quote; use more for rough roads. Change it if you have a transporter's price.",
-           "Makadirio tu, si bei kamili; weka zaidi kwa barabara mbaya. Badilisha ukiwa na bei ya msafirishaji.")
-    + fuel_note,
-)
+rate = diesel_rate(None if diesel is None else diesel["diesel_nairobi_ksh_l"], vehicle)  # KES per kg per 100 km
+per_unit = rate * unit_kg
+st.info(t(f"**Estimated transport: about KES {per_unit:,.0f} per {unit} for every 100 km.** "
+          "This is an estimate, not a transporter's price: confirm before you load.",
+          f"**Makadirio ya usafiri: takriban KES {per_unit:,.0f} kwa {unit} kila km 100.** "
+          "Haya ni makadirio, si bei ya msafirishaji: thibitisha kabla ya kupakia."))
+if diesel is not None:
+    st.caption(t(f"Based on diesel at KES {diesel['diesel_nairobi_ksh_l']:,.0f}/L (Nairobi, {month_year(diesel['month'])}, EPRA), "
+                 f"about {litres} L per 100 km carrying {payload:,} kg, a half-loaded trip back, and fuel being about "
+                 f"{FUEL_SHARE:.0%} of the trip cost. Updated monthly.",
+                 f"Kulingana na dizeli KES {diesel['diesel_nairobi_ksh_l']:,.0f} kwa lita (Nairobi, "
+                 f"{month_year(diesel['month'], 'sw')}, EPRA), takriban lita {litres} kila km 100 ikibeba kilo {payload:,}, "
+                 f"kurudi na nusu mzigo, na mafuta yakiwa takriban {FUEL_SHARE:.0%} ya gharama ya safari. Husasishwa kila mwezi."))
 kg = qty * unit_kg
 
 ranked = options(here, coords, origin, per_unit / unit_kg)
@@ -93,8 +89,8 @@ best = ranked.iloc[0]
 st.markdown(f"**{t('Price in', 'Bei')} {origin}:** {fmt_price(local['price_per_kg'], commodity, lang)} "
             f"· {t('wholesale', 'jumla')}, {month_year(local['date'], lang)}")
 if best["market"] == origin:
-    st.success(t(f"Sell in {origin}: no other market pays enough to cover transport at this rate.",
-                 f"Uza {origin}: hakuna soko lingine linalolipa vya kutosha kugharamia usafiri kwa kiwango hiki."))
+    st.success(t(f"Sell in {origin}: no other market pays enough to cover the estimated transport.",
+                 f"Uza {origin}: hakuna soko lingine linalolipa vya kutosha kugharamia makadirio ya usafiri."))
 else:
     st.success(t(f"Best: {best['market']} ({best['km']:,.0f} km) — about KES {best['net_gain'] * kg:,.0f} "
                  f"more for your load after transport.",
