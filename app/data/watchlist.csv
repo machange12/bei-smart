@@ -1,53 +1,56 @@
 commodity,market,pricetype,n_records,months_stale,cv,source,last_obs,months_to_go,region,eligible_from
-Rice,Katito,Retail,48,3,26.0,KAMIS,2026-08-01,1,Nyanza,Dec 2026
-Rice,Katito,Wholesale,48,3,21.52,KAMIS,2026-08-01,1,Nyanza,Dec 2026
-Rice,Maua,Retail,39,2,13.8,KAMIS,2026-09-01,1,Eastern,Dec 2026
-Rice,Maua,Wholesale,39,2,15.64,KAMIS,2026-09-01,1,Eastern,Dec 2026
-Peas (dry),Kerugoya,Retail,37,2,10.52,KAMIS,2026-09-01,3,Central,Feb 2027
-Peas (dry),Kerugoya,Wholesale,37,2,8.71,KAMIS,2026-09-01,3,Central,Feb 2027
-Rice,Kangemi,Wholesale,49,2,11.17,WFP,2026-09-01,3,Nairobi,Feb 2027
-Beans (mixed),Embu,Retail,78,2,31.69,FEWS,2026-09-01,4,Eastern,Mar 2027
-Beans red haricot (wairimu),Kibuye,Retail,48,2,21.7,KAMIS,2026-09-01,4,Nyanza,Mar 2027
-Beans rosecoco,Kerugoya,Retail,45,2,17.13,KAMIS,2026-09-01,4,Central,Mar 2027
-Beans rosecoco,Kerugoya,Wholesale,45,2,20.54,KAMIS,2026-09-01,4,Central,Mar 2027
-Beans rosecoco,Muhoroni,Wholesale,48,2,24.18,KAMIS,2026-09-01,4,Nyanza,Mar 2027
-Ground nuts,Muhoroni,Retail,48,2,26.52,KAMIS,2026-09-01,4,Nyanza,Mar 2027
-Maize,Mkunguni,Retail,69,2,31.12,FEWS,2026-09-01,4,Coast,Mar 2027
-Maize flour,Kibuye,Retail,48,2,22.72,KAMIS,2026-09-01,4,Nyanza,Mar 2027
-Finger millet,Kagio,Retail,47,3,14.88,KAMIS,2026-08-01,5,Central,Apr 2027
-Finger millet,Kagio,Wholesale,47,3,16.49,KAMIS,2026-08-01,5,Central,Apr 2027
-Green maize,Makutano Kirinyaga,Retail,47,2,28.36,KAMIS,2026-09-01,5,Central,Apr 2027
-Green maize,Makutano Kirinyaga,Wholesale,47,2,28.31,KAMIS,2026-09-01,5,Central,Apr 2027
-Ground nuts,Katito,Retail,47,3,15.09,KAMIS,2026-08-01,5,Nyanza,Apr 2027
-Ground nuts,Katito,Wholesale,47,3,20.23,KAMIS,2026-08-01,5,Nyanza,Apr 2027
-Maize,Mulot,Wholesale,47,2,27.12,KAMIS,2026-09-01,5,Rift Valley,Apr 2027
-Maize,Wote,Retail,74,2,30.68,FEWS,2026-09-01,5,Eastern,Apr 2027
-Peas (dry),Nkubu,Retail,44,2,17.29,KAMIS,2026-09-01,5,Eastern,Apr 2027
-Peas (dry),Nkubu,Wholesale,44,2,14.91,KAMIS,2026-09-01,5,Eastern,Apr 2027
-Beans (mixed),Makutano,Retail,50,2,19.06,FEWS,2026-09-01,8,Rift Valley,Jul 2027
-Beans (mixed),Nakuru,Retail,77,2,37.22,FEWS,2026-09-01,8,Rift Valley,Jul 2027
-Beans (yellow-green),Kerugoya,Retail,47,2,25.98,KAMIS,2026-09-01,8,Central,Jul 2027
-Beans red haricot (wairimu),Kerugoya,Retail,47,2,23.64,KAMIS,2026-09-01,8,Central,Jul 2027
-Beans red haricot (wairimu),Kerugoya,Wholesale,47,2,27.66,KAMIS,2026-09-01,8,Central,Jul 2027
-Beans red haricot (wairimu),Makutano Kirinyaga,Retail,47,2,17.73,KAMIS,2026-09-01,8,Central,Jul 2027
-Beans rosecoco,Muhoroni,Retail,47,2,24.45,KAMIS,2026-09-01,8,Nyanza,Jul 2027
-Ground nuts,Kangemi,Retail,47,2,15.73,KAMIS,2026-09-01,8,Nairobi,Jul 2027
-Maize,Kibauni Kilifi,Retail,28,2,16.93,FEWS,2026-09-01,8,Coast,Jul 2027
-Maize,Makutano Kirinyaga,Retail,47,2,36.9,KAMIS,2026-09-01,8,Central,Jul 2027
-Beans (mixed),Makutano Kirinyaga,Retail,28,2,18.96,KAMIS,2026-09-01,9,Central,Aug 2027
-Beans (mixed),Makutano Kirinyaga,Wholesale,28,2,18.75,KAMIS,2026-09-01,9,Central,Aug 2027
-Beans (yellow-green),Kangemi,Retail,46,3,18.44,KAMIS,2026-08-01,9,Nairobi,Aug 2027
-Maize,Daraja Mbili,Retail,76,2,29.18,FEWS,2026-09-01,9,Nyanza,Aug 2027
-Wheat flour,Kibuye,Retail,45,2,14.66,KAMIS,2026-09-01,10,Nyanza,Sep 2027
-Beans (mixed),Ngurubani,Retail,35,2,13.96,KAMIS,2026-09-01,11,Central,Oct 2027
-Beans (mixed),Ngurubani,Wholesale,35,2,16.43,KAMIS,2026-09-01,11,Central,Oct 2027
-Beans red haricot (wairimu),Kangemi,Retail,46,2,20.96,KAMIS,2026-09-01,12,Nairobi,Nov 2027
-Beans red haricot (wairimu),Kangemi,Wholesale,46,2,21.77,KAMIS,2026-09-01,12,Nairobi,Nov 2027
-Beans red haricot (wairimu),Makutano Kirinyaga,Wholesale,46,2,15.9,KAMIS,2026-09-01,12,Central,Nov 2027
-Ground nuts,Muhoroni,Wholesale,46,2,24.69,KAMIS,2026-09-01,12,Nyanza,Nov 2027
-Maize,Makutano Kirinyaga,Wholesale,46,2,31.86,KAMIS,2026-09-01,12,Central,Nov 2027
-Maize,Siaya,Retail,76,2,27.42,FEWS,2026-09-01,12,Nyanza,Nov 2027
-Rice,Kangemi,Retail,49,2,25.36,KAMIS,2026-09-01,12,Nairobi,Nov 2027
-Rice,Kerugoya,Retail,46,2,14.41,KAMIS,2026-09-01,12,Central,Nov 2027
-Rice,Kerugoya,Wholesale,46,2,14.13,KAMIS,2026-09-01,12,Central,Nov 2027
-Rice (paddy),Kibuye,Retail,37,2,16.11,KAMIS,2026-09-01,12,Nyanza,Nov 2027
+Beans (mixed),Embu,Retail,81,0,31.23,FEWS,2026-12-01,1,Eastern,Jan 2027
+Peas (dry),Kerugoya,Retail,39,1,10.34,KAMIS,2026-11-01,1,Central,Jan 2027
+Peas (dry),Kerugoya,Wholesale,39,1,8.48,KAMIS,2026-11-01,1,Central,Jan 2027
+Beans red haricot (wairimu),Kibuye,Retail,50,1,21.25,KAMIS,2026-11-01,2,Nyanza,Feb 2027
+Beans rosecoco,Kerugoya,Retail,47,1,16.81,KAMIS,2026-11-01,2,Central,Feb 2027
+Beans rosecoco,Kerugoya,Wholesale,47,1,20.15,KAMIS,2026-11-01,2,Central,Feb 2027
+Beans rosecoco,Muhoroni,Wholesale,50,1,23.92,KAMIS,2026-11-01,2,Nyanza,Feb 2027
+Ground nuts,Muhoroni,Retail,50,1,25.97,KAMIS,2026-11-01,2,Nyanza,Feb 2027
+Maize flour,Kibuye,Retail,50,1,22.47,KAMIS,2026-11-01,2,Nyanza,Feb 2027
+Peas (dry),Nkubu,Retail,47,0,16.89,KAMIS,2026-12-01,2,Eastern,Feb 2027
+Peas (dry),Nkubu,Wholesale,47,0,14.59,KAMIS,2026-12-01,2,Eastern,Feb 2027
+Rice,Katito,Retail,50,1,25.47,KAMIS,2026-11-01,2,Nyanza,Feb 2027
+Rice,Katito,Wholesale,50,1,21.07,KAMIS,2026-11-01,2,Nyanza,Feb 2027
+Green maize,Makutano Kirinyaga,Retail,49,1,27.72,KAMIS,2026-11-01,3,Central,Mar 2027
+Green maize,Makutano Kirinyaga,Wholesale,49,1,27.75,KAMIS,2026-11-01,3,Central,Mar 2027
+Rice,Kangemi,Wholesale,49,3,11.17,WFP,2026-09-01,3,Nairobi,Mar 2027
+Maize,Mkunguni,Retail,69,3,31.12,FEWS,2026-09-01,4,Coast,Apr 2027
+Maize,Wote,Retail,74,3,30.68,FEWS,2026-09-01,5,Eastern,May 2027
+Beans (yellow-green),Kerugoya,Retail,49,1,25.8,KAMIS,2026-11-01,6,Central,Jun 2027
+Beans red haricot (wairimu),Kerugoya,Retail,49,1,23.51,KAMIS,2026-11-01,6,Central,Jun 2027
+Beans red haricot (wairimu),Kerugoya,Wholesale,49,1,27.45,KAMIS,2026-11-01,6,Central,Jun 2027
+Beans red haricot (wairimu),Makutano Kirinyaga,Retail,49,1,17.71,KAMIS,2026-11-01,6,Central,Jun 2027
+Beans rosecoco,Muhoroni,Retail,49,1,24.09,KAMIS,2026-11-01,6,Nyanza,Jun 2027
+Finger millet,Kagio,Retail,49,1,14.61,KAMIS,2026-11-01,6,Central,Jun 2027
+Finger millet,Kagio,Wholesale,49,1,16.16,KAMIS,2026-11-01,6,Central,Jun 2027
+Ground nuts,Katito,Retail,49,1,14.91,KAMIS,2026-11-01,6,Nyanza,Jun 2027
+Ground nuts,Katito,Wholesale,49,1,20.33,KAMIS,2026-11-01,6,Nyanza,Jun 2027
+Maize,Makutano Kirinyaga,Retail,49,1,36.71,KAMIS,2026-11-01,6,Central,Jun 2027
+Maize,Mulot,Wholesale,49,0,26.6,KAMIS,2026-12-01,6,Rift Valley,Jun 2027
+Beans (mixed),Makutano Kirinyaga,Retail,30,1,18.65,KAMIS,2026-11-01,7,Central,Jul 2027
+Beans (mixed),Makutano Kirinyaga,Wholesale,30,1,18.2,KAMIS,2026-11-01,7,Central,Jul 2027
+Beans (mixed),Makutano,Retail,50,3,19.06,FEWS,2026-09-01,8,Rift Valley,Aug 2027
+Beans (mixed),Nakuru,Retail,77,3,37.22,FEWS,2026-09-01,8,Rift Valley,Aug 2027
+Ground nuts,Kangemi,Retail,47,3,15.73,KAMIS,2026-09-01,8,Nairobi,Aug 2027
+Maize,Kibauni Kilifi,Retail,28,3,16.93,FEWS,2026-09-01,8,Coast,Aug 2027
+Wheat flour,Kibuye,Retail,47,1,14.33,KAMIS,2026-11-01,8,Nyanza,Aug 2027
+Beans (mixed),Ngurubani,Retail,37,1,13.66,KAMIS,2026-11-01,9,Central,Sep 2027
+Beans (mixed),Ngurubani,Wholesale,37,1,16.04,KAMIS,2026-11-01,9,Central,Sep 2027
+Maize,Daraja Mbili,Retail,76,3,29.18,FEWS,2026-09-01,9,Nyanza,Sep 2027
+Beans red haricot (wairimu),Makutano Kirinyaga,Wholesale,48,1,16.25,KAMIS,2026-11-01,10,Central,Oct 2027
+Ground nuts,Muhoroni,Wholesale,48,1,24.34,KAMIS,2026-11-01,10,Nyanza,Oct 2027
+Maize,Makutano Kirinyaga,Wholesale,48,1,31.41,KAMIS,2026-11-01,10,Central,Oct 2027
+Rice,Kerugoya,Retail,48,1,14.09,KAMIS,2026-11-01,10,Central,Oct 2027
+Rice,Kerugoya,Wholesale,48,1,13.85,KAMIS,2026-11-01,10,Central,Oct 2027
+Rice (paddy),Kibuye,Retail,39,1,15.73,KAMIS,2026-11-01,10,Nyanza,Oct 2027
+Peas (dry),Maua,Retail,35,0,18.62,KAMIS,2026-12-01,11,Eastern,Nov 2027
+Peas (dry),Maua,Wholesale,35,0,18.77,KAMIS,2026-12-01,11,Eastern,Nov 2027
+Beans red haricot (wairimu),Kangemi,Retail,46,3,20.96,KAMIS,2026-09-01,12,Nairobi,Dec 2027
+Beans red haricot (wairimu),Kangemi,Wholesale,46,3,21.77,KAMIS,2026-09-01,12,Nairobi,Dec 2027
+Green maize,Voi,Wholesale,37,1,15.64,KAMIS,2026-11-01,12,Coast,Dec 2027
+Maize,Chebunyo,Retail,46,1,28.68,KAMIS,2026-11-01,12,Rift Valley,Dec 2027
+Maize,Chebunyo,Wholesale,46,1,28.12,KAMIS,2026-11-01,12,Rift Valley,Dec 2027
+Maize,Siaya,Retail,76,3,27.42,FEWS,2026-09-01,12,Nyanza,Dec 2027
+Rice,Kangemi,Retail,49,3,25.36,KAMIS,2026-09-01,12,Nairobi,Dec 2027
+Tomatoes,Kibuye,Wholesale,49,1,29.43,WFP,2026-11-01,12,Nyanza,Dec 2027
