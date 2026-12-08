@@ -1,780 +1,780 @@
 commodity,market,pricetype,latest_date,latest_price,normal_low,normal_high,status,deviation_pct
-Beans (dolichos),Kangemi,Wholesale,2026-09-01,88.89,0.0,247.09,NORMAL,0.0
+Beans (dolichos),Kangemi,Wholesale,2026-09-01,88.89,36.52,247.09,NORMAL,0.0
 Beans (dry),Nakuru,Retail,2026-06-01,137.9,123.03,150.37,NORMAL,0.0
-Beans (mixed),Ahero,Retail,2026-09-01,132.9,111.85,187.18,NORMAL,0.0
-Beans (mixed),Bomet,Retail,2026-09-01,168.8,107.11,182.81,NORMAL,0.0
-Beans (mixed),Bondeni,Retail,2026-03-01,110.0,43.75,213.75,NORMAL,0.0
-Beans (mixed),Bondeni,Wholesale,2026-03-01,87.5,25.0,185.0,NORMAL,0.0
-Beans (mixed),Bondo,Retail,2026-09-01,166.7,72.33,317.83,NORMAL,0.0
-Beans (mixed),Bumala,Retail,2026-09-01,155.0,71.29,281.19,NORMAL,0.0
-Beans (mixed),Bungoma,Retail,2026-09-01,141.7,99.25,209.01,NORMAL,0.0
-Beans (mixed),Burma,Retail,2026-09-01,198.2,174.16,215.44,NORMAL,0.0
-Beans (mixed),Busia,Retail,2026-09-01,154.8,121.11,224.81,NORMAL,0.0
-Beans (mixed),Butere,Retail,2026-09-01,148.3,96.0,255.8,NORMAL,0.0
-Beans (mixed),Chuka,Retail,2026-09-01,115.1,69.49,171.03,NORMAL,0.0
-Beans (mixed),Daraja Mbili,Retail,2026-09-01,174.7,8.76,242.99,NORMAL,0.0
-Beans (mixed),Eldoret,Retail,2026-09-01,200.0,78.32,241.62,NORMAL,0.0
-Beans (mixed),Eldoret,Wholesale,2026-09-01,131.67,12.14,240.18,NORMAL,0.0
-Beans (mixed),Embu,Retail,2026-09-01,157.9,74.4,184.0,NORMAL,0.0
-Beans (mixed),Embu,Wholesale,2026-09-01,75.0,8.34,163.9,NORMAL,0.0
-Beans (mixed),Embu-Mbeere,Retail,2026-10-01,120.0,90.0,156.0,NORMAL,0.0
-Beans (mixed),Gakoromere,Retail,2026-09-01,122.4,99.12,185.49,NORMAL,0.0
-Beans (mixed),Gatundu,Retail,2026-09-01,146.7,129.75,192.11,NORMAL,0.0
-Beans (mixed),Gikomba,Retail,2026-09-01,192.5,131.49,235.46,NORMAL,0.0
-Beans (mixed),Githurai,Retail,2026-09-01,115.8,102.95,176.99,NORMAL,0.0
-Beans (mixed),Hola,Retail,2026-09-01,170.0,91.25,221.25,NORMAL,0.0
-Beans (mixed),Homabay,Retail,2026-07-01,162.2,116.65,218.41,NORMAL,0.0
-Beans (mixed),Iciara,Retail,2026-09-01,157.8,110.64,193.74,NORMAL,0.0
-Beans (mixed),Isiolo,Retail,2026-09-01,145.2,41.43,247.14,NORMAL,0.0
-Beans (mixed),Iten,Retail,2026-08-01,145.7,76.04,229.94,NORMAL,0.0
-Beans (mixed),Kabarnet,Retail,2026-02-01,162.8,87.03,278.68,NORMAL,0.0
-Beans (mixed),Kajiado,Retail,2026-09-01,158.7,67.49,278.31,NORMAL,0.0
-Beans (mixed),Kakamega,Retail,2026-09-01,131.0,82.09,266.39,NORMAL,0.0
-Beans (mixed),Kalundu,Retail,2026-09-01,140.0,101.69,198.19,NORMAL,0.0
-Beans (mixed),Kangemi,Retail,2026-09-01,180.0,122.84,254.34,NORMAL,0.0
-Beans (mixed),Kapsabet,Retail,2026-09-01,153.9,112.82,216.63,NORMAL,0.0
-Beans (mixed),Karatina,Retail,2026-09-01,135.4,83.78,222.99,NORMAL,0.0
-Beans (mixed),Kawangware,Retail,2026-09-01,171.5,0.0,292.61,NORMAL,0.0
-Beans (mixed),Kayole,Retail,2026-09-01,140.0,133.2,177.08,NORMAL,0.0
-Beans (mixed),Kerugoya,Retail,2026-09-01,125.6,89.78,162.93,NORMAL,0.0
-Beans (mixed),Kerugoya,Wholesale,2026-09-01,95.0,31.86,220.88,NORMAL,0.0
+Beans (mixed),Ahero,Retail,2026-09-01,132.9,115.91,187.18,NORMAL,0.0
+Beans (mixed),Bomet,Retail,2026-09-01,168.8,111.37,182.81,NORMAL,0.0
+Beans (mixed),Bondeni,Retail,2026-03-01,110.0,65.18,213.75,NORMAL,0.0
+Beans (mixed),Bondeni,Wholesale,2026-03-01,87.5,47.66,185.0,NORMAL,0.0
+Beans (mixed),Bondo,Retail,2026-09-01,166.7,102.12,317.83,NORMAL,0.0
+Beans (mixed),Bumala,Retail,2026-09-01,155.0,95.65,281.19,NORMAL,0.0
+Beans (mixed),Bungoma,Retail,2026-09-01,141.7,107.43,209.01,NORMAL,0.0
+Beans (mixed),Burma,Retail,2026-09-01,198.2,175.15,215.44,NORMAL,0.0
+Beans (mixed),Busia,Retail,2026-09-01,154.8,127.77,224.81,NORMAL,0.0
+Beans (mixed),Butere,Retail,2026-09-01,148.3,110.74,255.8,NORMAL,0.0
+Beans (mixed),Chuka,Retail,2026-09-01,115.1,78.28,171.03,NORMAL,0.0
+Beans (mixed),Daraja Mbili,Retail,2026-09-01,174.7,47.14,242.99,NORMAL,0.0
+Beans (mixed),Eldoret,Retail,2026-09-01,200.0,94.97,241.62,NORMAL,0.0
+Beans (mixed),Eldoret,Wholesale,2026-09-01,131.67,48.99,240.18,NORMAL,0.0
+Beans (mixed),Embu,Retail,2026-09-01,157.9,83.93,184.0,NORMAL,0.0
+Beans (mixed),Embu,Wholesale,2026-09-01,75.0,33.46,163.9,NORMAL,0.0
+Beans (mixed),Embu-Mbeere,Retail,2026-10-01,120.0,93.82,156.0,NORMAL,0.0
+Beans (mixed),Gakoromere,Retail,2026-09-01,122.4,104.68,185.49,NORMAL,0.0
+Beans (mixed),Gatundu,Retail,2026-09-01,146.7,132.41,192.11,NORMAL,0.0
+Beans (mixed),Gikomba,Retail,2026-09-01,192.5,137.76,235.46,NORMAL,0.0
+Beans (mixed),Githurai,Retail,2026-09-01,115.8,107.16,176.99,NORMAL,0.0
+Beans (mixed),Hola,Retail,2026-09-01,170.0,102.36,221.25,NORMAL,0.0
+Beans (mixed),Homabay,Retail,2026-07-01,162.2,123.22,218.41,NORMAL,0.0
+Beans (mixed),Iciara,Retail,2026-09-01,157.8,115.52,193.74,NORMAL,0.0
+Beans (mixed),Isiolo,Retail,2026-09-01,145.2,67.82,247.14,NORMAL,0.0
+Beans (mixed),Iten,Retail,2026-08-01,145.7,91.51,229.94,NORMAL,0.0
+Beans (mixed),Kabarnet,Retail,2026-02-01,162.8,107.01,278.68,NORMAL,0.0
+Beans (mixed),Kajiado,Retail,2026-09-01,158.7,92.43,278.31,NORMAL,0.0
+Beans (mixed),Kakamega,Retail,2026-09-01,131.0,101.45,266.39,NORMAL,0.0
+Beans (mixed),Kalundu,Retail,2026-09-01,140.0,108.26,198.19,NORMAL,0.0
+Beans (mixed),Kangemi,Retail,2026-09-01,180.0,132.42,254.34,NORMAL,0.0
+Beans (mixed),Kapsabet,Retail,2026-09-01,153.9,119.76,216.63,NORMAL,0.0
+Beans (mixed),Karatina,Retail,2026-09-01,135.4,96.61,222.99,NORMAL,0.0
+Beans (mixed),Kawangware,Retail,2026-09-01,171.5,23.44,292.61,NORMAL,0.0
+Beans (mixed),Kayole,Retail,2026-09-01,140.0,134.59,177.08,NORMAL,0.0
+Beans (mixed),Kerugoya,Retail,2026-09-01,125.6,94.3,162.93,NORMAL,0.0
+Beans (mixed),Kerugoya,Wholesale,2026-09-01,95.0,58.25,220.88,NORMAL,0.0
 Beans (mixed),Kiambu,Retail,2026-09-01,170.5,156.65,191.46,NORMAL,0.0
-Beans (mixed),Kianjai,Retail,2026-09-01,102.3,68.54,172.15,NORMAL,0.0
-Beans (mixed),Kiboswa,Retail,2026-09-01,151.8,98.04,225.39,NORMAL,0.0
+Beans (mixed),Kianjai,Retail,2026-09-01,102.3,77.64,172.15,NORMAL,0.0
+Beans (mixed),Kiboswa,Retail,2026-09-01,151.8,108.42,225.39,NORMAL,0.0
 Beans (mixed),Kibuye,Retail,2026-09-01,151.5,145.7,178.07,NORMAL,0.0
-Beans (mixed),Kilifi,Retail,2026-10-01,128.0,96.25,170.25,NORMAL,0.0
-Beans (mixed),Kimulot,Retail,2026-09-01,132.9,93.7,152.79,NORMAL,0.0
-Beans (mixed),Kipkaren,Retail,2026-09-01,173.9,74.76,254.61,NORMAL,0.0
-Beans (mixed),Kiriaini,Retail,2026-02-01,115.1,22.09,155.59,NORMAL,0.0
-Beans (mixed),Kiritiri,Retail,2026-09-01,166.7,53.67,233.92,NORMAL,0.0
-Beans (mixed),Kisumu,Wholesale,2026-09-01,130.93,104.99,185.87,NORMAL,0.0
-Beans (mixed),Kitale,Retail,2026-09-01,132.1,102.04,180.19,NORMAL,0.0
-Beans (mixed),Kitale Municipality,Retail,2026-03-01,115.0,65.0,185.0,NORMAL,0.0
-Beans (mixed),Kitale Municipality,Wholesale,2026-03-01,92.22,44.69,157.19,NORMAL,0.0
-Beans (mixed),Kitui,Retail,2026-10-01,133.0,116.88,151.88,NORMAL,0.0
-Beans (mixed),Kongowea,Retail,2026-09-01,125.0,56.3,147.41,NORMAL,0.0
-Beans (mixed),Korokocho,Retail,2026-09-01,181.8,98.08,218.98,NORMAL,0.0
-Beans (mixed),Kutus,Retail,2026-09-01,117.4,91.4,155.6,NORMAL,0.0
-Beans (mixed),Kwale,Retail,2026-09-01,120.0,68.75,248.75,NORMAL,0.0
+Beans (mixed),Kilifi,Retail,2026-10-01,128.0,100.66,170.25,NORMAL,0.0
+Beans (mixed),Kimulot,Retail,2026-09-01,132.9,96.77,152.79,NORMAL,0.0
+Beans (mixed),Kipkaren,Retail,2026-09-01,173.9,94.24,254.61,NORMAL,0.0
+Beans (mixed),Kiriaini,Retail,2026-02-01,115.1,40.8,155.59,NORMAL,0.0
+Beans (mixed),Kiritiri,Retail,2026-09-01,166.7,75.38,233.92,NORMAL,0.0
+Beans (mixed),Kisumu,Wholesale,2026-09-01,130.93,109.81,185.87,NORMAL,0.0
+Beans (mixed),Kitale,Retail,2026-09-01,132.1,106.69,180.19,NORMAL,0.0
+Beans (mixed),Kitale Municipality,Retail,2026-03-01,115.0,76.61,185.0,NORMAL,0.0
+Beans (mixed),Kitale Municipality,Wholesale,2026-03-01,92.22,57.03,157.19,NORMAL,0.0
+Beans (mixed),Kitui,Retail,2026-10-01,133.0,117.91,151.88,NORMAL,0.0
+Beans (mixed),Kongowea,Retail,2026-09-01,125.0,64.55,147.41,NORMAL,0.0
+Beans (mixed),Korokocho,Retail,2026-09-01,181.8,107.67,218.98,NORMAL,0.0
+Beans (mixed),Kutus,Retail,2026-09-01,117.4,95.0,155.6,NORMAL,0.0
+Beans (mixed),Kwale,Retail,2026-09-01,120.0,88.77,248.75,NORMAL,0.0
 Beans (mixed),Lamu,Retail,2026-10-01,172.0,157.5,192.5,NORMAL,0.0
-Beans (mixed),Lodwar,Retail,2026-07-01,144.0,57.1,221.5,NORMAL,0.0
-Beans (mixed),Machakos,Retail,2026-09-01,160.0,76.62,242.03,NORMAL,0.0
-Beans (mixed),Majengo,Retail,2026-09-01,140.5,80.38,179.38,NORMAL,0.0
-Beans (mixed),Makueni,Retail,2026-10-01,152.0,123.12,170.12,NORMAL,0.0
-Beans (mixed),Makutano,Retail,2026-09-01,160.0,55.34,203.46,NORMAL,0.0
-Beans (mixed),Makutano Kirinyaga,Retail,2026-09-01,125.0,70.0,150.0,NORMAL,0.0
-Beans (mixed),Makutano Kirinyaga,Wholesale,2026-09-01,110.0,42.71,152.15,NORMAL,0.0
-Beans (mixed),Makuyu,Retail,2026-09-01,117.4,92.47,152.18,NORMAL,0.0
-Beans (mixed),Marsabit,Retail,2026-10-01,125.0,104.12,149.12,NORMAL,0.0
-Beans (mixed),Maua,Retail,2026-09-01,95.0,45.21,191.31,NORMAL,0.0
-Beans (mixed),Maua,Wholesale,2026-09-01,83.33,49.98,138.9,NORMAL,0.0
-Beans (mixed),Mbale,Retail,2026-09-01,215.7,184.69,251.94,NORMAL,0.0
-Beans (mixed),Meru,Retail,2026-10-01,113.0,32.25,150.25,NORMAL,0.0
-Beans (mixed),Migori,Retail,2026-08-01,170.6,97.17,254.82,NORMAL,0.0
-Beans (mixed),Mkunguni,Retail,2026-09-01,166.7,50.0,290.0,NORMAL,0.0
-Beans (mixed),Mulot,Retail,2026-09-01,139.8,104.65,163.11,NORMAL,0.0
-Beans (mixed),Mumias,Retail,2026-09-01,146.5,79.58,262.23,NORMAL,0.0
-Beans (mixed),Mwembe Tayari,Retail,2026-09-01,119.2,79.96,149.59,NORMAL,0.0
-Beans (mixed),Nairobi,Wholesale,2026-09-01,95.97,49.03,163.44,NORMAL,0.0
-Beans (mixed),Nakuru,Retail,2026-09-01,137.7,90.47,164.44,NORMAL,0.0
-Beans (mixed),Nanyuki,Retail,2026-09-01,130.0,78.25,196.25,NORMAL,0.0
-Beans (mixed),Ngurubani,Retail,2026-09-01,110.0,90.62,145.62,NORMAL,0.0
-Beans (mixed),Ngurubani,Wholesale,2026-09-01,83.78,65.43,122.08,NORMAL,0.0
-Beans (mixed),Nyahururu,Retail,2026-02-01,129.8,37.0,190.41,NORMAL,0.0
-Beans (mixed),Nyeri,Retail,2026-09-01,130.0,102.19,172.89,NORMAL,0.0
-Beans (mixed),Nyeri-Kieni,Retail,2026-10-01,106.0,73.07,160.96,NORMAL,0.0
-Beans (mixed),Ol Kalou,Retail,2026-09-01,180.0,125.52,212.81,NORMAL,0.0
-Beans (mixed),Runyenjes,Retail,2026-09-01,156.7,81.78,197.86,NORMAL,0.0
-Beans (mixed),Siakago,Retail,2026-09-01,147.9,78.24,202.86,NORMAL,0.0
-Beans (mixed),Siaya,Retail,2026-09-01,166.7,155.35,238.76,NORMAL,0.0
-Beans (mixed),Soko Mjinga,Retail,2026-08-01,143.9,5.76,245.43,NORMAL,0.0
-Beans (mixed),Sotik,Retail,2026-09-01,166.8,119.42,181.03,NORMAL,0.0
-Beans (mixed),Taita Taveta,Retail,2026-10-01,121.0,114.0,164.0,NORMAL,0.0
-Beans (mixed),Thika,Retail,2026-09-01,148.3,131.07,208.53,NORMAL,0.0
+Beans (mixed),Lodwar,Retail,2026-07-01,144.0,76.05,221.5,NORMAL,0.0
+Beans (mixed),Machakos,Retail,2026-09-01,160.0,85.12,242.03,NORMAL,0.0
+Beans (mixed),Majengo,Retail,2026-09-01,140.5,88.06,179.38,NORMAL,0.0
+Beans (mixed),Makueni,Retail,2026-10-01,152.0,124.8,170.12,NORMAL,0.0
+Beans (mixed),Makutano,Retail,2026-09-01,160.0,71.97,203.46,NORMAL,0.0
+Beans (mixed),Makutano Kirinyaga,Retail,2026-09-01,125.0,76.07,150.0,NORMAL,0.0
+Beans (mixed),Makutano Kirinyaga,Wholesale,2026-09-01,110.0,54.79,152.15,NORMAL,0.0
+Beans (mixed),Makuyu,Retail,2026-09-01,117.4,95.63,152.18,NORMAL,0.0
+Beans (mixed),Marsabit,Retail,2026-10-01,125.0,105.89,149.12,NORMAL,0.0
+Beans (mixed),Maua,Retail,2026-09-01,95.0,62.69,191.31,NORMAL,0.0
+Beans (mixed),Maua,Wholesale,2026-09-01,83.33,58.45,138.9,NORMAL,0.0
+Beans (mixed),Mbale,Retail,2026-09-01,215.7,187.02,251.94,NORMAL,0.0
+Beans (mixed),Meru,Retail,2026-10-01,113.0,46.9,150.25,NORMAL,0.0
+Beans (mixed),Migori,Retail,2026-08-01,170.6,111.4,254.82,NORMAL,0.0
+Beans (mixed),Mkunguni,Retail,2026-09-01,166.7,81.99,290.0,NORMAL,0.0
+Beans (mixed),Mulot,Retail,2026-09-01,139.8,107.44,163.11,NORMAL,0.0
+Beans (mixed),Mumias,Retail,2026-09-01,146.5,98.94,262.23,NORMAL,0.0
+Beans (mixed),Mwembe Tayari,Retail,2026-09-01,119.2,84.45,149.59,NORMAL,0.0
+Beans (mixed),Nairobi,Wholesale,2026-09-01,95.97,61.25,163.44,NORMAL,0.0
+Beans (mixed),Nakuru,Retail,2026-09-01,137.7,94.04,164.44,NORMAL,0.0
+Beans (mixed),Nanyuki,Retail,2026-09-01,130.0,88.63,196.25,NORMAL,0.0
+Beans (mixed),Ngurubani,Retail,2026-09-01,110.0,93.36,145.62,NORMAL,0.0
+Beans (mixed),Ngurubani,Wholesale,2026-09-01,83.78,69.07,122.08,NORMAL,0.0
+Beans (mixed),Nyahururu,Retail,2026-02-01,129.8,56.72,190.41,NORMAL,0.0
+Beans (mixed),Nyeri,Retail,2026-09-01,130.0,106.22,172.89,NORMAL,0.0
+Beans (mixed),Nyeri-Kieni,Retail,2026-10-01,106.0,79.93,160.96,NORMAL,0.0
+Beans (mixed),Ol Kalou,Retail,2026-09-01,180.0,130.37,212.81,NORMAL,0.0
+Beans (mixed),Runyenjes,Retail,2026-09-01,156.7,91.68,197.86,NORMAL,0.0
+Beans (mixed),Siakago,Retail,2026-09-01,147.9,89.53,202.86,NORMAL,0.0
+Beans (mixed),Siaya,Retail,2026-09-01,166.7,159.14,238.76,NORMAL,0.0
+Beans (mixed),Soko Mjinga,Retail,2026-08-01,143.9,46.1,245.43,NORMAL,0.0
+Beans (mixed),Sotik,Retail,2026-09-01,166.8,122.19,181.03,NORMAL,0.0
+Beans (mixed),Taita Taveta,Retail,2026-10-01,121.0,115.99,164.0,NORMAL,0.0
+Beans (mixed),Thika,Retail,2026-09-01,148.3,134.94,208.53,NORMAL,0.0
 Beans (mixed),Toi,Retail,2026-09-01,200.0,180.0,220.0,NORMAL,0.0
-Beans (mixed),Turbo,Retail,2026-09-01,176.3,61.94,272.31,NORMAL,0.0
-Beans (mixed),Voi,Retail,2026-09-01,117.5,78.88,195.27,NORMAL,0.0
-Beans (mixed),Wajir,Retail,2026-09-01,142.5,75.0,195.0,NORMAL,0.0
+Beans (mixed),Turbo,Retail,2026-09-01,176.3,87.51,272.31,NORMAL,0.0
+Beans (mixed),Voi,Retail,2026-09-01,117.5,89.04,195.27,NORMAL,0.0
+Beans (mixed),Wajir,Retail,2026-09-01,142.5,85.87,195.0,NORMAL,0.0
 Beans (mixed),Wote,Retail,2026-09-01,150.0,144.0,176.5,NORMAL,0.0
-Beans (rosecoco),Eldoret,Wholesale,2026-10-01,164.0,26.54,227.61,NORMAL,0.0
-Beans (rosecoco),Kangemi,Wholesale,2026-09-01,125.0,46.0,172.18,NORMAL,0.0
-Beans (rosecoco),Kisumu,Wholesale,2026-10-01,163.0,118.03,202.81,NORMAL,0.0
-Beans (rosecoco),Kitale,Wholesale,2026-03-01,121.0,76.11,139.14,NORMAL,0.0
-Beans (rosecoco),Kitui,Wholesale,2025-11-01,111.0,34.82,167.15,NORMAL,0.0
-Beans (rosecoco),Mombasa,Wholesale,2025-11-01,138.89,42.29,160.62,NORMAL,0.0
-Beans (rosecoco),Nairobi,Wholesale,2026-10-01,142.0,66.64,195.59,NORMAL,0.0
-Beans (yellow),Eldoret,Wholesale,2026-09-01,168.0,66.0,240.29,NORMAL,0.0
-Beans (yellow),Kisumu,Wholesale,2026-09-01,180.41,136.0,241.67,NORMAL,0.0
-Beans (yellow),Nairobi,Wholesale,2026-09-01,119.33,55.51,212.82,NORMAL,0.0
-Beans (yellow-green),Ahero,Retail,2026-09-01,225.0,175.0,275.0,NORMAL,0.0
-Beans (yellow-green),Ahero,Wholesale,2026-09-01,200.0,167.61,253.44,NORMAL,0.0
-Beans (yellow-green),Bondeni,Retail,2026-03-01,154.17,58.32,285.0,NORMAL,0.0
-Beans (yellow-green),Bondeni,Wholesale,2026-03-01,128.34,44.78,249.8,NORMAL,0.0
-Beans (yellow-green),Bondo,Retail,2026-06-01,200.0,31.88,346.88,NORMAL,0.0
-Beans (yellow-green),Bondo,Wholesale,2026-06-01,150.0,85.74,222.33,NORMAL,0.0
-Beans (yellow-green),Cheptiret,Retail,2026-09-01,175.0,15.62,240.62,NORMAL,0.0
-Beans (yellow-green),Cheptiret,Wholesale,2026-09-01,150.0,6.88,217.88,NORMAL,0.0
-Beans (yellow-green),Eldoret,Retail,2026-09-01,200.0,76.88,281.88,NORMAL,0.0
-Beans (yellow-green),Eldoret,Wholesale,2026-09-01,175.0,73.91,250.16,NORMAL,0.0
-Beans (yellow-green),Embu,Retail,2026-09-01,125.0,21.88,306.88,NORMAL,0.0
-Beans (yellow-green),Embu,Wholesale,2026-09-01,100.0,17.71,242.72,NORMAL,0.0
-Beans (yellow-green),Gikomba,Retail,2026-03-01,200.0,154.38,249.38,NORMAL,0.0
-Beans (yellow-green),Gikomba,Wholesale,2026-03-01,116.67,58.34,213.9,NORMAL,0.0
-Beans (yellow-green),Holo,Retail,2026-09-01,225.0,125.0,325.0,NORMAL,0.0
-Beans (yellow-green),Holo,Wholesale,2026-09-01,177.78,126.8,283.92,NORMAL,0.0
-Beans (yellow-green),Isebania,Retail,2026-09-01,200.0,118.75,248.75,NORMAL,0.0
-Beans (yellow-green),Kagio,Retail,2026-09-01,180.0,120.0,280.0,NORMAL,0.0
-Beans (yellow-green),Kagio,Wholesale,2026-09-01,135.56,102.43,160.77,NORMAL,0.0
-Beans (yellow-green),Kalundu,Retail,2026-04-01,150.0,60.0,220.0,NORMAL,0.0
-Beans (yellow-green),Kalundu,Wholesale,2026-04-01,138.89,9.02,243.49,NORMAL,0.0
-Beans (yellow-green),Kangemi,Retail,2026-08-01,120.0,57.81,250.31,NORMAL,0.0
-Beans (yellow-green),Kangemi,Wholesale,2026-09-01,120.0,67.12,215.82,NORMAL,0.0
-Beans (yellow-green),Kangeta,Retail,2026-09-01,120.0,78.0,270.0,NORMAL,0.0
-Beans (yellow-green),Kangeta,Wholesale,2026-09-01,110.0,80.0,240.0,NORMAL,0.0
-Beans (yellow-green),Katito,Retail,2026-08-01,186.15,98.05,261.17,NORMAL,0.0
-Beans (yellow-green),Katito,Wholesale,2026-08-01,162.5,112.5,212.5,NORMAL,0.0
-Beans (yellow-green),Kawangware,Retail,2026-09-01,145.0,50.94,261.77,NORMAL,0.0
-Beans (yellow-green),Kawangware,Wholesale,2026-09-01,133.33,58.97,219.49,NORMAL,0.0
-Beans (yellow-green),Kerugoya,Retail,2026-09-01,180.0,125.0,325.0,NORMAL,0.0
-Beans (yellow-green),Kerugoya,Wholesale,2026-09-01,140.0,98.54,225.77,NORMAL,0.0
-Beans (yellow-green),Khayega,Retail,2026-09-01,172.51,110.73,250.23,NORMAL,0.0
-Beans (yellow-green),Khayega,Wholesale,2026-09-01,165.84,108.12,225.12,NORMAL,0.0
-Beans (yellow-green),Kibuye,Retail,2026-09-01,250.0,187.5,287.5,NORMAL,0.0
-Beans (yellow-green),Kimilili,Retail,2026-08-01,95.0,84.06,231.56,NORMAL,0.0
-Beans (yellow-green),Kimilili,Wholesale,2026-08-01,80.0,64.38,209.38,NORMAL,0.0
-Beans (yellow-green),Kisasi,Retail,2026-02-01,150.0,55.0,255.0,NORMAL,0.0
-Beans (yellow-green),Kisasi,Wholesale,2026-02-01,130.0,55.0,175.0,NORMAL,0.0
-Beans (yellow-green),Kitale Municipality,Retail,2026-03-01,175.0,68.23,292.95,NORMAL,0.0
-Beans (yellow-green),Kitale Municipality,Wholesale,2026-03-01,140.0,40.91,272.62,NORMAL,0.0
-Beans (yellow-green),Kutus,Retail,2026-08-01,125.0,99.25,253.52,NORMAL,0.0
-Beans (yellow-green),Kutus,Wholesale,2026-08-01,95.0,80.51,239.14,NORMAL,0.0
-Beans (yellow-green),Lungalunga,Retail,2026-01-01,150.0,0.0,302.5,NORMAL,0.0
-Beans (yellow-green),Lungalunga,Wholesale,2026-01-01,180.0,26.1,206.49,NORMAL,0.0
-Beans (yellow-green),Mabera,Retail,2026-09-01,195.65,18.0,285.9,NORMAL,0.0
-Beans (yellow-green),Mabera,Wholesale,2026-09-01,173.91,12.06,252.4,NORMAL,0.0
-Beans (yellow-green),Makutano Kirinyaga,Retail,2026-09-01,200.0,58.59,364.84,NORMAL,0.0
-Beans (yellow-green),Makutano Kirinyaga,Wholesale,2026-09-01,180.0,71.98,192.82,NORMAL,0.0
-Beans (yellow-green),Maua,Retail,2026-09-01,130.0,105.0,225.0,NORMAL,0.0
-Beans (yellow-green),Maua,Wholesale,2026-09-01,111.11,83.32,216.68,NORMAL,0.0
-Beans (yellow-green),Muhoroni,Retail,2026-09-01,173.08,62.84,356.29,NORMAL,0.0
-Beans (yellow-green),Muhoroni,Wholesale,2026-09-01,153.85,71.61,288.93,NORMAL,0.0
-Beans (yellow-green),Mumias,Retail,2026-09-01,195.65,73.86,250.23,NORMAL,0.0
-Beans (yellow-green),Mwingi,Retail,2026-01-01,150.0,73.75,243.75,NORMAL,0.0
-Beans (yellow-green),Mwingi,Wholesale,2026-01-01,122.22,42.64,227.08,NORMAL,0.0
-Beans (yellow-green),Ngurubani,Retail,2026-09-01,175.0,86.25,256.25,NORMAL,0.0
-Beans (yellow-green),Ngurubani,Wholesale,2026-09-01,121.11,83.96,171.18,NORMAL,0.0
-Beans (yellow-green),Nkubu,Retail,2026-09-01,120.0,105.0,225.0,NORMAL,0.0
-Beans (yellow-green),Nkubu,Wholesale,2026-09-01,100.0,112.74,163.46,CRASH,11.3
-Beans (yellow-green),Taveta,Retail,2026-09-01,125.0,77.5,177.5,NORMAL,0.0
-Beans (yellow-green),Taveta,Wholesale,2026-09-01,110.0,51.88,176.88,NORMAL,0.0
-Beans (yellow-green),Voi,Retail,2026-08-01,160.0,115.0,235.0,NORMAL,0.0
-Beans (yellow-green),Wundanyi,Retail,2026-08-01,160.0,75.0,195.0,NORMAL,0.0
-Beans red haricot (wairimu),Ahero,Retail,2026-09-01,140.0,91.82,223.66,NORMAL,0.0
-Beans red haricot (wairimu),Ahero,Wholesale,2026-09-01,135.0,78.45,215.6,NORMAL,0.0
-Beans red haricot (wairimu),Bondeni,Retail,2026-03-01,145.0,87.5,187.5,NORMAL,0.0
-Beans red haricot (wairimu),Bondeni,Wholesale,2026-03-01,120.0,58.75,168.75,NORMAL,0.0
-Beans red haricot (wairimu),Bondo,Retail,2026-06-01,175.0,68.63,272.29,NORMAL,0.0
-Beans red haricot (wairimu),Bondo,Wholesale,2026-06-01,125.0,64.11,201.31,NORMAL,0.0
-Beans red haricot (wairimu),Cheptiret,Retail,2026-09-01,150.0,0.0,230.38,NORMAL,0.0
-Beans red haricot (wairimu),Cheptiret,Wholesale,2026-09-01,130.0,0.0,240.75,NORMAL,0.0
-Beans red haricot (wairimu),Embu,Retail,2026-09-01,100.0,48.18,202.36,NORMAL,0.0
-Beans red haricot (wairimu),Embu,Wholesale,2026-09-01,75.0,39.18,164.7,NORMAL,0.0
-Beans red haricot (wairimu),Gikomba,Retail,2026-03-01,150.0,105.0,225.0,NORMAL,0.0
-Beans red haricot (wairimu),Gikomba,Wholesale,2026-03-01,88.89,21.18,201.74,NORMAL,0.0
-Beans red haricot (wairimu),Kagio,Retail,2026-09-01,130.0,71.25,201.25,NORMAL,0.0
-Beans red haricot (wairimu),Kagio,Wholesale,2026-09-01,93.33,48.56,158.33,NORMAL,0.0
-Beans red haricot (wairimu),Kangemi,Retail,2026-09-01,100.0,53.44,175.94,NORMAL,0.0
-Beans red haricot (wairimu),Kangemi,Wholesale,2026-09-01,95.56,51.38,135.83,NORMAL,0.0
-Beans red haricot (wairimu),Kawangware,Retail,2026-09-01,100.0,62.29,189.52,NORMAL,0.0
-Beans red haricot (wairimu),Kawangware,Wholesale,2026-09-01,85.56,47.5,160.83,NORMAL,0.0
-Beans red haricot (wairimu),Kerugoya,Retail,2026-09-01,145.0,51.22,314.64,NORMAL,0.0
-Beans red haricot (wairimu),Kerugoya,Wholesale,2026-09-01,109.0,58.33,222.78,NORMAL,0.0
-Beans red haricot (wairimu),Kibuye,Retail,2026-09-01,175.0,71.13,277.32,NORMAL,0.0
-Beans red haricot (wairimu),Kitale Municipality,Retail,2026-03-01,155.0,83.75,193.75,NORMAL,0.0
-Beans red haricot (wairimu),Kitale Municipality,Wholesale,2026-03-01,127.5,58.08,175.0,NORMAL,0.0
-Beans red haricot (wairimu),Kutus,Retail,2026-07-01,115.0,67.85,191.1,NORMAL,0.0
-Beans red haricot (wairimu),Kutus,Wholesale,2026-07-01,90.56,68.13,139.79,NORMAL,0.0
-Beans red haricot (wairimu),Makutano Kirinyaga,Retail,2026-09-01,125.0,70.0,150.0,NORMAL,0.0
-Beans red haricot (wairimu),Makutano Kirinyaga,Wholesale,2026-09-01,110.0,63.89,121.88,NORMAL,0.0
-Beans red haricot (wairimu),Maua,Retail,2026-07-01,120.0,75.0,195.0,NORMAL,0.0
-Beans red haricot (wairimu),Maua,Wholesale,2026-07-01,100.0,45.0,165.0,NORMAL,0.0
-Beans red haricot (wairimu),Muhoroni,Retail,2026-09-01,134.62,93.01,152.42,NORMAL,0.0
-Beans red haricot (wairimu),Muhoroni,Wholesale,2026-09-01,115.38,64.51,151.44,NORMAL,0.0
-Beans red haricot (wairimu),Mulot,Retail,2026-07-01,100.0,22.5,162.5,NORMAL,0.0
-Beans red haricot (wairimu),Mulot,Wholesale,2026-07-01,85.0,27.78,107.78,NORMAL,0.0
-Beans red haricot (wairimu),Mumias,Retail,2026-09-01,131.25,80.74,169.73,NORMAL,0.0
-Beans red haricot (wairimu),Ngurubani,Retail,2026-09-01,120.0,68.75,180.43,NORMAL,0.0
-Beans red haricot (wairimu),Ngurubani,Wholesale,2026-09-01,100.0,85.41,110.0,NORMAL,0.0
-Beans red haricot (wairimu),Nkubu,Retail,2026-09-01,120.0,55.0,175.0,NORMAL,0.0
-Beans red haricot (wairimu),Nkubu,Wholesale,2026-09-01,100.0,27.79,161.1,NORMAL,0.0
-Beans rosecoco,Ahero,Retail,2026-09-01,150.0,115.44,202.74,NORMAL,0.0
-Beans rosecoco,Ahero,Wholesale,2026-09-01,140.0,101.25,191.25,NORMAL,0.0
-Beans rosecoco,Bondeni,Retail,2026-03-01,131.11,58.44,235.94,NORMAL,0.0
-Beans rosecoco,Bondeni,Wholesale,2026-03-01,110.28,36.25,206.25,NORMAL,0.0
-Beans rosecoco,Bondo,Retail,2026-06-01,175.0,75.0,275.0,NORMAL,0.0
-Beans rosecoco,Bondo,Wholesale,2026-06-01,125.0,79.16,201.4,NORMAL,0.0
-Beans rosecoco,Chebunyo,Retail,2026-05-01,150.0,3.92,258.64,NORMAL,0.0
-Beans rosecoco,Chebunyo,Wholesale,2026-05-01,120.0,4.79,210.46,NORMAL,0.0
-Beans rosecoco,Cheptiret,Retail,2026-09-01,175.0,14.38,221.38,NORMAL,0.0
-Beans rosecoco,Cheptiret,Wholesale,2026-09-01,150.0,30.0,154.0,NORMAL,0.0
-Beans rosecoco,Eldoret,Retail,2026-09-01,175.0,10.59,312.84,NORMAL,0.0
-Beans rosecoco,Eldoret,Wholesale,2026-09-01,160.0,0.0,331.65,NORMAL,0.0
-Beans rosecoco,Embu,Retail,2026-09-01,125.0,17.5,237.5,NORMAL,0.0
-Beans rosecoco,Embu,Wholesale,2026-09-01,100.0,8.33,208.33,NORMAL,0.0
-Beans rosecoco,Holo,Retail,2026-09-01,225.0,104.69,337.19,NORMAL,0.0
-Beans rosecoco,Holo,Wholesale,2026-09-01,177.78,116.41,272.66,NORMAL,0.0
-Beans rosecoco,Isebania,Retail,2026-09-01,180.0,60.0,220.0,NORMAL,0.0
-Beans rosecoco,Kagio,Retail,2026-07-01,140.0,65.0,265.0,NORMAL,0.0
-Beans rosecoco,Kagio,Wholesale,2026-07-01,113.33,60.55,165.76,NORMAL,0.0
-Beans rosecoco,Kangemi,Retail,2026-08-01,112.5,89.06,171.56,NORMAL,0.0
-Beans rosecoco,Kangemi,Wholesale,2026-08-01,104.44,41.59,183.27,NORMAL,0.0
-Beans rosecoco,Kapkwen,Retail,2026-08-01,175.0,79.16,232.5,NORMAL,0.0
-Beans rosecoco,Kapkwen,Wholesale,2026-08-01,133.33,85.0,189.0,NORMAL,0.0
-Beans rosecoco,Katito,Retail,2026-08-01,166.67,104.0,219.03,NORMAL,0.0
-Beans rosecoco,Katito,Wholesale,2026-08-01,150.0,87.5,187.5,NORMAL,0.0
-Beans rosecoco,Kawangware,Retail,2026-09-01,130.0,59.02,248.31,NORMAL,0.0
-Beans rosecoco,Kawangware,Wholesale,2026-09-01,115.84,56.88,211.87,NORMAL,0.0
-Beans rosecoco,Kerugoya,Retail,2026-09-01,170.0,98.23,289.06,NORMAL,0.0
-Beans rosecoco,Kerugoya,Wholesale,2026-09-01,130.0,83.33,207.78,NORMAL,0.0
-Beans rosecoco,Khayega,Retail,2026-09-01,131.88,72.25,226.25,NORMAL,0.0
-Beans rosecoco,Khayega,Wholesale,2026-09-01,127.72,73.7,209.78,NORMAL,0.0
-Beans rosecoco,Kibuye,Retail,2026-09-01,200.0,131.25,241.25,NORMAL,0.0
-Beans rosecoco,Kimilili,Retail,2026-08-01,130.0,53.12,173.12,NORMAL,0.0
-Beans rosecoco,Kimilili,Wholesale,2026-08-01,120.0,50.94,133.44,NORMAL,0.0
-Beans rosecoco,Kisasi,Retail,2026-02-01,140.0,91.25,161.25,NORMAL,0.0
-Beans rosecoco,Kisasi,Wholesale,2026-02-01,90.0,46.25,136.25,NORMAL,0.0
-Beans rosecoco,Kitale Municipality,Retail,2026-03-01,160.0,57.5,247.5,NORMAL,0.0
-Beans rosecoco,Kitale Municipality,Wholesale,2026-03-01,130.0,42.75,195.42,NORMAL,0.0
-Beans rosecoco,Mabera,Retail,2026-09-01,152.17,35.95,228.29,NORMAL,0.0
-Beans rosecoco,Mabera,Wholesale,2026-09-01,130.43,25.98,192.27,NORMAL,0.0
-Beans rosecoco,Mogogosiek,Retail,2026-09-01,200.0,86.46,278.13,NORMAL,0.0
-Beans rosecoco,Mogogosiek,Wholesale,2026-09-01,150.0,81.25,231.25,NORMAL,0.0
-Beans rosecoco,Muhoroni,Retail,2026-09-01,144.24,71.12,233.39,NORMAL,0.0
-Beans rosecoco,Muhoroni,Wholesale,2026-09-01,125.0,58.46,224.87,NORMAL,0.0
-Beans rosecoco,Mulot,Retail,2026-09-01,200.0,25.0,225.0,NORMAL,0.0
-Beans rosecoco,Mulot,Wholesale,2026-09-01,175.0,33.4,137.3,SPIKE,27.5
-Beans rosecoco,Mumias,Retail,2026-09-01,195.65,6.75,308.75,NORMAL,0.0
-Beans rosecoco,Ndanai,Retail,2026-09-01,175.0,112.5,212.5,NORMAL,0.0
-Beans rosecoco,Ndanai,Wholesale,2026-09-01,133.33,103.47,153.47,NORMAL,0.0
-Beans rosecoco,Ngurubani,Retail,2026-09-01,140.0,25.0,225.0,NORMAL,0.0
-Beans rosecoco,Ngurubani,Wholesale,2026-09-01,100.0,16.46,171.46,NORMAL,0.0
-Beans rosecoco,Nkubu,Retail,2026-09-01,120.0,55.0,175.0,NORMAL,0.0
-Beans rosecoco,Nkubu,Wholesale,2026-09-01,100.0,39.93,153.82,NORMAL,0.0
+Beans (rosecoco),Eldoret,Wholesale,2026-10-01,164.0,55.83,227.61,NORMAL,0.0
+Beans (rosecoco),Kangemi,Wholesale,2026-09-01,125.0,60.29,172.18,NORMAL,0.0
+Beans (rosecoco),Kisumu,Wholesale,2026-10-01,163.0,122.85,202.81,NORMAL,0.0
+Beans (rosecoco),Kitale,Wholesale,2026-03-01,121.0,80.05,139.14,NORMAL,0.0
+Beans (rosecoco),Kitui,Wholesale,2025-11-01,111.0,51.44,167.15,NORMAL,0.0
+Beans (rosecoco),Mombasa,Wholesale,2025-11-01,138.89,55.8,160.62,NORMAL,0.0
+Beans (rosecoco),Nairobi,Wholesale,2026-10-01,142.0,79.38,195.59,NORMAL,0.0
+Beans (yellow),Eldoret,Wholesale,2026-09-01,168.0,85.47,240.29,NORMAL,0.0
+Beans (yellow),Kisumu,Wholesale,2026-09-01,180.41,142.33,241.67,NORMAL,0.0
+Beans (yellow),Nairobi,Wholesale,2026-09-01,119.33,73.53,212.82,NORMAL,0.0
+Beans (yellow-green),Ahero,Retail,2026-09-01,225.0,179.85,275.0,NORMAL,0.0
+Beans (yellow-green),Ahero,Wholesale,2026-09-01,200.0,171.45,253.44,NORMAL,0.0
+Beans (yellow-green),Bondeni,Retail,2026-03-01,154.17,86.94,285.0,NORMAL,0.0
+Beans (yellow-green),Bondeni,Wholesale,2026-03-01,128.34,71.8,249.8,NORMAL,0.0
+Beans (yellow-green),Bondo,Retail,2026-06-01,200.0,79.66,346.88,NORMAL,0.0
+Beans (yellow-green),Bondo,Wholesale,2026-06-01,150.0,98.08,222.33,NORMAL,0.0
+Beans (yellow-green),Cheptiret,Retail,2026-09-01,175.0,51.38,240.62,NORMAL,0.0
+Beans (yellow-green),Cheptiret,Wholesale,2026-09-01,150.0,41.94,217.88,NORMAL,0.0
+Beans (yellow-green),Eldoret,Retail,2026-09-01,200.0,99.84,281.88,NORMAL,0.0
+Beans (yellow-green),Eldoret,Wholesale,2026-09-01,175.0,92.88,250.16,NORMAL,0.0
+Beans (yellow-green),Embu,Retail,2026-09-01,125.0,66.48,306.88,NORMAL,0.0
+Beans (yellow-green),Embu,Wholesale,2026-09-01,100.0,52.87,242.72,NORMAL,0.0
+Beans (yellow-green),Gikomba,Retail,2026-03-01,200.0,159.24,249.38,NORMAL,0.0
+Beans (yellow-green),Gikomba,Wholesale,2026-03-01,116.67,75.78,213.9,NORMAL,0.0
+Beans (yellow-green),Holo,Retail,2026-09-01,225.0,143.11,325.0,NORMAL,0.0
+Beans (yellow-green),Holo,Wholesale,2026-09-01,177.78,139.16,283.92,NORMAL,0.0
+Beans (yellow-green),Isebania,Retail,2026-09-01,200.0,128.27,248.75,NORMAL,0.0
+Beans (yellow-green),Kagio,Retail,2026-09-01,180.0,133.21,280.0,NORMAL,0.0
+Beans (yellow-green),Kagio,Wholesale,2026-09-01,135.56,105.24,160.77,NORMAL,0.0
+Beans (yellow-green),Kalundu,Retail,2026-04-01,150.0,77.94,220.0,NORMAL,0.0
+Beans (yellow-green),Kalundu,Wholesale,2026-04-01,138.89,47.65,243.49,NORMAL,0.0
+Beans (yellow-green),Kangemi,Retail,2026-08-01,120.0,81.06,250.31,NORMAL,0.0
+Beans (yellow-green),Kangemi,Wholesale,2026-09-01,120.0,82.66,215.82,NORMAL,0.0
+Beans (yellow-green),Kangeta,Retail,2026-09-01,120.0,98.91,270.0,NORMAL,0.0
+Beans (yellow-green),Kangeta,Wholesale,2026-09-01,110.0,96.03,240.0,NORMAL,0.0
+Beans (yellow-green),Katito,Retail,2026-08-01,186.15,113.07,261.17,NORMAL,0.0
+Beans (yellow-green),Katito,Wholesale,2026-08-01,162.5,119.03,212.5,NORMAL,0.0
+Beans (yellow-green),Kawangware,Retail,2026-09-01,145.0,78.06,261.77,NORMAL,0.0
+Beans (yellow-green),Kawangware,Wholesale,2026-09-01,133.33,77.1,219.49,NORMAL,0.0
+Beans (yellow-green),Kerugoya,Retail,2026-09-01,180.0,143.11,325.0,NORMAL,0.0
+Beans (yellow-green),Kerugoya,Wholesale,2026-09-01,140.0,108.87,225.77,NORMAL,0.0
+Beans (yellow-green),Khayega,Retail,2026-09-01,172.51,121.9,250.23,NORMAL,0.0
+Beans (yellow-green),Khayega,Wholesale,2026-09-01,165.84,116.73,225.12,NORMAL,0.0
+Beans (yellow-green),Kibuye,Retail,2026-09-01,250.0,192.11,287.5,NORMAL,0.0
+Beans (yellow-green),Kimilili,Retail,2026-08-01,95.0,98.01,231.56,CRASH,3.1
+Beans (yellow-green),Kimilili,Wholesale,2026-08-01,80.0,79.78,209.38,NORMAL,0.0
+Beans (yellow-green),Kisasi,Retail,2026-02-01,150.0,79.79,255.0,NORMAL,0.0
+Beans (yellow-green),Kisasi,Wholesale,2026-02-01,130.0,67.47,175.0,NORMAL,0.0
+Beans (yellow-green),Kitale Municipality,Retail,2026-03-01,175.0,95.18,292.95,NORMAL,0.0
+Beans (yellow-green),Kitale Municipality,Wholesale,2026-03-01,140.0,72.88,272.62,NORMAL,0.0
+Beans (yellow-green),Kutus,Retail,2026-08-01,125.0,113.04,253.52,NORMAL,0.0
+Beans (yellow-green),Kutus,Wholesale,2026-08-01,95.0,96.31,239.14,CRASH,1.4
+Beans (yellow-green),Lungalunga,Retail,2026-01-01,150.0,33.25,302.5,NORMAL,0.0
+Beans (yellow-green),Lungalunga,Wholesale,2026-01-01,180.0,52.0,206.49,NORMAL,0.0
+Beans (yellow-green),Mabera,Retail,2026-09-01,195.65,60.5,285.9,NORMAL,0.0
+Beans (yellow-green),Mabera,Wholesale,2026-09-01,173.91,51.08,252.4,NORMAL,0.0
+Beans (yellow-green),Makutano Kirinyaga,Retail,2026-09-01,200.0,100.19,364.84,NORMAL,0.0
+Beans (yellow-green),Makutano Kirinyaga,Wholesale,2026-09-01,180.0,83.18,192.82,NORMAL,0.0
+Beans (yellow-green),Maua,Retail,2026-09-01,130.0,114.11,225.0,NORMAL,0.0
+Beans (yellow-green),Maua,Wholesale,2026-09-01,111.11,95.4,216.68,NORMAL,0.0
+Beans (yellow-green),Muhoroni,Retail,2026-09-01,173.08,101.71,356.29,NORMAL,0.0
+Beans (yellow-green),Muhoroni,Wholesale,2026-09-01,153.85,97.11,288.93,NORMAL,0.0
+Beans (yellow-green),Mumias,Retail,2026-09-01,195.65,92.88,250.23,NORMAL,0.0
+Beans (yellow-green),Mwingi,Retail,2026-01-01,150.0,91.68,243.75,NORMAL,0.0
+Beans (yellow-green),Mwingi,Wholesale,2026-01-01,122.22,66.52,227.08,NORMAL,0.0
+Beans (yellow-green),Ngurubani,Retail,2026-09-01,175.0,103.22,256.25,NORMAL,0.0
+Beans (yellow-green),Ngurubani,Wholesale,2026-09-01,121.11,90.23,171.18,NORMAL,0.0
+Beans (yellow-green),Nkubu,Retail,2026-09-01,120.0,114.11,225.0,NORMAL,0.0
+Beans (yellow-green),Nkubu,Wholesale,2026-09-01,100.0,114.74,163.46,CRASH,12.8
+Beans (yellow-green),Taveta,Retail,2026-09-01,125.0,84.97,177.5,NORMAL,0.0
+Beans (yellow-green),Taveta,Wholesale,2026-09-01,110.0,65.34,176.88,NORMAL,0.0
+Beans (yellow-green),Voi,Retail,2026-08-01,160.0,123.64,235.0,NORMAL,0.0
+Beans (yellow-green),Wundanyi,Retail,2026-08-01,160.0,85.87,195.0,NORMAL,0.0
+Beans red haricot (wairimu),Ahero,Retail,2026-09-01,140.0,103.13,223.66,NORMAL,0.0
+Beans red haricot (wairimu),Ahero,Wholesale,2026-09-01,135.0,91.39,215.6,NORMAL,0.0
+Beans red haricot (wairimu),Bondeni,Retail,2026-03-01,145.0,95.09,187.5,NORMAL,0.0
+Beans red haricot (wairimu),Bondeni,Wholesale,2026-03-01,120.0,69.46,168.75,NORMAL,0.0
+Beans red haricot (wairimu),Bondo,Retail,2026-06-01,175.0,92.42,272.29,NORMAL,0.0
+Beans red haricot (wairimu),Bondo,Wholesale,2026-06-01,125.0,78.25,201.31,NORMAL,0.0
+Beans red haricot (wairimu),Cheptiret,Retail,2026-09-01,150.0,39.9,230.38,NORMAL,0.0
+Beans red haricot (wairimu),Cheptiret,Wholesale,2026-09-01,130.0,30.77,240.75,NORMAL,0.0
+Beans red haricot (wairimu),Embu,Retail,2026-09-01,100.0,66.57,202.36,NORMAL,0.0
+Beans red haricot (wairimu),Embu,Wholesale,2026-09-01,75.0,54.1,164.7,NORMAL,0.0
+Beans red haricot (wairimu),Gikomba,Retail,2026-03-01,150.0,114.11,225.0,NORMAL,0.0
+Beans red haricot (wairimu),Gikomba,Wholesale,2026-03-01,88.89,48.01,201.74,NORMAL,0.0
+Beans red haricot (wairimu),Kagio,Retail,2026-09-01,130.0,83.81,201.25,NORMAL,0.0
+Beans red haricot (wairimu),Kagio,Wholesale,2026-09-01,93.33,60.12,158.33,NORMAL,0.0
+Beans red haricot (wairimu),Kangemi,Retail,2026-09-01,100.0,66.41,175.94,NORMAL,0.0
+Beans red haricot (wairimu),Kangemi,Wholesale,2026-09-01,95.56,59.13,135.83,NORMAL,0.0
+Beans red haricot (wairimu),Kawangware,Retail,2026-09-01,100.0,75.18,189.52,NORMAL,0.0
+Beans red haricot (wairimu),Kawangware,Wholesale,2026-09-01,85.56,59.7,160.83,NORMAL,0.0
+Beans red haricot (wairimu),Kerugoya,Retail,2026-09-01,145.0,86.9,314.64,NORMAL,0.0
+Beans red haricot (wairimu),Kerugoya,Wholesale,2026-09-01,109.0,77.14,222.78,NORMAL,0.0
+Beans red haricot (wairimu),Kibuye,Retail,2026-09-01,175.0,94.89,277.32,NORMAL,0.0
+Beans red haricot (wairimu),Kitale Municipality,Retail,2026-03-01,155.0,92.82,193.75,NORMAL,0.0
+Beans red haricot (wairimu),Kitale Municipality,Wholesale,2026-03-01,127.5,69.89,175.0,NORMAL,0.0
+Beans red haricot (wairimu),Kutus,Retail,2026-07-01,115.0,79.69,191.1,NORMAL,0.0
+Beans red haricot (wairimu),Kutus,Wholesale,2026-07-01,90.56,73.32,139.79,NORMAL,0.0
+Beans red haricot (wairimu),Makutano Kirinyaga,Retail,2026-09-01,125.0,76.07,150.0,NORMAL,0.0
+Beans red haricot (wairimu),Makutano Kirinyaga,Wholesale,2026-09-01,110.0,67.73,121.88,NORMAL,0.0
+Beans red haricot (wairimu),Maua,Retail,2026-07-01,120.0,85.87,195.0,NORMAL,0.0
+Beans red haricot (wairimu),Maua,Wholesale,2026-07-01,100.0,58.46,165.0,NORMAL,0.0
+Beans red haricot (wairimu),Muhoroni,Retail,2026-09-01,134.62,96.14,152.42,NORMAL,0.0
+Beans red haricot (wairimu),Muhoroni,Wholesale,2026-09-01,115.38,71.72,151.44,NORMAL,0.0
+Beans red haricot (wairimu),Mulot,Retail,2026-07-01,100.0,42.22,162.5,NORMAL,0.0
+Beans red haricot (wairimu),Mulot,Wholesale,2026-07-01,85.0,36.99,107.78,NORMAL,0.0
+Beans red haricot (wairimu),Mumias,Retail,2026-09-01,131.25,87.36,169.73,NORMAL,0.0
+Beans red haricot (wairimu),Ngurubani,Retail,2026-09-01,120.0,78.94,180.43,NORMAL,0.0
+Beans red haricot (wairimu),Ngurubani,Wholesale,2026-09-01,100.0,86.04,110.0,NORMAL,0.0
+Beans red haricot (wairimu),Nkubu,Retail,2026-09-01,120.0,67.47,175.0,NORMAL,0.0
+Beans red haricot (wairimu),Nkubu,Wholesale,2026-09-01,100.0,45.56,161.1,NORMAL,0.0
+Beans rosecoco,Ahero,Retail,2026-09-01,150.0,120.58,202.74,NORMAL,0.0
+Beans rosecoco,Ahero,Wholesale,2026-09-01,140.0,107.13,191.25,NORMAL,0.0
+Beans rosecoco,Bondeni,Retail,2026-03-01,131.11,79.27,235.94,NORMAL,0.0
+Beans rosecoco,Bondeni,Wholesale,2026-03-01,110.28,58.83,206.25,NORMAL,0.0
+Beans rosecoco,Bondo,Retail,2026-06-01,175.0,97.43,275.0,NORMAL,0.0
+Beans rosecoco,Bondo,Wholesale,2026-06-01,125.0,90.04,201.4,NORMAL,0.0
+Beans rosecoco,Chebunyo,Retail,2026-05-01,150.0,47.33,258.64,NORMAL,0.0
+Beans rosecoco,Chebunyo,Wholesale,2026-05-01,120.0,39.44,210.46,NORMAL,0.0
+Beans rosecoco,Cheptiret,Retail,2026-09-01,175.0,47.32,221.38,NORMAL,0.0
+Beans rosecoco,Cheptiret,Wholesale,2026-09-01,150.0,45.97,154.0,NORMAL,0.0
+Beans rosecoco,Eldoret,Retail,2026-09-01,175.0,60.67,312.84,NORMAL,0.0
+Beans rosecoco,Eldoret,Wholesale,2026-09-01,160.0,47.18,331.65,NORMAL,0.0
+Beans rosecoco,Embu,Retail,2026-09-01,125.0,51.94,237.5,NORMAL,0.0
+Beans rosecoco,Embu,Wholesale,2026-09-01,100.0,41.17,208.33,NORMAL,0.0
+Beans rosecoco,Holo,Retail,2026-09-01,225.0,129.01,337.19,NORMAL,0.0
+Beans rosecoco,Holo,Wholesale,2026-09-01,177.78,129.36,272.66,NORMAL,0.0
+Beans rosecoco,Isebania,Retail,2026-09-01,180.0,77.94,220.0,NORMAL,0.0
+Beans rosecoco,Kagio,Retail,2026-07-01,140.0,88.55,265.0,NORMAL,0.0
+Beans rosecoco,Kagio,Wholesale,2026-07-01,113.33,70.47,165.76,NORMAL,0.0
+Beans rosecoco,Kangemi,Retail,2026-08-01,112.5,94.6,171.56,NORMAL,0.0
+Beans rosecoco,Kangemi,Wholesale,2026-08-01,104.44,58.82,183.27,NORMAL,0.0
+Beans rosecoco,Kapkwen,Retail,2026-08-01,175.0,94.25,232.5,NORMAL,0.0
+Beans rosecoco,Kapkwen,Wholesale,2026-08-01,133.33,93.08,189.0,NORMAL,0.0
+Beans rosecoco,Katito,Retail,2026-08-01,166.67,112.53,219.03,NORMAL,0.0
+Beans rosecoco,Katito,Wholesale,2026-08-01,150.0,95.09,187.5,NORMAL,0.0
+Beans rosecoco,Kawangware,Retail,2026-09-01,130.0,81.61,248.31,NORMAL,0.0
+Beans rosecoco,Kawangware,Wholesale,2026-09-01,115.83,74.39,211.87,NORMAL,0.0
+Beans rosecoco,Kerugoya,Retail,2026-09-01,170.0,117.11,289.06,NORMAL,0.0
+Beans rosecoco,Kerugoya,Wholesale,2026-09-01,130.0,94.23,207.78,NORMAL,0.0
+Beans rosecoco,Khayega,Retail,2026-09-01,131.88,88.1,226.25,NORMAL,0.0
+Beans rosecoco,Khayega,Wholesale,2026-09-01,127.72,86.86,209.78,NORMAL,0.0
+Beans rosecoco,Kibuye,Retail,2026-09-01,200.0,138.06,241.25,NORMAL,0.0
+Beans rosecoco,Kimilili,Retail,2026-08-01,130.0,65.68,173.12,NORMAL,0.0
+Beans rosecoco,Kimilili,Wholesale,2026-08-01,120.0,58.51,133.44,NORMAL,0.0
+Beans rosecoco,Kisasi,Retail,2026-02-01,140.0,95.36,161.25,NORMAL,0.0
+Beans rosecoco,Kisasi,Wholesale,2026-02-01,90.0,55.19,136.25,NORMAL,0.0
+Beans rosecoco,Kitale Municipality,Retail,2026-03-01,160.0,80.37,247.5,NORMAL,0.0
+Beans rosecoco,Kitale Municipality,Wholesale,2026-03-01,130.0,61.63,195.42,NORMAL,0.0
+Beans rosecoco,Mabera,Retail,2026-09-01,152.17,62.29,228.29,NORMAL,0.0
+Beans rosecoco,Mabera,Wholesale,2026-09-01,130.43,49.54,192.27,NORMAL,0.0
+Beans rosecoco,Mogogosiek,Retail,2026-09-01,200.0,106.2,278.13,NORMAL,0.0
+Beans rosecoco,Mogogosiek,Wholesale,2026-09-01,150.0,95.65,231.25,NORMAL,0.0
+Beans rosecoco,Muhoroni,Retail,2026-09-01,144.24,88.29,233.39,NORMAL,0.0
+Beans rosecoco,Muhoroni,Wholesale,2026-09-01,125.0,77.59,224.87,NORMAL,0.0
+Beans rosecoco,Mulot,Retail,2026-09-01,200.0,54.43,225.0,NORMAL,0.0
+Beans rosecoco,Mulot,Wholesale,2026-09-01,175.0,45.64,137.3,SPIKE,27.5
+Beans rosecoco,Mumias,Retail,2026-09-01,195.65,57.71,308.75,NORMAL,0.0
+Beans rosecoco,Ndanai,Retail,2026-09-01,175.0,119.03,212.5,NORMAL,0.0
+Beans rosecoco,Ndanai,Wholesale,2026-09-01,133.33,105.62,153.47,NORMAL,0.0
+Beans rosecoco,Ngurubani,Retail,2026-09-01,140.0,54.43,225.0,NORMAL,0.0
+Beans rosecoco,Ngurubani,Wholesale,2026-09-01,100.0,39.82,171.46,NORMAL,0.0
+Beans rosecoco,Nkubu,Retail,2026-09-01,120.0,67.47,175.0,NORMAL,0.0
+Beans rosecoco,Nkubu,Wholesale,2026-09-01,100.0,52.99,153.82,NORMAL,0.0
 Bread,Nairobi,Retail,2026-11-01,136.0,117.0,143.0,NORMAL,0.0
-Cabbages,Eldoret,Wholesale,2026-10-01,50.0,6.17,56.72,NORMAL,0.0
-Cabbages,Kathonzweni,Wholesale,2026-05-01,22.5,10.55,46.33,NORMAL,0.0
-Cassava,Eldoret,Wholesale,2026-10-01,76.0,0.0,147.2,NORMAL,0.0
-Cassava,Kisumu,Wholesale,2026-10-01,60.0,0.0,86.72,NORMAL,0.0
-Cassava,Kitale,Wholesale,2026-03-01,69.0,25.0,145.0,NORMAL,0.0
-Cassava,Kitui,Wholesale,2026-10-01,30.0,0.0,52.27,NORMAL,0.0
-Cassava,Nairobi,Wholesale,2026-02-01,100.0,0.0,119.12,NORMAL,0.0
-Cassava,Taveta,Wholesale,2026-10-01,75.0,30.31,82.81,NORMAL,0.0
-Cowpeas,Eldoret,Wholesale,2026-10-01,148.0,46.92,122.0,SPIKE,21.3
-Cowpeas,Kangemi,Wholesale,2026-08-01,83.33,48.87,146.73,NORMAL,0.0
-Cowpeas,Kathonzweni,Wholesale,2026-05-01,90.0,26.72,125.47,NORMAL,0.0
-Cowpeas,Kisumu,Wholesale,2026-10-01,160.0,94.38,198.18,NORMAL,0.0
-Cowpeas,Kitale,Wholesale,2026-03-01,150.0,84.14,203.77,NORMAL,0.0
-Cowpeas,Kitui,Wholesale,2026-10-01,100.0,0.0,155.07,NORMAL,0.0
-Cowpeas,Nairobi,Wholesale,2026-10-01,104.0,68.01,107.57,NORMAL,0.0
-Cowpeas,Taveta,Wholesale,2026-10-01,90.0,0.0,153.75,NORMAL,0.0
-Finger millet,Ahero,Retail,2026-09-01,175.0,97.59,221.45,NORMAL,0.0
-Finger millet,Ahero,Wholesale,2026-09-01,165.0,62.4,216.0,NORMAL,0.0
-Finger millet,Bondeni,Retail,2026-03-01,175.0,102.5,162.5,SPIKE,7.7
-Finger millet,Bondeni,Wholesale,2026-03-01,150.0,62.5,162.5,NORMAL,0.0
-Finger millet,Bondo,Retail,2026-06-01,200.0,131.25,181.25,SPIKE,10.3
-Finger millet,Bondo,Wholesale,2026-06-01,150.0,95.84,155.82,NORMAL,0.0
-Finger millet,Embu,Retail,2026-09-01,150.0,80.47,132.55,SPIKE,13.2
-Finger millet,Embu,Wholesale,2026-09-01,125.0,67.96,115.02,SPIKE,8.7
-Finger millet,Gikomba,Retail,2026-03-01,140.0,125.0,165.0,NORMAL,0.0
-Finger millet,Gikomba,Wholesale,2026-03-01,83.33,59.99,122.23,NORMAL,0.0
-Finger millet,Kagio,Retail,2026-08-01,170.0,120.0,200.0,NORMAL,0.0
-Finger millet,Kagio,Wholesale,2026-08-01,140.0,100.0,180.0,NORMAL,0.0
-Finger millet,Kapkwen,Retail,2026-05-01,125.0,44.59,211.25,NORMAL,0.0
-Finger millet,Kapkwen,Wholesale,2026-05-01,100.0,51.32,175.21,NORMAL,0.0
-Finger millet,Katito,Retail,2026-08-01,155.63,125.0,191.67,NORMAL,0.0
-Finger millet,Katito,Wholesale,2026-08-01,150.0,87.5,187.5,NORMAL,0.0
+Cabbages,Eldoret,Wholesale,2026-10-01,50.0,13.64,56.72,NORMAL,0.0
+Cabbages,Kathonzweni,Wholesale,2026-05-01,22.5,14.85,46.33,NORMAL,0.0
+Cassava,Eldoret,Wholesale,2026-10-01,76.0,2.53,147.2,NORMAL,0.0
+Cassava,Kisumu,Wholesale,2026-10-01,60.0,13.15,86.72,NORMAL,0.0
+Cassava,Kitale,Wholesale,2026-03-01,69.0,41.0,145.0,NORMAL,0.0
+Cassava,Kitui,Wholesale,2026-10-01,30.0,5.44,52.27,NORMAL,0.0
+Cassava,Nairobi,Wholesale,2026-02-01,100.0,6.69,119.12,NORMAL,0.0
+Cassava,Taveta,Wholesale,2026-10-01,75.0,35.25,82.81,NORMAL,0.0
+Cowpeas,Eldoret,Wholesale,2026-10-01,148.0,53.72,122.0,SPIKE,21.3
+Cowpeas,Kangemi,Wholesale,2026-08-01,83.33,58.68,146.73,NORMAL,0.0
+Cowpeas,Kathonzweni,Wholesale,2026-05-01,90.0,38.96,125.47,NORMAL,0.0
+Cowpeas,Kisumu,Wholesale,2026-10-01,160.0,102.1,198.18,NORMAL,0.0
+Cowpeas,Kitale,Wholesale,2026-03-01,150.0,94.34,203.77,NORMAL,0.0
+Cowpeas,Kitui,Wholesale,2026-10-01,100.0,20.04,155.07,NORMAL,0.0
+Cowpeas,Nairobi,Wholesale,2026-10-01,104.0,69.96,107.57,NORMAL,0.0
+Cowpeas,Taveta,Wholesale,2026-10-01,90.0,18.21,153.75,NORMAL,0.0
+Finger millet,Ahero,Retail,2026-09-01,175.0,107.54,221.45,NORMAL,0.0
+Finger millet,Ahero,Wholesale,2026-09-01,165.0,79.13,216.0,NORMAL,0.0
+Finger millet,Bondeni,Retail,2026-03-01,175.0,105.46,162.5,SPIKE,7.7
+Finger millet,Bondeni,Wholesale,2026-03-01,150.0,71.55,162.5,NORMAL,0.0
+Finger millet,Bondo,Retail,2026-06-01,200.0,133.03,181.25,SPIKE,10.3
+Finger millet,Bondo,Wholesale,2026-06-01,150.0,98.94,155.82,NORMAL,0.0
+Finger millet,Embu,Retail,2026-09-01,150.0,83.23,132.55,SPIKE,13.2
+Finger millet,Embu,Wholesale,2026-09-01,125.0,70.53,115.02,SPIKE,8.7
+Finger millet,Gikomba,Retail,2026-03-01,140.0,126.0,165.0,NORMAL,0.0
+Finger millet,Gikomba,Wholesale,2026-03-01,83.33,64.46,122.23,NORMAL,0.0
+Finger millet,Kagio,Retail,2026-08-01,170.0,124.32,200.0,NORMAL,0.0
+Finger millet,Kagio,Wholesale,2026-08-01,140.0,104.89,180.0,NORMAL,0.0
+Finger millet,Kapkwen,Retail,2026-05-01,125.0,65.42,211.25,NORMAL,0.0
+Finger millet,Kapkwen,Wholesale,2026-05-01,100.0,64.71,175.21,NORMAL,0.0
+Finger millet,Katito,Retail,2026-08-01,155.63,128.07,191.67,NORMAL,0.0
+Finger millet,Katito,Wholesale,2026-08-01,150.0,95.09,187.5,NORMAL,0.0
 Finger millet,Kawangware,Retail,2026-09-01,130.0,81.0,102.5,SPIKE,26.8
 Finger millet,Kerugoya,Retail,2026-09-01,100.0,112.5,137.5,CRASH,11.1
-Finger millet,Kerugoya,Wholesale,2026-09-01,60.0,55.0,95.0,NORMAL,0.0
-Finger millet,Khayega,Retail,2026-09-01,133.4,110.23,142.95,NORMAL,0.0
-Finger millet,Khayega,Wholesale,2026-09-01,126.58,86.34,150.32,NORMAL,0.0
-Finger millet,Kibuye,Retail,2026-09-01,200.0,75.0,275.0,NORMAL,0.0
-Finger millet,Kimilili,Retail,2026-08-01,180.0,41.25,171.25,SPIKE,5.1
-Finger millet,Kimilili,Wholesale,2026-08-01,170.0,40.62,135.62,SPIKE,25.3
-Finger millet,Kisasi,Retail,2026-02-01,100.0,70.0,150.0,NORMAL,0.0
-Finger millet,Kisasi,Wholesale,2026-02-01,80.0,64.69,97.19,NORMAL,0.0
-Finger millet,Kitale Municipality,Retail,2026-03-01,175.0,87.5,187.5,NORMAL,0.0
-Finger millet,Kitale Municipality,Wholesale,2026-03-01,150.0,55.14,166.91,NORMAL,0.0
-Finger millet,Kutus,Retail,2026-07-01,120.0,50.57,128.51,NORMAL,0.0
-Finger millet,Kutus,Wholesale,2026-07-01,90.0,51.36,96.8,NORMAL,0.0
-Finger millet,Mabera,Retail,2026-09-01,156.25,85.03,153.62,SPIKE,1.7
-Finger millet,Mabera,Wholesale,2026-09-01,125.0,54.57,134.56,NORMAL,0.0
+Finger millet,Kerugoya,Wholesale,2026-09-01,60.0,57.29,95.0,NORMAL,0.0
+Finger millet,Khayega,Retail,2026-09-01,133.4,111.18,142.95,NORMAL,0.0
+Finger millet,Khayega,Wholesale,2026-09-01,126.58,90.06,150.32,NORMAL,0.0
+Finger millet,Kibuye,Retail,2026-09-01,200.0,97.43,275.0,NORMAL,0.0
+Finger millet,Kimilili,Retail,2026-08-01,180.0,56.73,171.25,SPIKE,5.1
+Finger millet,Kimilili,Wholesale,2026-08-01,170.0,50.75,135.62,SPIKE,25.3
+Finger millet,Kisasi,Retail,2026-02-01,100.0,76.07,150.0,NORMAL,0.0
+Finger millet,Kisasi,Wholesale,2026-02-01,80.0,66.1,97.19,NORMAL,0.0
+Finger millet,Kitale Municipality,Retail,2026-03-01,175.0,95.09,187.5,NORMAL,0.0
+Finger millet,Kitale Municipality,Wholesale,2026-03-01,150.0,66.26,166.91,NORMAL,0.0
+Finger millet,Kutus,Retail,2026-07-01,120.0,57.5,128.51,NORMAL,0.0
+Finger millet,Kutus,Wholesale,2026-07-01,90.0,54.32,96.8,NORMAL,0.0
+Finger millet,Mabera,Retail,2026-09-01,156.25,89.24,153.62,SPIKE,1.7
+Finger millet,Mabera,Wholesale,2026-09-01,125.0,61.52,134.56,NORMAL,0.0
 Finger millet,Maua,Retail,2026-09-01,120.0,108.0,132.5,NORMAL,0.0
-Finger millet,Maua,Wholesale,2026-09-01,110.0,72.5,132.5,NORMAL,0.0
-Finger millet,Muhoroni,Retail,2026-09-01,175.0,105.82,196.96,NORMAL,0.0
-Finger millet,Mulot,Retail,2026-08-01,200.0,44.38,259.38,NORMAL,0.0
-Finger millet,Mulot,Wholesale,2026-08-01,150.0,52.85,148.95,SPIKE,0.7
-Finger millet,Mumias,Retail,2026-09-01,151.08,0.0,288.31,NORMAL,0.0
+Finger millet,Maua,Wholesale,2026-09-01,110.0,76.25,132.5,NORMAL,0.0
+Finger millet,Muhoroni,Retail,2026-09-01,175.0,111.84,196.96,NORMAL,0.0
+Finger millet,Mulot,Retail,2026-08-01,200.0,73.11,259.38,NORMAL,0.0
+Finger millet,Mulot,Wholesale,2026-08-01,150.0,62.1,148.95,SPIKE,0.7
+Finger millet,Mumias,Retail,2026-09-01,151.08,22.04,288.31,NORMAL,0.0
 Finger millet,Nkubu,Retail,2026-09-01,100.0,108.0,132.0,CRASH,7.4
-Finger millet,Nkubu,Wholesale,2026-09-01,88.89,79.17,134.72,NORMAL,0.0
-Goats,Baringo,Retail,2026-10-01,4385.0,3869.0,4837.0,NORMAL,0.0
-Goats,Embu-Mbeere,Retail,2026-10-01,7000.0,5141.5,8697.5,NORMAL,0.0
-Goats,Garissa,Retail,2026-10-01,5662.0,3521.62,5948.62,NORMAL,0.0
+Finger millet,Nkubu,Wholesale,2026-09-01,88.89,82.39,134.72,NORMAL,0.0
+Goats,Baringo,Retail,2026-10-01,4385.0,3892.58,4837.0,NORMAL,0.0
+Goats,Embu-Mbeere,Retail,2026-10-01,7000.0,5338.35,8697.5,NORMAL,0.0
+Goats,Garissa,Retail,2026-10-01,5662.0,3656.27,5948.62,NORMAL,0.0
 Goats,Isiolo,Retail,2026-10-01,6025.0,5708.25,6976.75,NORMAL,0.0
-Goats,Kajiado,Retail,2026-10-01,7457.0,5504.45,9053.26,NORMAL,0.0
-Goats,Kilifi,Retail,2026-10-01,6656.0,5360.25,7110.25,NORMAL,0.0
+Goats,Kajiado,Retail,2026-10-01,7457.0,5691.54,9053.26,NORMAL,0.0
+Goats,Kilifi,Retail,2026-10-01,6656.0,5415.21,7110.25,NORMAL,0.0
 Goats,Kitui,Retail,2026-10-01,6665.0,5041.8,6193.75,SPIKE,7.6
-Goats,Kwale,Retail,2026-10-01,6472.0,5735.5,8051.5,NORMAL,0.0
-Goats,Laikipia,Retail,2026-10-01,7100.0,5757.07,8218.21,NORMAL,0.0
-Goats,Lamu,Retail,2026-10-01,6850.0,5161.92,6566.85,SPIKE,4.3
-Goats,Makueni,Retail,2026-10-01,7881.0,4319.12,8510.12,NORMAL,0.0
-Goats,Mandera,Retail,2026-10-01,6400.0,2261.88,10896.88,NORMAL,0.0
-Goats,Marsabit,Retail,2026-10-01,6890.0,5084.0,9294.0,NORMAL,0.0
-Goats,Meru,Retail,2026-10-01,6127.0,3440.08,9090.43,NORMAL,0.0
-Goats,Narok,Retail,2026-10-01,6200.0,5344.75,7368.75,NORMAL,0.0
-Goats,Samburu,Retail,2026-10-01,4553.0,4077.25,5331.25,NORMAL,0.0
-Goats,Taita Taveta,Retail,2026-10-01,6381.0,4413.25,7777.25,NORMAL,0.0
-Goats,Tana River,Retail,2026-10-01,6800.0,5054.5,7258.5,NORMAL,0.0
-Goats,Tharaka Nithi,Retail,2026-10-01,8425.0,5796.3,8175.04,SPIKE,3.1
-Goats,Turkana,Retail,2026-10-01,3169.0,2370.97,4599.42,NORMAL,0.0
-Goats,Wajir,Retail,2026-10-01,6400.0,2989.4,8486.36,NORMAL,0.0
-Goats,West Pokot,Retail,2026-10-01,4364.0,3964.12,5287.12,NORMAL,0.0
-Green grams,Eldoret,Wholesale,2026-10-01,165.0,109.69,217.19,NORMAL,0.0
-Green grams,Kisumu,Wholesale,2026-10-01,147.0,77.66,218.2,NORMAL,0.0
-Green grams,Kitale,Wholesale,2026-03-01,150.0,85.78,192.13,NORMAL,0.0
-Green grams,Kitui,Wholesale,2026-10-01,144.0,1.7,221.38,NORMAL,0.0
-Green grams,Nairobi,Wholesale,2026-10-01,132.0,60.12,155.93,NORMAL,0.0
-Green grams,Taveta,Wholesale,2026-08-01,120.0,15.31,182.81,NORMAL,0.0
-Green maize,Ahero,Retail,2026-04-01,130.0,0.0,195.0,NORMAL,0.0
-Green maize,Ahero,Wholesale,2026-04-01,100.0,0.0,160.0,NORMAL,0.0
-Green maize,Bondeni,Retail,2026-03-01,77.5,18.75,168.75,NORMAL,0.0
-Green maize,Bondeni,Wholesale,2026-03-01,50.0,0.0,150.0,NORMAL,0.0
-Green maize,Embu,Retail,2026-09-01,100.0,45.0,165.0,NORMAL,0.0
-Green maize,Embu,Wholesale,2026-09-01,50.0,18.33,91.67,NORMAL,0.0
-Green maize,Gakoromone,Retail,2026-08-01,70.0,26.23,88.79,NORMAL,0.0
-Green maize,Gakoromone,Wholesale,2026-08-01,50.0,12.81,58.65,NORMAL,0.0
-Green maize,Kabati,Retail,2026-09-01,100.0,45.0,165.0,NORMAL,0.0
-Green maize,Kabati,Wholesale,2026-02-01,60.0,26.25,116.25,NORMAL,0.0
-Green maize,Kagio,Retail,2026-09-01,60.0,30.65,61.61,NORMAL,0.0
-Green maize,Kagio,Wholesale,2026-09-01,40.0,23.3,41.16,NORMAL,0.0
-Green maize,Kalundu,Retail,2026-04-01,95.0,12.5,112.5,NORMAL,0.0
-Green maize,Kalundu,Wholesale,2026-04-01,50.0,0.0,87.5,NORMAL,0.0
-Green maize,Kangemi,Retail,2026-07-01,70.0,16.25,146.25,NORMAL,0.0
+Goats,Kwale,Retail,2026-10-01,6472.0,5821.86,8051.5,NORMAL,0.0
+Goats,Laikipia,Retail,2026-10-01,7100.0,5852.99,8218.21,NORMAL,0.0
+Goats,Lamu,Retail,2026-10-01,6850.0,5199.9,6566.85,SPIKE,4.3
+Goats,Makueni,Retail,2026-10-01,7881.0,4607.45,8510.12,NORMAL,0.0
+Goats,Mandera,Retail,2026-10-01,6400.0,3347.66,10896.88,NORMAL,0.0
+Goats,Marsabit,Retail,2026-10-01,6890.0,5346.97,9294.0,NORMAL,0.0
+Goats,Meru,Retail,2026-10-01,6127.0,3958.05,9090.43,NORMAL,0.0
+Goats,Narok,Retail,2026-10-01,6200.0,5416.47,7368.75,NORMAL,0.0
+Goats,Samburu,Retail,2026-10-01,4553.0,4114.74,5331.25,NORMAL,0.0
+Goats,Taita Taveta,Retail,2026-10-01,6381.0,4611.52,7777.25,NORMAL,0.0
+Goats,Tana River,Retail,2026-10-01,6800.0,5141.74,7258.5,NORMAL,0.0
+Goats,Tharaka Nithi,Retail,2026-10-01,8425.0,5886.07,8175.04,SPIKE,3.1
+Goats,Turkana,Retail,2026-10-01,3169.0,2521.78,4599.42,NORMAL,0.0
+Goats,Wajir,Retail,2026-10-01,6400.0,3519.17,8486.36,NORMAL,0.0
+Goats,West Pokot,Retail,2026-10-01,4364.0,4006.44,5287.12,NORMAL,0.0
+Green grams,Eldoret,Wholesale,2026-10-01,165.0,117.15,217.19,NORMAL,0.0
+Green grams,Kisumu,Wholesale,2026-10-01,147.0,91.0,218.2,NORMAL,0.0
+Green grams,Kitale,Wholesale,2026-03-01,150.0,94.23,192.13,NORMAL,0.0
+Green grams,Kitui,Wholesale,2026-10-01,144.0,39.52,221.38,NORMAL,0.0
+Green grams,Nairobi,Wholesale,2026-10-01,132.0,68.79,155.93,NORMAL,0.0
+Green grams,Taveta,Wholesale,2026-08-01,120.0,40.95,182.81,NORMAL,0.0
+Green maize,Ahero,Retail,2026-04-01,130.0,31.19,195.0,NORMAL,0.0
+Green maize,Ahero,Wholesale,2026-04-01,100.0,27.89,160.0,NORMAL,0.0
+Green maize,Bondeni,Retail,2026-03-01,77.5,40.84,168.75,NORMAL,0.0
+Green maize,Bondeni,Wholesale,2026-03-01,50.0,20.7,150.0,NORMAL,0.0
+Green maize,Embu,Retail,2026-09-01,100.0,58.46,165.0,NORMAL,0.0
+Green maize,Embu,Wholesale,2026-09-01,50.0,27.67,91.67,NORMAL,0.0
+Green maize,Gakoromone,Retail,2026-08-01,70.0,32.95,88.79,NORMAL,0.0
+Green maize,Gakoromone,Wholesale,2026-08-01,50.0,18.52,58.65,NORMAL,0.0
+Green maize,Kabati,Retail,2026-09-01,100.0,58.46,165.0,NORMAL,0.0
+Green maize,Kabati,Wholesale,2026-02-01,60.0,37.29,116.25,NORMAL,0.0
+Green maize,Kagio,Retail,2026-09-01,60.0,32.79,61.61,NORMAL,0.0
+Green maize,Kagio,Wholesale,2026-09-01,40.0,24.37,41.16,NORMAL,0.0
+Green maize,Kalundu,Retail,2026-04-01,95.0,27.22,112.5,NORMAL,0.0
+Green maize,Kalundu,Wholesale,2026-04-01,50.0,8.84,87.5,NORMAL,0.0
+Green maize,Kangemi,Retail,2026-07-01,70.0,35.4,146.25,NORMAL,0.0
 Green maize,Kangeta,Wholesale,2026-09-01,50.0,45.0,55.0,NORMAL,0.0
-Green maize,Kerugoya,Retail,2026-08-01,80.0,50.0,130.0,NORMAL,0.0
-Green maize,Kerugoya,Wholesale,2026-08-01,60.0,12.5,112.5,NORMAL,0.0
-Green maize,Kibuye,Retail,2026-09-01,90.0,42.92,128.25,NORMAL,0.0
+Green maize,Kerugoya,Retail,2026-08-01,80.0,57.24,130.0,NORMAL,0.0
+Green maize,Kerugoya,Wholesale,2026-08-01,60.0,27.22,112.5,NORMAL,0.0
+Green maize,Kibuye,Retail,2026-09-01,90.0,51.46,128.25,NORMAL,0.0
 Green maize,Kinango,Retail,2026-09-01,70.0,63.0,77.0,NORMAL,0.0
-Green maize,Kinango,Wholesale,2026-09-01,47.5,44.92,56.38,NORMAL,0.0
-Green maize,Kirwara,Retail,2025-11-01,55.5,27.4,69.72,NORMAL,0.0
-Green maize,Kitale Municipality,Retail,2026-03-01,75.0,42.19,134.69,NORMAL,0.0
-Green maize,Kitale Municipality,Wholesale,2026-03-01,50.0,9.38,114.38,NORMAL,0.0
-Green maize,Kutus,Retail,2026-09-01,60.0,10.22,102.27,NORMAL,0.0
-Green maize,Kutus,Wholesale,2026-09-01,50.0,6.45,84.32,NORMAL,0.0
-Green maize,Makutano Kirinyaga,Retail,2026-09-01,60.0,43.96,85.63,NORMAL,0.0
-Green maize,Makutano Kirinyaga,Wholesale,2026-09-01,40.0,25.0,65.0,NORMAL,0.0
-Green maize,Mukuyu,Retail,2026-09-01,60.0,20.0,100.0,NORMAL,0.0
-Green maize,Mulot,Retail,2026-05-01,120.0,37.5,137.5,NORMAL,0.0
-Green maize,Mulot,Wholesale,2026-05-01,60.0,10.0,90.0,NORMAL,0.0
-Green maize,Mwingi,Retail,2025-11-01,55.0,35.0,75.0,NORMAL,0.0
-Green maize,Mwingi,Wholesale,2025-11-01,40.0,23.32,50.0,NORMAL,0.0
-Green maize,Ngurubani,Retail,2026-09-01,70.0,28.33,86.12,NORMAL,0.0
-Green maize,Ngurubani,Wholesale,2026-09-01,47.5,32.35,49.41,NORMAL,0.0
-Green maize,Voi,Wholesale,2026-09-01,80.0,30.48,109.71,NORMAL,0.0
-Green maize,Wundanyi,Retail,2026-07-01,80.0,16.16,106.39,NORMAL,0.0
-Ground nuts,Ahero,Retail,2026-09-01,287.5,181.82,363.64,NORMAL,0.0
-Ground nuts,Ahero,Wholesale,2026-09-01,262.5,194.49,313.53,NORMAL,0.0
-Ground nuts,Bondeni,Retail,2026-03-01,290.0,234.38,299.38,NORMAL,0.0
-Ground nuts,Bondeni,Wholesale,2026-03-01,262.5,187.5,287.5,NORMAL,0.0
-Ground nuts,Bondo,Retail,2026-06-01,350.0,84.38,419.38,NORMAL,0.0
-Ground nuts,Bondo,Wholesale,2026-06-01,275.0,121.81,245.14,SPIKE,12.2
-Ground nuts,Eldoret,Retail,2026-09-01,200.0,137.5,277.5,NORMAL,0.0
-Ground nuts,Eldoret,Wholesale,2026-09-01,175.0,148.75,218.75,NORMAL,0.0
-Ground nuts,Embu,Retail,2026-09-01,300.0,121.25,331.25,NORMAL,0.0
-Ground nuts,Embu,Wholesale,2026-09-01,250.0,89.38,304.38,NORMAL,0.0
-Ground nuts,Gikomba,Retail,2026-03-01,300.0,151.88,386.88,NORMAL,0.0
-Ground nuts,Gikomba,Wholesale,2026-03-01,172.22,101.67,275.0,NORMAL,0.0
+Green maize,Kinango,Wholesale,2026-09-01,47.5,45.17,56.38,NORMAL,0.0
+Green maize,Kirwara,Retail,2025-11-01,55.5,31.17,69.72,NORMAL,0.0
+Green maize,Kitale Municipality,Retail,2026-03-01,75.0,51.8,134.69,NORMAL,0.0
+Green maize,Kitale Municipality,Wholesale,2026-03-01,50.0,25.48,114.38,NORMAL,0.0
+Green maize,Kutus,Retail,2026-09-01,60.0,24.0,102.27,NORMAL,0.0
+Green maize,Kutus,Wholesale,2026-09-01,50.0,18.52,84.32,NORMAL,0.0
+Green maize,Makutano Kirinyaga,Retail,2026-09-01,60.0,46.78,85.63,NORMAL,0.0
+Green maize,Makutano Kirinyaga,Wholesale,2026-09-01,40.0,28.62,65.0,NORMAL,0.0
+Green maize,Mukuyu,Retail,2026-09-01,60.0,30.18,100.0,NORMAL,0.0
+Green maize,Mulot,Retail,2026-05-01,120.0,48.71,137.5,NORMAL,0.0
+Green maize,Mulot,Wholesale,2026-05-01,60.0,21.77,90.0,NORMAL,0.0
+Green maize,Mwingi,Retail,2025-11-01,55.0,38.04,75.0,NORMAL,0.0
+Green maize,Mwingi,Wholesale,2025-11-01,40.0,25.35,50.0,NORMAL,0.0
+Green maize,Ngurubani,Retail,2026-09-01,70.0,34.2,86.12,NORMAL,0.0
+Green maize,Ngurubani,Wholesale,2026-09-01,47.5,33.01,49.41,NORMAL,0.0
+Green maize,Voi,Wholesale,2026-09-01,80.0,39.28,109.71,NORMAL,0.0
+Green maize,Wundanyi,Retail,2026-07-01,80.0,28.6,106.39,NORMAL,0.0
+Ground nuts,Ahero,Retail,2026-09-01,287.5,194.59,363.64,NORMAL,0.0
+Ground nuts,Ahero,Wholesale,2026-09-01,262.5,200.55,313.53,NORMAL,0.0
+Ground nuts,Bondeni,Retail,2026-03-01,290.0,236.15,299.38,NORMAL,0.0
+Ground nuts,Bondeni,Wholesale,2026-03-01,262.5,192.11,287.5,NORMAL,0.0
+Ground nuts,Bondo,Retail,2026-06-01,350.0,127.07,419.38,NORMAL,0.0
+Ground nuts,Bondo,Wholesale,2026-06-01,275.0,130.54,245.14,SPIKE,12.2
+Ground nuts,Eldoret,Retail,2026-09-01,200.0,147.44,277.5,NORMAL,0.0
+Ground nuts,Eldoret,Wholesale,2026-09-01,175.0,151.74,218.75,NORMAL,0.0
+Ground nuts,Embu,Retail,2026-09-01,300.0,141.02,331.25,NORMAL,0.0
+Ground nuts,Embu,Wholesale,2026-09-01,250.0,112.65,304.38,NORMAL,0.0
+Ground nuts,Gikomba,Retail,2026-03-01,300.0,172.82,386.88,NORMAL,0.0
+Ground nuts,Gikomba,Wholesale,2026-03-01,172.22,117.85,275.0,NORMAL,0.0
 Ground nuts,Holo,Retail,2026-09-01,300.0,270.0,331.25,NORMAL,0.0
-Ground nuts,Holo,Wholesale,2026-09-01,244.44,193.75,343.75,NORMAL,0.0
-Ground nuts,Kagio,Wholesale,2026-07-01,170.0,151.25,187.0,NORMAL,0.0
-Ground nuts,Kangemi,Retail,2026-09-01,260.0,120.0,360.0,NORMAL,0.0
-Ground nuts,Kangemi,Wholesale,2026-08-01,205.0,71.77,296.29,NORMAL,0.0
-Ground nuts,Katito,Retail,2026-08-01,261.9,140.53,334.72,NORMAL,0.0
-Ground nuts,Katito,Wholesale,2026-08-01,247.22,122.34,246.6,SPIKE,0.3
-Ground nuts,Kawangware,Retail,2026-09-01,250.0,210.0,290.0,NORMAL,0.0
+Ground nuts,Holo,Wholesale,2026-09-01,244.44,202.72,343.75,NORMAL,0.0
+Ground nuts,Kagio,Wholesale,2026-07-01,170.0,151.73,187.0,NORMAL,0.0
+Ground nuts,Kangemi,Retail,2026-09-01,260.0,144.05,360.0,NORMAL,0.0
+Ground nuts,Kangemi,Wholesale,2026-08-01,205.0,98.35,296.29,NORMAL,0.0
+Ground nuts,Katito,Retail,2026-08-01,261.9,156.85,334.72,NORMAL,0.0
+Ground nuts,Katito,Wholesale,2026-08-01,247.22,131.14,246.6,SPIKE,0.3
+Ground nuts,Kawangware,Retail,2026-09-01,250.0,212.85,290.0,NORMAL,0.0
 Ground nuts,Kawangware,Wholesale,2026-09-01,207.0,198.0,249.16,NORMAL,0.0
-Ground nuts,Kerugoya,Retail,2026-09-01,277.5,259.09,404.55,NORMAL,0.0
-Ground nuts,Kerugoya,Wholesale,2026-09-01,215.0,175.89,342.46,NORMAL,0.0
-Ground nuts,Khayega,Retail,2026-09-01,250.0,206.52,293.48,NORMAL,0.0
-Ground nuts,Khayega,Wholesale,2026-09-01,229.17,174.18,289.4,NORMAL,0.0
-Ground nuts,Kibuye,Retail,2026-09-01,317.5,127.04,397.77,NORMAL,0.0
-Ground nuts,Kibuye,Wholesale,2026-09-01,285.0,9.45,458.33,NORMAL,0.0
-Ground nuts,Kimilili,Retail,2026-08-01,250.0,100.0,340.0,NORMAL,0.0
-Ground nuts,Kimilili,Wholesale,2026-08-01,240.0,70.0,330.0,NORMAL,0.0
-Ground nuts,Kipkaren,Retail,2026-09-01,375.0,0.0,630.0,NORMAL,0.0
-Ground nuts,Kipkaren,Wholesale,2026-09-01,300.0,0.0,487.5,NORMAL,0.0
-Ground nuts,Kitale Municipality,Retail,2026-03-01,275.0,212.5,312.5,NORMAL,0.0
-Ground nuts,Kitale Municipality,Wholesale,2026-03-01,250.0,196.88,281.88,NORMAL,0.0
-Ground nuts,Mabera,Retail,2026-09-01,387.5,166.67,255.56,SPIKE,51.6
-Ground nuts,Mabera,Wholesale,2026-09-01,337.5,121.67,229.81,SPIKE,46.9
-Ground nuts,Maua,Retail,2026-09-01,220.0,125.0,325.0,NORMAL,0.0
-Ground nuts,Muhoroni,Retail,2026-09-01,325.0,214.55,465.27,NORMAL,0.0
-Ground nuts,Muhoroni,Wholesale,2026-09-01,275.0,102.31,418.61,NORMAL,0.0
-Ground nuts,Mumias,Retail,2026-09-01,285.71,0.0,453.76,NORMAL,0.0
-Kales,Eldoret,Wholesale,2026-09-01,39.16,0.0,73.84,NORMAL,0.0
-Kales,Kibuye,Wholesale,2026-10-01,94.72,13.84,51.69,SPIKE,83.2
-Maize,Ahero,Retail,2026-09-01,52.8,39.08,69.57,NORMAL,0.0
-Maize,Ahero,Wholesale,2026-09-01,50.0,25.19,80.22,NORMAL,0.0
-Maize,Baringo,Retail,2026-10-01,77.0,44.89,87.18,NORMAL,0.0
-Maize,Bomet,Retail,2026-09-01,63.8,28.75,80.09,NORMAL,0.0
-Maize,Bondeni,Retail,2026-03-01,48.34,6.88,111.88,NORMAL,0.0
-Maize,Bondeni,Wholesale,2026-03-01,43.33,14.58,75.69,NORMAL,0.0
-Maize,Bondo,Retail,2026-09-01,57.1,32.87,93.99,NORMAL,0.0
-Maize,Bondo,Wholesale,2026-06-01,50.0,0.0,104.58,NORMAL,0.0
-Maize,Bumala,Retail,2026-09-01,48.5,33.36,76.86,NORMAL,0.0
-Maize,Bungoma,Retail,2026-09-01,52.5,32.93,79.86,NORMAL,0.0
-Maize,Burma,Retail,2026-09-01,67.3,0.0,157.78,NORMAL,0.0
-Maize,Busia,Retail,2026-09-01,57.1,35.94,74.43,NORMAL,0.0
-Maize,Butere,Retail,2026-09-01,48.4,27.94,69.84,NORMAL,0.0
-Maize,Chebunyo,Retail,2026-09-01,60.0,27.46,88.83,NORMAL,0.0
-Maize,Chebunyo,Wholesale,2026-09-01,50.0,16.97,88.68,NORMAL,0.0
-Maize,Cheptiret,Retail,2026-09-01,60.0,0.0,161.5,NORMAL,0.0
-Maize,Cheptiret,Wholesale,2026-09-01,45.45,0.0,137.69,NORMAL,0.0
-Maize,Chuka,Retail,2026-09-01,70.0,38.59,96.85,NORMAL,0.0
-Maize,Daraja Mbili,Retail,2026-09-01,55.6,16.44,86.14,NORMAL,0.0
-Maize,Eldoret,Retail,2026-09-01,42.7,28.97,78.69,NORMAL,0.0
-Maize,Eldoret,Wholesale,2026-10-01,50.0,17.34,88.85,NORMAL,0.0
-Maize,Embu,Retail,2026-09-01,66.7,10.55,109.35,NORMAL,0.0
-Maize,Embu,Wholesale,2026-09-01,30.0,0.0,99.85,NORMAL,0.0
-Maize,Embu-Mbeere,Retail,2026-10-01,53.0,34.75,68.75,NORMAL,0.0
-Maize,Gakoromere,Retail,2026-09-01,61.2,40.06,90.16,NORMAL,0.0
-Maize,Gakoromone,Retail,2026-08-01,42.22,14.37,103.38,NORMAL,0.0
-Maize,Gakoromone,Wholesale,2026-08-01,40.0,24.22,78.14,NORMAL,0.0
+Ground nuts,Kerugoya,Retail,2026-09-01,277.5,265.84,404.55,NORMAL,0.0
+Ground nuts,Kerugoya,Wholesale,2026-09-01,215.0,187.11,342.46,NORMAL,0.0
+Ground nuts,Khayega,Retail,2026-09-01,250.0,209.87,293.48,NORMAL,0.0
+Ground nuts,Khayega,Wholesale,2026-09-01,229.17,180.38,289.4,NORMAL,0.0
+Ground nuts,Kibuye,Retail,2026-09-01,317.5,154.88,397.77,NORMAL,0.0
+Ground nuts,Kibuye,Wholesale,2026-09-01,285.0,85.41,458.33,NORMAL,0.0
+Ground nuts,Kimilili,Retail,2026-08-01,250.0,125.86,340.0,NORMAL,0.0
+Ground nuts,Kimilili,Wholesale,2026-08-01,240.0,102.5,330.0,NORMAL,0.0
+Ground nuts,Kipkaren,Retail,2026-09-01,375.0,103.23,630.0,NORMAL,0.0
+Ground nuts,Kipkaren,Wholesale,2026-09-01,300.0,77.97,487.5,NORMAL,0.0
+Ground nuts,Kitale Municipality,Retail,2026-03-01,275.0,216.7,312.5,NORMAL,0.0
+Ground nuts,Kitale Municipality,Wholesale,2026-03-01,250.0,200.19,281.88,NORMAL,0.0
+Ground nuts,Mabera,Retail,2026-09-01,387.5,170.76,255.56,SPIKE,51.6
+Ground nuts,Mabera,Wholesale,2026-09-01,337.5,128.73,229.81,SPIKE,46.9
+Ground nuts,Maua,Retail,2026-09-01,220.0,143.11,325.0,NORMAL,0.0
+Ground nuts,Muhoroni,Retail,2026-09-01,325.0,233.83,465.27,NORMAL,0.0
+Ground nuts,Muhoroni,Wholesale,2026-09-01,275.0,139.43,418.61,NORMAL,0.0
+Ground nuts,Mumias,Retail,2026-09-01,285.71,65.5,453.76,NORMAL,0.0
+Kales,Eldoret,Wholesale,2026-09-01,39.16,8.99,73.84,NORMAL,0.0
+Kales,Kibuye,Wholesale,2026-10-01,94.72,18.12,51.69,SPIKE,83.2
+Maize,Ahero,Retail,2026-09-01,52.8,40.92,69.57,NORMAL,0.0
+Maize,Ahero,Wholesale,2026-09-01,50.0,30.91,80.22,NORMAL,0.0
+Maize,Baringo,Retail,2026-10-01,77.0,47.76,87.18,NORMAL,0.0
+Maize,Bomet,Retail,2026-09-01,63.8,33.64,80.09,NORMAL,0.0
+Maize,Bondeni,Retail,2026-03-01,48.34,23.56,111.88,NORMAL,0.0
+Maize,Bondeni,Wholesale,2026-03-01,43.33,22.51,75.69,NORMAL,0.0
+Maize,Bondo,Retail,2026-09-01,57.1,38.8,93.99,NORMAL,0.0
+Maize,Bondo,Wholesale,2026-06-01,50.0,10.85,104.58,NORMAL,0.0
+Maize,Bumala,Retail,2026-09-01,48.5,36.91,76.86,NORMAL,0.0
+Maize,Bungoma,Retail,2026-09-01,52.5,36.96,79.86,NORMAL,0.0
+Maize,Burma,Retail,2026-09-01,67.3,17.39,157.78,NORMAL,0.0
+Maize,Busia,Retail,2026-09-01,57.1,38.76,74.43,NORMAL,0.0
+Maize,Butere,Retail,2026-09-01,48.4,31.61,69.84,NORMAL,0.0
+Maize,Chebunyo,Retail,2026-09-01,60.0,33.86,88.83,NORMAL,0.0
+Maize,Chebunyo,Wholesale,2026-09-01,50.0,25.94,88.68,NORMAL,0.0
+Maize,Cheptiret,Retail,2026-09-01,60.0,8.6,161.5,NORMAL,0.0
+Maize,Cheptiret,Wholesale,2026-09-01,45.45,6.81,137.69,NORMAL,0.0
+Maize,Chuka,Retail,2026-09-01,70.0,43.7,96.85,NORMAL,0.0
+Maize,Daraja Mbili,Retail,2026-09-01,55.6,25.45,86.14,NORMAL,0.0
+Maize,Eldoret,Retail,2026-09-01,42.7,33.62,78.69,NORMAL,0.0
+Maize,Eldoret,Wholesale,2026-10-01,50.0,26.52,88.85,NORMAL,0.0
+Maize,Embu,Retail,2026-09-01,66.7,25.44,109.35,NORMAL,0.0
+Maize,Embu,Wholesale,2026-09-01,30.0,16.71,99.85,NORMAL,0.0
+Maize,Embu-Mbeere,Retail,2026-10-01,53.0,37.09,68.75,NORMAL,0.0
+Maize,Gakoromere,Retail,2026-09-01,61.2,44.06,90.16,NORMAL,0.0
+Maize,Gakoromone,Retail,2026-08-01,42.22,26.9,103.38,NORMAL,0.0
+Maize,Gakoromone,Wholesale,2026-08-01,40.0,29.87,78.14,NORMAL,0.0
 Maize,Garissa,Retail,2026-10-01,106.0,94.5,115.5,NORMAL,0.0
-Maize,Gatundu,Retail,2026-09-01,68.8,19.39,119.57,NORMAL,0.0
-Maize,Gikomba,Retail,2026-09-01,70.6,42.88,91.85,NORMAL,0.0
-Maize,Gikomba,Wholesale,2026-03-01,65.56,31.25,94.58,NORMAL,0.0
-Maize,Githurai,Retail,2026-09-01,60.0,30.0,110.0,NORMAL,0.0
-Maize,Hola,Retail,2026-09-01,75.0,56.0,82.0,NORMAL,0.0
-Maize,Holo,Retail,2026-09-01,80.0,19.2,119.66,NORMAL,0.0
-Maize,Holo,Wholesale,2026-09-01,44.44,11.72,98.96,NORMAL,0.0
-Maize,Homabay,Retail,2026-07-01,62.9,35.02,81.23,NORMAL,0.0
-Maize,Iciara,Retail,2026-09-01,70.6,8.63,113.74,NORMAL,0.0
-Maize,Isebania,Retail,2026-09-01,44.0,0.0,102.0,NORMAL,0.0
-Maize,Isiolo,Retail,2026-10-01,78.0,40.38,97.38,NORMAL,0.0
-Maize,Iten,Retail,2026-09-01,60.0,22.28,135.16,NORMAL,0.0
-Maize,Kabarnet,Retail,2026-02-01,42.3,13.99,99.32,NORMAL,0.0
-Maize,Kagio,Retail,2026-08-01,65.0,40.0,104.0,NORMAL,0.0
-Maize,Kagio,Wholesale,2026-08-01,42.22,30.06,68.41,NORMAL,0.0
-Maize,Kajiado,Retail,2026-10-01,85.0,46.25,100.25,NORMAL,0.0
-Maize,Kakamega,Retail,2026-09-01,47.5,30.15,66.81,NORMAL,0.0
-Maize,Kalundu,Retail,2026-09-01,50.1,17.5,77.5,NORMAL,0.0
-Maize,Kalundu,Wholesale,2026-04-01,50.0,7.81,84.21,NORMAL,0.0
-Maize,Kamukuywa,Retail,2026-09-01,50.0,0.0,123.75,NORMAL,0.0
-Maize,Kamukuywa,Wholesale,2026-09-01,35.0,1.4,92.5,NORMAL,0.0
-Maize,Kangemi,Retail,2026-09-01,69.5,0.0,195.24,NORMAL,0.0
-Maize,Kangemi,Wholesale,2026-09-01,45.56,25.12,83.66,NORMAL,0.0
-Maize,Kangeta,Retail,2026-09-01,50.0,35.0,75.0,NORMAL,0.0
-Maize,Kangeta,Wholesale,2026-09-01,45.0,22.19,74.69,NORMAL,0.0
-Maize,Kapkwen,Retail,2026-09-01,60.0,26.5,72.91,NORMAL,0.0
-Maize,Kapkwen,Wholesale,2026-09-01,42.22,14.46,74.31,NORMAL,0.0
-Maize,Kapsabet,Retail,2026-09-01,55.0,29.26,77.56,NORMAL,0.0
-Maize,Karatina,Retail,2026-09-01,55.3,38.11,85.06,NORMAL,0.0
-Maize,Kathonzweni,Retail,2026-05-01,55.0,13.19,84.69,NORMAL,0.0
-Maize,Kathonzweni,Wholesale,2026-05-01,25.01,10.44,75.94,NORMAL,0.0
-Maize,Katito,Retail,2026-08-01,54.66,31.06,90.82,NORMAL,0.0
-Maize,Katito,Wholesale,2026-08-01,25.55,15.81,93.25,NORMAL,0.0
-Maize,Kawangware,Retail,2026-09-01,56.1,39.87,65.03,NORMAL,0.0
-Maize,Kawangware,Wholesale,2026-09-01,48.89,38.52,65.79,NORMAL,0.0
-Maize,Kayole,Retail,2026-09-01,68.8,44.58,101.25,NORMAL,0.0
-Maize,Kerugoya,Retail,2026-09-01,70.0,41.05,79.48,NORMAL,0.0
-Maize,Kerugoya,Wholesale,2026-09-01,42.5,30.0,70.0,NORMAL,0.0
-Maize,Khayega,Retail,2026-09-01,44.44,16.39,91.19,NORMAL,0.0
-Maize,Khayega,Wholesale,2026-09-01,41.11,11.94,84.12,NORMAL,0.0
-Maize,Kiambu,Retail,2026-08-01,65.4,0.0,129.53,NORMAL,0.0
-Maize,Kianjai,Retail,2026-09-01,43.6,21.62,92.45,NORMAL,0.0
-Maize,Kibauni Kilifi,Retail,2026-09-01,55.3,25.62,80.62,NORMAL,0.0
-Maize,Kiboswa,Retail,2026-09-01,59.6,29.1,78.48,NORMAL,0.0
-Maize,Kibuye,Retail,2026-09-01,56.0,44.43,67.64,NORMAL,0.0
-Maize,Kibuye,Wholesale,2026-10-01,52.22,32.22,76.66,NORMAL,0.0
-Maize,Kilifi,Retail,2026-10-01,44.0,44.12,65.12,CRASH,0.3
-Maize,Kimilili,Retail,2026-08-01,45.0,0.0,120.0,NORMAL,0.0
-Maize,Kimilili,Wholesale,2026-08-01,40.0,2.5,102.5,NORMAL,0.0
-Maize,Kimulot,Retail,2026-09-01,60.0,31.53,73.14,NORMAL,0.0
-Maize,Kipkaren,Retail,2026-09-01,50.0,18.45,93.19,NORMAL,0.0
-Maize,Kipkaren,Wholesale,2026-09-01,80.0,2.5,102.5,NORMAL,0.0
-Maize,Kiriaini,Retail,2026-09-01,60.0,12.37,73.18,NORMAL,0.0
-Maize,Kiritiri,Retail,2026-09-01,67.2,23.93,96.96,NORMAL,0.0
-Maize,Kisasi,Retail,2026-02-01,55.0,32.5,92.5,NORMAL,0.0
-Maize,Kisasi,Wholesale,2026-02-01,40.0,29.09,70.55,NORMAL,0.0
-Maize,Kisumu,Wholesale,2026-10-01,52.0,24.34,70.9,NORMAL,0.0
-Maize,Kitale,Retail,2026-09-01,58.2,25.49,85.19,NORMAL,0.0
-Maize,Kitale,Wholesale,2026-03-01,48.0,20.57,83.72,NORMAL,0.0
-Maize,Kitale Municipality,Retail,2026-03-01,60.0,16.35,124.42,NORMAL,0.0
-Maize,Kitale Municipality,Wholesale,2026-03-01,50.0,12.41,99.32,NORMAL,0.0
-Maize,Kitui,Retail,2026-10-01,53.0,30.12,73.12,NORMAL,0.0
-Maize,Kitui,Wholesale,2026-10-01,42.0,10.67,96.88,NORMAL,0.0
-Maize,Kongowea,Retail,2026-09-01,65.0,25.33,83.17,NORMAL,0.0
-Maize,Korokocho,Retail,2026-09-01,78.6,26.12,112.32,NORMAL,0.0
-Maize,Kutus,Retail,2026-09-01,58.3,26.23,89.62,NORMAL,0.0
-Maize,Kutus,Wholesale,2026-08-01,39.0,14.38,79.38,NORMAL,0.0
-Maize,Kwale,Retail,2026-10-01,52.0,40.54,70.07,NORMAL,0.0
-Maize,Laikipia,Retail,2026-10-01,52.0,23.26,72.64,NORMAL,0.0
-Maize,Lamu,Retail,2026-10-01,57.0,46.68,65.82,NORMAL,0.0
-Maize,Lodwar,Retail,2026-07-01,60.0,9.37,144.18,NORMAL,0.0
-Maize,Mabera,Retail,2026-09-01,50.0,0.0,77.73,NORMAL,0.0
-Maize,Mabera,Wholesale,2026-09-01,42.0,0.0,76.83,NORMAL,0.0
-Maize,Machakos,Retail,2026-08-01,56.5,13.06,88.16,NORMAL,0.0
-Maize,Majengo,Retail,2026-09-01,75.0,40.19,100.09,NORMAL,0.0
-Maize,Makueni,Retail,2026-10-01,53.0,35.62,68.62,NORMAL,0.0
-Maize,Makutano,Retail,2026-09-01,65.0,16.88,77.88,NORMAL,0.0
-Maize,Makutano Kirinyaga,Retail,2026-09-01,35.0,8.12,93.12,NORMAL,0.0
-Maize,Makutano Kirinyaga,Wholesale,2026-09-01,31.0,9.58,74.25,NORMAL,0.0
-Maize,Makuyu,Retail,2026-09-01,70.0,24.51,98.11,NORMAL,0.0
-Maize,Mandera,Retail,2026-10-01,103.0,84.25,110.25,NORMAL,0.0
-Maize,Marsabit,Retail,2026-10-01,70.0,55.62,80.62,NORMAL,0.0
-Maize,Maua,Retail,2026-09-01,60.0,45.0,85.0,NORMAL,0.0
-Maize,Maua,Wholesale,2026-09-01,50.0,39.96,64.92,NORMAL,0.0
-Maize,Mbale,Retail,2026-08-01,53.0,23.43,91.81,NORMAL,0.0
-Maize,Meru,Retail,2026-10-01,50.0,26.38,75.38,NORMAL,0.0
-Maize,Migori,Retail,2026-09-01,53.9,14.18,88.26,NORMAL,0.0
+Maize,Gatundu,Retail,2026-09-01,68.8,32.97,119.57,NORMAL,0.0
+Maize,Gikomba,Retail,2026-09-01,70.6,46.61,91.85,NORMAL,0.0
+Maize,Gikomba,Wholesale,2026-03-01,65.56,37.25,94.58,NORMAL,0.0
+Maize,Githurai,Retail,2026-09-01,60.0,38.97,110.0,NORMAL,0.0
+Maize,Hola,Retail,2026-09-01,75.0,57.08,82.0,NORMAL,0.0
+Maize,Holo,Retail,2026-09-01,80.0,32.85,119.66,NORMAL,0.0
+Maize,Holo,Wholesale,2026-09-01,44.44,24.43,98.96,NORMAL,0.0
+Maize,Homabay,Retail,2026-07-01,62.9,38.77,81.23,NORMAL,0.0
+Maize,Iciara,Retail,2026-09-01,70.6,24.97,113.74,NORMAL,0.0
+Maize,Isebania,Retail,2026-09-01,44.0,12.46,102.0,NORMAL,0.0
+Maize,Isiolo,Retail,2026-10-01,78.0,45.22,97.38,NORMAL,0.0
+Maize,Iten,Retail,2026-09-01,60.0,37.52,135.16,NORMAL,0.0
+Maize,Kabarnet,Retail,2026-02-01,42.3,25.97,99.32,NORMAL,0.0
+Maize,Kagio,Retail,2026-08-01,65.0,45.79,104.0,NORMAL,0.0
+Maize,Kagio,Wholesale,2026-08-01,42.22,33.19,68.41,NORMAL,0.0
+Maize,Kajiado,Retail,2026-10-01,85.0,50.39,100.25,NORMAL,0.0
+Maize,Kakamega,Retail,2026-09-01,47.5,33.03,66.81,NORMAL,0.0
+Maize,Kalundu,Retail,2026-09-01,50.1,24.81,77.5,NORMAL,0.0
+Maize,Kalundu,Wholesale,2026-04-01,50.0,19.38,84.21,NORMAL,0.0
+Maize,Kamukuywa,Retail,2026-09-01,50.0,18.13,123.75,NORMAL,0.0
+Maize,Kamukuywa,Wholesale,2026-09-01,35.0,16.93,92.5,NORMAL,0.0
+Maize,Kangemi,Retail,2026-09-01,69.5,31.81,195.24,NORMAL,0.0
+Maize,Kangemi,Wholesale,2026-09-01,45.56,31.36,83.66,NORMAL,0.0
+Maize,Kangeta,Retail,2026-09-01,50.0,38.04,75.0,NORMAL,0.0
+Maize,Kangeta,Wholesale,2026-09-01,45.0,27.8,74.69,NORMAL,0.0
+Maize,Kapkwen,Retail,2026-09-01,60.0,30.88,72.91,NORMAL,0.0
+Maize,Kapkwen,Wholesale,2026-09-01,42.22,22.15,74.31,NORMAL,0.0
+Maize,Kapsabet,Retail,2026-09-01,55.0,33.7,77.56,NORMAL,0.0
+Maize,Karatina,Retail,2026-09-01,55.3,41.83,85.06,NORMAL,0.0
+Maize,Kathonzweni,Retail,2026-05-01,55.0,22.98,84.69,NORMAL,0.0
+Maize,Kathonzweni,Wholesale,2026-05-01,25.01,19.68,75.94,NORMAL,0.0
+Maize,Katito,Retail,2026-08-01,54.66,36.94,90.82,NORMAL,0.0
+Maize,Katito,Wholesale,2026-08-01,25.55,26.18,93.25,CRASH,2.4
+Maize,Kawangware,Retail,2026-09-01,56.1,41.17,65.03,NORMAL,0.0
+Maize,Kawangware,Wholesale,2026-09-01,48.89,39.97,65.79,NORMAL,0.0
+Maize,Kayole,Retail,2026-09-01,68.8,49.14,101.25,NORMAL,0.0
+Maize,Kerugoya,Retail,2026-09-01,70.0,43.65,79.48,NORMAL,0.0
+Maize,Kerugoya,Wholesale,2026-09-01,42.5,33.3,70.0,NORMAL,0.0
+Maize,Khayega,Retail,2026-09-01,44.44,26.25,91.19,NORMAL,0.0
+Maize,Khayega,Wholesale,2026-09-01,41.11,22.04,84.12,NORMAL,0.0
+Maize,Kiambu,Retail,2026-08-01,65.4,21.14,129.53,NORMAL,0.0
+Maize,Kianjai,Retail,2026-09-01,43.6,30.13,92.45,NORMAL,0.0
+Maize,Kibauni Kilifi,Retail,2026-09-01,55.3,31.27,80.62,NORMAL,0.0
+Maize,Kiboswa,Retail,2026-09-01,59.6,33.7,78.48,NORMAL,0.0
+Maize,Kibuye,Retail,2026-09-01,56.0,45.48,67.64,NORMAL,0.0
+Maize,Kibuye,Wholesale,2026-10-01,52.22,35.96,76.66,NORMAL,0.0
+Maize,Kilifi,Retail,2026-10-01,44.0,45.02,65.12,CRASH,2.3
+Maize,Kimilili,Retail,2026-08-01,45.0,20.91,120.0,NORMAL,0.0
+Maize,Kimilili,Wholesale,2026-08-01,40.0,19.31,102.5,NORMAL,0.0
+Maize,Kimulot,Retail,2026-09-01,60.0,34.95,73.14,NORMAL,0.0
+Maize,Kipkaren,Retail,2026-09-01,50.0,28.0,93.19,NORMAL,0.0
+Maize,Kipkaren,Wholesale,2026-09-01,80.0,19.31,102.5,NORMAL,0.0
+Maize,Kiriaini,Retail,2026-09-01,60.0,20.52,73.18,NORMAL,0.0
+Maize,Kiritiri,Retail,2026-09-01,67.2,32.46,96.96,NORMAL,0.0
+Maize,Kisasi,Retail,2026-02-01,55.0,38.31,92.5,NORMAL,0.0
+Maize,Kisasi,Wholesale,2026-02-01,40.0,32.62,70.55,NORMAL,0.0
+Maize,Kisumu,Wholesale,2026-10-01,52.0,28.92,70.9,NORMAL,0.0
+Maize,Kitale,Retail,2026-09-01,58.2,31.87,85.19,NORMAL,0.0
+Maize,Kitale,Wholesale,2026-03-01,48.0,27.97,83.72,NORMAL,0.0
+Maize,Kitale Municipality,Retail,2026-03-01,60.0,31.74,124.42,NORMAL,0.0
+Maize,Kitale Municipality,Wholesale,2026-03-01,50.0,24.92,99.32,NORMAL,0.0
+Maize,Kitui,Retail,2026-10-01,53.0,33.77,73.12,NORMAL,0.0
+Maize,Kitui,Wholesale,2026-10-01,42.0,23.33,96.88,NORMAL,0.0
+Maize,Kongowea,Retail,2026-09-01,65.0,31.45,83.17,NORMAL,0.0
+Maize,Korokocho,Retail,2026-09-01,78.6,36.5,112.32,NORMAL,0.0
+Maize,Kutus,Retail,2026-09-01,58.3,33.08,89.62,NORMAL,0.0
+Maize,Kutus,Wholesale,2026-08-01,39.0,22.91,79.38,NORMAL,0.0
+Maize,Kwale,Retail,2026-10-01,52.0,42.24,70.07,NORMAL,0.0
+Maize,Laikipia,Retail,2026-10-01,52.0,28.33,72.64,NORMAL,0.0
+Maize,Lamu,Retail,2026-10-01,57.0,47.4,65.82,NORMAL,0.0
+Maize,Lodwar,Retail,2026-07-01,60.0,30.69,144.18,NORMAL,0.0
+Maize,Mabera,Retail,2026-09-01,50.0,12.52,77.73,NORMAL,0.0
+Maize,Mabera,Wholesale,2026-09-01,42.0,12.85,76.83,NORMAL,0.0
+Maize,Machakos,Retail,2026-08-01,56.5,23.48,88.16,NORMAL,0.0
+Maize,Majengo,Retail,2026-09-01,75.0,45.43,100.09,NORMAL,0.0
+Maize,Makueni,Retail,2026-10-01,53.0,37.84,68.62,NORMAL,0.0
+Maize,Makutano,Retail,2026-09-01,65.0,24.42,77.88,NORMAL,0.0
+Maize,Makutano Kirinyaga,Retail,2026-09-01,35.0,21.13,93.12,NORMAL,0.0
+Maize,Makutano Kirinyaga,Wholesale,2026-09-01,31.0,18.83,74.25,NORMAL,0.0
+Maize,Makuyu,Retail,2026-09-01,70.0,33.11,98.11,NORMAL,0.0
+Maize,Mandera,Retail,2026-10-01,103.0,85.03,110.25,NORMAL,0.0
+Maize,Marsabit,Retail,2026-10-01,70.0,56.64,80.62,NORMAL,0.0
+Maize,Maua,Retail,2026-09-01,60.0,47.61,85.0,NORMAL,0.0
+Maize,Maua,Wholesale,2026-09-01,50.0,41.22,64.92,NORMAL,0.0
+Maize,Mbale,Retail,2026-08-01,53.0,31.35,91.81,NORMAL,0.0
+Maize,Meru,Retail,2026-10-01,50.0,31.13,75.38,NORMAL,0.0
+Maize,Migori,Retail,2026-09-01,53.9,24.25,88.26,NORMAL,0.0
 Maize,Mkunguni,Retail,2026-09-01,100.0,90.0,116.25,NORMAL,0.0
-Maize,Mogogosiek,Retail,2026-09-01,66.67,23.75,93.76,NORMAL,0.0
-Maize,Mogogosiek,Wholesale,2026-09-01,54.17,3.12,84.8,NORMAL,0.0
-Maize,Mombasa,Wholesale,2025-11-01,50.0,0.0,116.85,NORMAL,0.0
-Maize,Muhoroni,Retail,2026-09-01,49.5,0.0,133.24,NORMAL,0.0
-Maize,Muhoroni,Wholesale,2026-09-01,45.0,8.91,95.63,NORMAL,0.0
-Maize,Mulot,Retail,2026-09-01,49.3,31.38,75.7,NORMAL,0.0
-Maize,Mulot,Wholesale,2026-09-01,38.89,19.63,77.5,NORMAL,0.0
-Maize,Mumias,Retail,2026-09-01,50.0,33.78,63.99,NORMAL,0.0
-Maize,Muthithi,Retail,2026-02-01,51.5,0.2,87.54,NORMAL,0.0
-Maize,Mwatate,Retail,2026-02-01,54.0,0.0,97.5,NORMAL,0.0
-Maize,Mwatate,Wholesale,2026-02-01,51.11,0.0,89.5,NORMAL,0.0
-Maize,Mwembe Tayari,Retail,2026-09-01,63.1,43.19,69.52,NORMAL,0.0
-Maize,Mwingi,Retail,2026-01-01,55.0,25.94,88.44,NORMAL,0.0
-Maize,Mwingi,Wholesale,2026-01-01,46.67,1.26,101.35,NORMAL,0.0
-Maize,Nairobi,Wholesale,2026-10-01,50.0,33.65,74.8,NORMAL,0.0
-Maize,Nakuru,Retail,2026-09-01,57.0,37.0,85.0,NORMAL,0.0
-Maize,Nanyuki,Retail,2026-09-01,60.0,50.42,102.46,NORMAL,0.0
-Maize,Narok,Retail,2026-10-01,69.0,40.75,82.75,NORMAL,0.0
-Maize,Ndanai,Retail,2026-09-01,65.0,7.38,114.38,NORMAL,0.0
-Maize,Ndanai,Wholesale,2026-09-01,42.22,20.7,64.03,NORMAL,0.0
-Maize,Ngurubani,Retail,2026-09-01,50.0,10.0,90.0,NORMAL,0.0
-Maize,Ngurubani,Wholesale,2026-09-01,46.67,13.67,62.87,NORMAL,0.0
-Maize,Nkubu,Retail,2026-09-01,50.0,33.44,75.94,NORMAL,0.0
-Maize,Nkubu,Wholesale,2026-09-01,44.44,24.29,74.32,NORMAL,0.0
-Maize,Nyahururu,Retail,2026-02-01,71.5,39.82,75.22,NORMAL,0.0
-Maize,Nyeri,Retail,2026-09-01,57.9,35.45,75.45,NORMAL,0.0
-Maize,Nyeri-Kieni,Retail,2026-10-01,64.0,37.88,74.88,NORMAL,0.0
-Maize,Ol Kalou,Retail,2026-09-01,65.9,12.5,112.5,NORMAL,0.0
-Maize,Rhamu,Retail,2026-06-01,120.0,45.0,85.0,SPIKE,41.2
-Maize,Runyenjes,Retail,2026-09-01,70.6,13.55,105.47,NORMAL,0.0
-Maize,Samburu,Retail,2026-10-01,67.0,42.25,80.25,NORMAL,0.0
-Maize,Siakago,Retail,2026-08-01,55.0,24.73,92.11,NORMAL,0.0
-Maize,Siaya,Retail,2026-09-01,57.3,34.5,79.1,NORMAL,0.0
-Maize,Soko Mjinga,Retail,2026-08-01,52.0,4.89,85.78,NORMAL,0.0
-Maize,Sotik,Retail,2026-09-01,61.9,10.2,91.0,NORMAL,0.0
-Maize,Taita Taveta,Retail,2026-10-01,58.0,42.5,64.5,NORMAL,0.0
-Maize,Tana River,Retail,2026-10-01,68.0,57.0,83.0,NORMAL,0.0
-Maize,Taveta,Retail,2026-09-01,45.0,25.0,65.0,NORMAL,0.0
-Maize,Taveta,Wholesale,2026-09-01,30.0,13.83,66.12,NORMAL,0.0
-Maize,Tharaka Nithi,Retail,2026-10-01,53.0,40.38,65.38,NORMAL,0.0
-Maize,Thika,Retail,2026-09-01,68.8,37.5,97.5,NORMAL,0.0
-Maize,Toi,Retail,2026-09-01,61.0,27.78,96.62,NORMAL,0.0
-Maize,Turbo,Retail,2026-09-01,52.7,31.46,84.28,NORMAL,0.0
-Maize,Turkana,Retail,2026-10-01,98.0,82.38,107.38,NORMAL,0.0
-Maize,Voi,Retail,2026-09-01,50.0,38.37,65.76,NORMAL,0.0
-Maize,Wajir,Retail,2026-10-01,91.0,79.75,101.75,NORMAL,0.0
-Maize,West Pokot,Retail,2026-10-01,67.0,27.0,91.0,NORMAL,0.0
-Maize,Wote,Retail,2026-09-01,55.8,34.65,83.21,NORMAL,0.0
-Maize,Wundanyi,Retail,2026-07-01,70.0,1.88,116.88,NORMAL,0.0
-Maize bran,Kibuye,Retail,2026-09-01,40.0,19.06,84.56,NORMAL,0.0
-Maize flour,Ahero,Retail,2026-09-01,72.5,17.68,172.86,NORMAL,0.0
-Maize flour,Ahero,Wholesale,2026-09-01,70.0,21.46,158.88,NORMAL,0.0
-Maize flour,Kibuye,Retail,2026-09-01,71.0,25.75,143.75,NORMAL,0.0
-Maize flour,Nairobi Supermarkets,Retail,2026-09-01,76.0,57.34,98.59,NORMAL,0.0
-Maize meal,Nairobi,Retail,2026-11-01,83.5,43.5,111.5,NORMAL,0.0
-Millet,Nairobi,Wholesale,2026-08-01,100.0,58.31,116.15,NORMAL,0.0
-Onions,Eldoret,Wholesale,2026-09-01,84.0,0.0,129.38,NORMAL,0.0
-Onions,Kangemi,Wholesale,2026-09-01,65.0,30.92,105.57,NORMAL,0.0
-Onions,Kathonzweni,Wholesale,2026-05-01,120.0,0.0,202.9,NORMAL,0.0
-Onions,Kibuye,Wholesale,2026-10-01,123.08,50.0,126.92,NORMAL,0.0
-Pearl rush millet,Embu,Retail,2026-09-01,250.0,59.38,124.38,SPIKE,101.0
-Pearl rush millet,Embu,Wholesale,2026-09-01,225.0,45.42,108.75,SPIKE,106.9
-Pearl rush millet,Gikomba,Retail,2026-03-01,170.0,45.0,245.0,NORMAL,0.0
-Pearl rush millet,Gikomba,Wholesale,2026-03-01,124.0,0.0,202.92,NORMAL,0.0
-Pearl rush millet,Kagio,Retail,2026-08-01,200.0,140.62,235.62,NORMAL,0.0
-Pearl rush millet,Kagio,Wholesale,2026-08-01,170.0,98.12,213.12,NORMAL,0.0
-Pearl rush millet,Kangeta,Retail,2026-09-01,80.0,42.27,107.72,NORMAL,0.0
-Pearl rush millet,Kangeta,Wholesale,2026-09-01,70.0,29.77,115.14,NORMAL,0.0
-Pearl rush millet,Kisasi,Retail,2026-02-01,110.0,55.0,145.0,NORMAL,0.0
-Pearl rush millet,Kisasi,Wholesale,2026-02-01,85.0,37.5,109.5,NORMAL,0.0
-Pearl rush millet,Kutus,Retail,2026-08-01,100.0,82.98,134.76,NORMAL,0.0
-Pearl rush millet,Kutus,Wholesale,2026-08-01,90.0,58.41,117.81,NORMAL,0.0
-Pearl rush millet,Maua,Retail,2026-09-01,80.0,40.0,120.0,NORMAL,0.0
-Pearl rush millet,Maua,Wholesale,2026-09-01,70.0,38.87,104.31,NORMAL,0.0
-Pearl rush millet,Nkubu,Retail,2026-09-01,100.0,50.0,130.0,NORMAL,0.0
-Pearl rush millet,Nkubu,Wholesale,2026-09-01,88.89,33.34,122.22,NORMAL,0.0
-Peas (dry),Bondeni,Retail,2026-03-01,177.5,62.5,362.5,NORMAL,0.0
-Peas (dry),Bondeni,Wholesale,2026-03-01,150.0,42.19,329.69,NORMAL,0.0
-Peas (dry),Eldoret,Retail,2026-09-01,225.0,162.5,262.5,NORMAL,0.0
-Peas (dry),Eldoret,Wholesale,2026-09-01,200.0,145.0,225.0,NORMAL,0.0
-Peas (dry),Kerugoya,Retail,2026-09-01,200.0,107.5,287.5,NORMAL,0.0
-Peas (dry),Kerugoya,Wholesale,2026-09-01,150.0,109.03,214.58,NORMAL,0.0
-Peas (dry),Kitale Municipality,Retail,2026-03-01,180.0,114.13,276.45,NORMAL,0.0
+Maize,Mogogosiek,Retail,2026-09-01,66.67,31.89,93.76,NORMAL,0.0
+Maize,Mogogosiek,Wholesale,2026-09-01,54.17,16.6,84.8,NORMAL,0.0
+Maize,Mombasa,Wholesale,2025-11-01,50.0,11.35,116.85,NORMAL,0.0
+Maize,Muhoroni,Retail,2026-09-01,49.5,18.14,133.24,NORMAL,0.0
+Maize,Muhoroni,Wholesale,2026-09-01,45.0,22.04,95.63,NORMAL,0.0
+Maize,Mulot,Retail,2026-09-01,49.3,35.15,75.7,NORMAL,0.0
+Maize,Mulot,Wholesale,2026-09-01,38.89,26.36,77.5,NORMAL,0.0
+Maize,Mumias,Retail,2026-09-01,50.0,35.74,63.99,NORMAL,0.0
+Maize,Muthithi,Retail,2026-02-01,51.5,15.37,87.54,NORMAL,0.0
+Maize,Mwatate,Retail,2026-02-01,54.0,15.59,97.5,NORMAL,0.0
+Maize,Mwatate,Wholesale,2026-02-01,51.11,14.2,89.5,NORMAL,0.0
+Maize,Mwembe Tayari,Retail,2026-09-01,63.1,44.52,69.52,NORMAL,0.0
+Maize,Mwingi,Retail,2026-01-01,55.0,32.67,88.44,NORMAL,0.0
+Maize,Mwingi,Wholesale,2026-01-01,46.67,18.38,101.35,NORMAL,0.0
+Maize,Nairobi,Wholesale,2026-10-01,50.0,36.9,74.8,NORMAL,0.0
+Maize,Nakuru,Retail,2026-09-01,57.0,40.93,85.0,NORMAL,0.0
+Maize,Nanyuki,Retail,2026-09-01,60.0,54.15,102.46,NORMAL,0.0
+Maize,Narok,Retail,2026-10-01,69.0,43.74,82.75,NORMAL,0.0
+Maize,Ndanai,Retail,2026-09-01,65.0,24.07,114.38,NORMAL,0.0
+Maize,Ndanai,Wholesale,2026-09-01,42.22,25.0,64.03,NORMAL,0.0
+Maize,Ngurubani,Retail,2026-09-01,50.0,21.77,90.0,NORMAL,0.0
+Maize,Ngurubani,Wholesale,2026-09-01,46.67,19.74,62.87,NORMAL,0.0
+Maize,Nkubu,Retail,2026-09-01,50.0,36.84,75.94,NORMAL,0.0
+Maize,Nkubu,Wholesale,2026-09-01,44.44,29.25,74.32,NORMAL,0.0
+Maize,Nyahururu,Retail,2026-02-01,71.5,42.13,75.22,NORMAL,0.0
+Maize,Nyeri,Retail,2026-09-01,57.9,38.43,75.45,NORMAL,0.0
+Maize,Nyeri-Kieni,Retail,2026-10-01,64.0,40.43,74.88,NORMAL,0.0
+Maize,Ol Kalou,Retail,2026-09-01,65.9,27.22,112.5,NORMAL,0.0
+Maize,Rhamu,Retail,2026-06-01,120.0,47.61,85.0,SPIKE,41.2
+Maize,Runyenjes,Retail,2026-09-01,70.6,26.71,105.47,NORMAL,0.0
+Maize,Samburu,Retail,2026-10-01,67.0,44.74,80.25,NORMAL,0.0
+Maize,Siakago,Retail,2026-08-01,55.0,32.35,92.11,NORMAL,0.0
+Maize,Siaya,Retail,2026-09-01,57.3,38.09,79.1,NORMAL,0.0
+Maize,Soko Mjinga,Retail,2026-08-01,52.0,17.83,85.78,NORMAL,0.0
+Maize,Sotik,Retail,2026-09-01,61.9,22.07,91.0,NORMAL,0.0
+Maize,Taita Taveta,Retail,2026-10-01,58.0,43.49,64.5,NORMAL,0.0
+Maize,Tana River,Retail,2026-10-01,68.0,58.06,83.0,NORMAL,0.0
+Maize,Taveta,Retail,2026-09-01,45.0,28.62,65.0,NORMAL,0.0
+Maize,Taveta,Wholesale,2026-09-01,30.0,20.38,66.12,NORMAL,0.0
+Maize,Tharaka Nithi,Retail,2026-10-01,53.0,41.65,65.38,NORMAL,0.0
+Maize,Thika,Retail,2026-09-01,68.8,42.95,97.5,NORMAL,0.0
+Maize,Toi,Retail,2026-09-01,61.0,35.29,96.62,NORMAL,0.0
+Maize,Turbo,Retail,2026-09-01,52.7,36.35,84.28,NORMAL,0.0
+Maize,Turkana,Retail,2026-10-01,98.0,83.11,107.38,NORMAL,0.0
+Maize,Voi,Retail,2026-09-01,50.0,39.9,65.76,NORMAL,0.0
+Maize,Wajir,Retail,2026-10-01,91.0,80.36,101.75,NORMAL,0.0
+Maize,West Pokot,Retail,2026-10-01,67.0,33.87,91.0,NORMAL,0.0
+Maize,Wote,Retail,2026-09-01,55.8,38.69,83.21,NORMAL,0.0
+Maize,Wundanyi,Retail,2026-07-01,70.0,21.45,116.88,NORMAL,0.0
+Maize bran,Kibuye,Retail,2026-09-01,40.0,27.04,84.56,NORMAL,0.0
+Maize flour,Ahero,Retail,2026-09-01,72.5,40.84,172.86,NORMAL,0.0
+Maize flour,Ahero,Wholesale,2026-09-01,70.0,40.93,158.88,NORMAL,0.0
+Maize flour,Kibuye,Retail,2026-09-01,71.0,41.31,143.75,NORMAL,0.0
+Maize flour,Nairobi Supermarkets,Retail,2026-09-01,76.0,59.68,98.59,NORMAL,0.0
+Maize meal,Nairobi,Retail,2026-11-01,83.5,49.64,111.5,NORMAL,0.0
+Millet,Nairobi,Wholesale,2026-08-01,100.0,62.35,116.15,NORMAL,0.0
+Onions,Eldoret,Wholesale,2026-09-01,84.0,18.58,129.38,NORMAL,0.0
+Onions,Kangemi,Wholesale,2026-09-01,65.0,39.0,105.57,NORMAL,0.0
+Onions,Kathonzweni,Wholesale,2026-05-01,120.0,21.99,202.9,NORMAL,0.0
+Onions,Kibuye,Wholesale,2026-10-01,123.08,56.88,126.92,NORMAL,0.0
+Pearl rush millet,Embu,Retail,2026-09-01,250.0,64.13,124.38,SPIKE,101.0
+Pearl rush millet,Embu,Wholesale,2026-09-01,225.0,50.74,108.75,SPIKE,106.9
+Pearl rush millet,Gikomba,Retail,2026-03-01,170.0,71.17,245.0,NORMAL,0.0
+Pearl rush millet,Gikomba,Wholesale,2026-03-01,124.0,31.18,202.92,NORMAL,0.0
+Pearl rush millet,Kagio,Retail,2026-08-01,200.0,144.36,235.62,NORMAL,0.0
+Pearl rush millet,Kagio,Wholesale,2026-08-01,170.0,106.69,213.12,NORMAL,0.0
+Pearl rush millet,Kangeta,Retail,2026-09-01,80.0,48.16,107.72,NORMAL,0.0
+Pearl rush millet,Kangeta,Wholesale,2026-09-01,70.0,39.58,115.14,NORMAL,0.0
+Pearl rush millet,Kisasi,Retail,2026-02-01,110.0,63.21,145.0,NORMAL,0.0
+Pearl rush millet,Kisasi,Wholesale,2026-02-01,85.0,44.58,109.5,NORMAL,0.0
+Pearl rush millet,Kutus,Retail,2026-08-01,100.0,85.65,134.76,NORMAL,0.0
+Pearl rush millet,Kutus,Wholesale,2026-08-01,90.0,62.62,117.81,NORMAL,0.0
+Pearl rush millet,Maua,Retail,2026-09-01,80.0,48.02,120.0,NORMAL,0.0
+Pearl rush millet,Maua,Wholesale,2026-09-01,70.0,44.96,104.31,NORMAL,0.0
+Pearl rush millet,Nkubu,Retail,2026-09-01,100.0,57.24,130.0,NORMAL,0.0
+Pearl rush millet,Nkubu,Wholesale,2026-09-01,88.89,43.31,122.22,NORMAL,0.0
+Peas (dry),Bondeni,Retail,2026-03-01,177.5,102.49,362.5,NORMAL,0.0
+Peas (dry),Bondeni,Wholesale,2026-03-01,150.0,83.42,329.69,NORMAL,0.0
+Peas (dry),Eldoret,Retail,2026-09-01,225.0,167.61,262.5,NORMAL,0.0
+Peas (dry),Eldoret,Wholesale,2026-09-01,200.0,148.85,225.0,NORMAL,0.0
+Peas (dry),Kerugoya,Retail,2026-09-01,200.0,124.15,287.5,NORMAL,0.0
+Peas (dry),Kerugoya,Wholesale,2026-09-01,150.0,116.3,214.58,NORMAL,0.0
+Peas (dry),Kitale Municipality,Retail,2026-03-01,180.0,127.99,276.45,NORMAL,0.0
 Peas (dry),Kitale Municipality,Wholesale,2026-03-01,150.0,135.0,165.0,NORMAL,0.0
-Peas (dry),Maua,Retail,2026-09-01,170.0,98.75,208.75,NORMAL,0.0
-Peas (dry),Maua,Wholesale,2026-09-01,144.44,70.14,191.24,NORMAL,0.0
-Peas (dry),Nkubu,Retail,2026-09-01,150.0,120.0,200.0,NORMAL,0.0
-Peas (dry),Nkubu,Wholesale,2026-09-01,133.33,108.33,175.0,NORMAL,0.0
-Potatoes (Irish),Eldoret,Wholesale,2026-10-01,80.0,18.85,72.7,SPIKE,10.0
-Potatoes (Irish),Kangemi,Wholesale,2026-09-01,50.0,18.62,75.62,NORMAL,0.0
-Potatoes (Irish),Kathonzweni,Wholesale,2026-05-01,60.0,38.11,60.48,NORMAL,0.0
-Potatoes (Irish),Kibuye,Wholesale,2026-10-01,110.0,48.75,114.76,NORMAL,0.0
-Potatoes (Irish),Kisumu,Wholesale,2026-10-01,136.0,29.79,125.35,SPIKE,8.5
-Potatoes (Irish),Kitui,Wholesale,2026-10-01,62.0,6.5,73.38,NORMAL,0.0
-Potatoes (Irish),Nairobi,Wholesale,2026-09-01,50.0,8.93,104.52,NORMAL,0.0
-Rice,Ahero,Retail,2026-09-01,175.0,141.64,203.93,NORMAL,0.0
-Rice,Ahero,Wholesale,2026-09-01,150.0,126.94,195.84,NORMAL,0.0
-Rice,Bondeni,Retail,2026-03-01,140.0,81.0,193.0,NORMAL,0.0
-Rice,Bondeni,Wholesale,2026-03-01,120.0,47.5,187.5,NORMAL,0.0
-Rice,Bondo,Retail,2026-06-01,200.0,67.81,255.31,NORMAL,0.0
-Rice,Bondo,Wholesale,2026-06-01,150.0,72.46,176.13,NORMAL,0.0
-Rice,Bura,Retail,2026-06-01,128.5,80.0,160.0,NORMAL,0.0
-Rice,Eldoret,Retail,2026-09-01,200.0,0.0,323.75,NORMAL,0.0
-Rice,Eldoret,Wholesale,2026-09-01,175.0,0.0,307.36,NORMAL,0.0
-Rice,Embu,Retail,2026-09-01,160.0,120.0,200.0,NORMAL,0.0
-Rice,Embu,Wholesale,2026-09-01,150.0,111.73,165.44,NORMAL,0.0
-Rice,Gikomba,Retail,2026-03-01,170.0,145.0,185.0,NORMAL,0.0
-Rice,Gikomba,Wholesale,2026-03-01,160.0,90.0,202.0,NORMAL,0.0
-Rice,Holo,Retail,2026-09-01,250.0,125.0,325.0,NORMAL,0.0
-Rice,Holo,Wholesale,2026-09-01,152.0,104.25,226.25,NORMAL,0.0
-Rice,Kagio,Retail,2026-08-01,140.0,102.5,212.5,NORMAL,0.0
-Rice,Kagio,Wholesale,2026-08-01,100.0,63.12,188.12,NORMAL,0.0
-Rice,Kalundu,Retail,2026-04-01,120.0,90.0,170.0,NORMAL,0.0
-Rice,Kalundu,Wholesale,2026-04-01,100.0,52.0,180.0,NORMAL,0.0
-Rice,Kangemi,Retail,2026-09-01,170.0,150.0,230.0,NORMAL,0.0
-Rice,Kangemi,Wholesale,2026-09-01,150.0,130.18,188.03,NORMAL,0.0
-Rice,Katito,Retail,2026-08-01,170.45,170.02,371.02,NORMAL,0.0
-Rice,Katito,Wholesale,2026-08-01,150.0,124.04,185.58,NORMAL,0.0
-Rice,Kawangware,Retail,2026-09-01,180.0,136.21,169.71,SPIKE,6.1
+Peas (dry),Maua,Retail,2026-09-01,170.0,106.31,208.75,NORMAL,0.0
+Peas (dry),Maua,Wholesale,2026-09-01,144.44,81.36,191.24,NORMAL,0.0
+Peas (dry),Nkubu,Retail,2026-09-01,150.0,124.32,200.0,NORMAL,0.0
+Peas (dry),Nkubu,Wholesale,2026-09-01,133.33,111.73,175.0,NORMAL,0.0
+Potatoes (Irish),Eldoret,Wholesale,2026-10-01,80.0,24.98,72.7,SPIKE,10.0
+Potatoes (Irish),Kangemi,Wholesale,2026-09-01,50.0,25.33,75.62,NORMAL,0.0
+Potatoes (Irish),Kathonzweni,Wholesale,2026-05-01,60.0,39.22,60.48,NORMAL,0.0
+Potatoes (Irish),Kibuye,Wholesale,2026-10-01,110.0,54.2,114.76,NORMAL,0.0
+Potatoes (Irish),Kisumu,Wholesale,2026-10-01,136.0,41.17,125.35,SPIKE,8.5
+Potatoes (Irish),Kitui,Wholesale,2026-10-01,62.0,16.69,73.38,NORMAL,0.0
+Potatoes (Irish),Nairobi,Wholesale,2026-09-01,50.0,23.57,104.52,NORMAL,0.0
+Rice,Ahero,Retail,2026-09-01,175.0,144.13,203.93,NORMAL,0.0
+Rice,Ahero,Wholesale,2026-09-01,150.0,130.15,195.84,NORMAL,0.0
+Rice,Bondeni,Retail,2026-03-01,140.0,90.36,193.0,NORMAL,0.0
+Rice,Bondeni,Wholesale,2026-03-01,120.0,63.82,187.5,NORMAL,0.0
+Rice,Bondo,Retail,2026-06-01,200.0,89.1,255.31,NORMAL,0.0
+Rice,Bondo,Wholesale,2026-06-01,150.0,81.34,176.13,NORMAL,0.0
+Rice,Bura,Retail,2026-06-01,128.5,85.62,160.0,NORMAL,0.0
+Rice,Eldoret,Retail,2026-09-01,200.0,52.82,323.75,NORMAL,0.0
+Rice,Eldoret,Wholesale,2026-09-01,175.0,38.15,307.36,NORMAL,0.0
+Rice,Embu,Retail,2026-09-01,160.0,124.32,200.0,NORMAL,0.0
+Rice,Embu,Wholesale,2026-09-01,150.0,114.02,165.44,NORMAL,0.0
+Rice,Gikomba,Retail,2026-03-01,170.0,146.09,185.0,NORMAL,0.0
+Rice,Gikomba,Wholesale,2026-03-01,160.0,98.91,202.0,NORMAL,0.0
+Rice,Holo,Retail,2026-09-01,250.0,143.11,325.0,NORMAL,0.0
+Rice,Holo,Wholesale,2026-09-01,152.0,113.64,226.25,NORMAL,0.0
+Rice,Kagio,Retail,2026-08-01,140.0,110.54,212.5,NORMAL,0.0
+Rice,Kagio,Wholesale,2026-08-01,100.0,75.61,188.12,NORMAL,0.0
+Rice,Kalundu,Retail,2026-04-01,120.0,95.23,170.0,NORMAL,0.0
+Rice,Kalundu,Wholesale,2026-04-01,100.0,65.94,180.0,NORMAL,0.0
+Rice,Kangemi,Retail,2026-09-01,170.0,153.69,230.0,NORMAL,0.0
+Rice,Kangemi,Wholesale,2026-09-01,150.0,132.5,188.03,NORMAL,0.0
+Rice,Katito,Retail,2026-08-01,170.45,185.55,371.02,CRASH,8.1
+Rice,Katito,Wholesale,2026-08-01,150.0,126.59,185.58,NORMAL,0.0
+Rice,Kawangware,Retail,2026-09-01,180.0,136.83,169.71,SPIKE,6.1
 Rice,Kawangware,Wholesale,2026-09-01,158.33,144.0,176.0,NORMAL,0.0
 Rice,Kerugoya,Retail,2026-09-01,182.5,162.0,198.0,NORMAL,0.0
-Rice,Kibuye,Retail,2026-09-01,137.5,102.86,145.56,NORMAL,0.0
-Rice,Kitale Municipality,Retail,2026-03-01,150.0,108.29,191.68,NORMAL,0.0
-Rice,Kitale Municipality,Wholesale,2026-03-01,129.0,70.5,170.5,NORMAL,0.0
-Rice,Kutus,Retail,2026-08-01,180.0,131.34,198.4,NORMAL,0.0
-Rice,Kutus,Wholesale,2026-08-01,162.5,116.64,187.68,NORMAL,0.0
-Rice,Mabera,Retail,2026-09-01,185.0,41.04,236.38,NORMAL,0.0
-Rice,Mabera,Wholesale,2026-09-01,110.0,22.59,192.16,NORMAL,0.0
+Rice,Kibuye,Retail,2026-09-01,137.5,104.4,145.56,NORMAL,0.0
+Rice,Kitale Municipality,Retail,2026-03-01,150.0,113.25,191.68,NORMAL,0.0
+Rice,Kitale Municipality,Wholesale,2026-03-01,129.0,79.08,170.5,NORMAL,0.0
+Rice,Kutus,Retail,2026-08-01,180.0,134.24,198.4,NORMAL,0.0
+Rice,Kutus,Wholesale,2026-08-01,162.5,120.23,187.68,NORMAL,0.0
+Rice,Mabera,Retail,2026-09-01,185.0,67.03,236.38,NORMAL,0.0
+Rice,Mabera,Wholesale,2026-09-01,110.0,47.26,192.16,NORMAL,0.0
 Rice,Makutano Kirinyaga,Retail,2026-09-01,170.0,153.0,195.0,NORMAL,0.0
 Rice,Makutano Kirinyaga,Wholesale,2026-09-01,150.0,135.0,175.0,NORMAL,0.0
-Rice,Maua,Retail,2026-09-01,160.0,86.25,256.25,NORMAL,0.0
-Rice,Maua,Wholesale,2026-09-01,140.0,86.25,224.25,NORMAL,0.0
+Rice,Maua,Retail,2026-09-01,160.0,103.22,256.25,NORMAL,0.0
+Rice,Maua,Wholesale,2026-09-01,140.0,98.71,224.25,NORMAL,0.0
 Rice,Ngurubani,Retail,2026-09-01,170.0,153.0,187.0,NORMAL,0.0
 Rice,Ngurubani,Wholesale,2026-09-01,150.0,135.0,175.0,NORMAL,0.0
 Rice,Rhamu,Retail,2026-06-01,135.0,126.0,160.62,NORMAL,0.0
-Rice,Takaba,Retail,2025-12-01,100.0,25.0,225.0,NORMAL,0.0
-Rice (paddy),Kibuye,Retail,2026-09-01,47.5,41.12,58.12,NORMAL,0.0
-Sorghum,Ahero,Retail,2026-09-01,65.0,42.5,102.5,NORMAL,0.0
-Sorghum,Ahero,Wholesale,2026-09-01,60.0,35.62,95.62,NORMAL,0.0
-Sorghum,Bondeni,Retail,2026-03-01,95.0,84.38,110.0,NORMAL,0.0
-Sorghum,Bondeni,Wholesale,2026-03-01,75.0,61.25,91.25,NORMAL,0.0
-Sorghum,Bondo,Retail,2026-06-01,100.0,5.0,125.0,NORMAL,0.0
-Sorghum,Bondo,Wholesale,2026-06-01,40.0,16.1,91.66,NORMAL,0.0
-Sorghum,Cheptiret,Retail,2026-09-01,150.0,24.81,164.31,NORMAL,0.0
-Sorghum,Cheptiret,Wholesale,2026-09-01,135.0,16.56,150.06,NORMAL,0.0
-Sorghum,Eldoret,Retail,2026-09-01,125.0,32.29,140.62,NORMAL,0.0
-Sorghum,Eldoret,Wholesale,2026-09-01,127.5,23.41,141.95,NORMAL,0.0
-Sorghum,Embu,Retail,2026-09-01,75.0,61.88,96.88,NORMAL,0.0
-Sorghum,Embu,Wholesale,2026-09-01,50.0,45.0,85.0,NORMAL,0.0
-Sorghum,Gikomba,Wholesale,2026-03-01,72.22,61.12,79.44,NORMAL,0.0
-Sorghum,Holo,Retail,2026-09-01,75.0,44.06,101.56,NORMAL,0.0
-Sorghum,Holo,Wholesale,2026-09-01,44.44,17.36,105.13,NORMAL,0.0
-Sorghum,Isebania,Retail,2026-09-01,80.0,32.5,108.5,NORMAL,0.0
+Rice,Takaba,Retail,2025-12-01,100.0,54.43,225.0,NORMAL,0.0
+Rice (paddy),Kibuye,Retail,2026-09-01,47.5,41.77,58.12,NORMAL,0.0
+Sorghum,Ahero,Retail,2026-09-01,65.0,47.6,102.5,NORMAL,0.0
+Sorghum,Ahero,Wholesale,2026-09-01,60.0,41.03,95.62,NORMAL,0.0
+Sorghum,Bondeni,Retail,2026-03-01,95.0,85.04,110.0,NORMAL,0.0
+Sorghum,Bondeni,Wholesale,2026-03-01,75.0,62.55,91.25,NORMAL,0.0
+Sorghum,Bondo,Retail,2026-06-01,100.0,24.71,125.0,NORMAL,0.0
+Sorghum,Bondo,Wholesale,2026-06-01,40.0,26.12,91.66,NORMAL,0.0
+Sorghum,Cheptiret,Retail,2026-09-01,150.0,44.07,164.31,NORMAL,0.0
+Sorghum,Cheptiret,Wholesale,2026-09-01,135.0,36.21,150.06,NORMAL,0.0
+Sorghum,Eldoret,Retail,2026-09-01,125.0,45.26,140.62,NORMAL,0.0
+Sorghum,Eldoret,Wholesale,2026-09-01,127.5,39.41,141.95,NORMAL,0.0
+Sorghum,Embu,Retail,2026-09-01,75.0,63.56,96.88,NORMAL,0.0
+Sorghum,Embu,Wholesale,2026-09-01,50.0,47.61,85.0,NORMAL,0.0
+Sorghum,Gikomba,Wholesale,2026-03-01,72.22,61.57,79.44,NORMAL,0.0
+Sorghum,Holo,Retail,2026-09-01,75.0,48.74,101.56,NORMAL,0.0
+Sorghum,Holo,Wholesale,2026-09-01,44.44,29.2,105.13,NORMAL,0.0
+Sorghum,Isebania,Retail,2026-09-01,80.0,40.6,108.5,NORMAL,0.0
 Sorghum,Kagio,Wholesale,2026-04-01,80.0,72.0,88.0,NORMAL,0.0
-Sorghum,Kalundu,Retail,2026-04-01,80.0,30.0,110.0,NORMAL,0.0
-Sorghum,Kalundu,Wholesale,2026-04-01,75.56,9.99,116.68,NORMAL,0.0
-Sorghum,Kangemi,Retail,2026-01-01,120.0,55.0,95.0,SPIKE,26.3
-Sorghum,Kangeta,Retail,2026-09-01,80.0,55.0,95.0,NORMAL,0.0
-Sorghum,Kangeta,Wholesale,2026-09-01,70.0,57.5,77.5,NORMAL,0.0
-Sorghum,Kapkwen,Retail,2026-02-01,90.0,9.5,157.5,NORMAL,0.0
-Sorghum,Kapkwen,Wholesale,2026-02-01,75.0,0.0,162.81,NORMAL,0.0
-Sorghum,Katito,Retail,2026-08-01,68.33,15.0,135.0,NORMAL,0.0
-Sorghum,Katito,Wholesale,2026-08-01,55.0,12.5,112.5,NORMAL,0.0
-Sorghum,Kawangware,Retail,2026-09-01,80.0,17.49,181.51,NORMAL,0.0
-Sorghum,Khayega,Retail,2026-09-01,115.38,26.93,168.45,NORMAL,0.0
-Sorghum,Khayega,Wholesale,2026-09-01,92.31,8.04,166.6,NORMAL,0.0
-Sorghum,Kibuye,Retail,2026-09-01,100.0,25.0,145.0,NORMAL,0.0
-Sorghum,Kimilili,Retail,2026-08-01,120.0,32.5,132.5,NORMAL,0.0
-Sorghum,Kimilili,Wholesale,2026-08-01,110.0,30.0,110.0,NORMAL,0.0
-Sorghum,Kisasi,Retail,2026-02-01,100.0,73.12,118.12,NORMAL,0.0
-Sorghum,Kisasi,Wholesale,2026-02-01,60.0,45.0,85.0,NORMAL,0.0
-Sorghum,Kisumu,Wholesale,2026-10-01,53.0,35.44,91.12,NORMAL,0.0
-Sorghum,Kitale Municipality,Retail,2026-03-01,100.0,75.0,115.0,NORMAL,0.0
-Sorghum,Kitale Municipality,Wholesale,2026-03-01,75.0,55.0,95.0,NORMAL,0.0
-Sorghum,Kitui,Wholesale,2025-11-01,68.0,21.11,83.33,NORMAL,0.0
-Sorghum,Kutus,Retail,2026-08-01,90.0,53.5,121.08,NORMAL,0.0
-Sorghum,Kutus,Wholesale,2026-08-01,76.5,49.49,95.11,NORMAL,0.0
-Sorghum,Mabera,Retail,2026-09-01,170.45,27.75,98.63,SPIKE,72.8
-Sorghum,Mabera,Wholesale,2026-09-01,147.73,19.7,89.28,SPIKE,65.5
-Sorghum,Makutano Kirinyaga,Retail,2026-09-01,60.0,0.0,156.25,NORMAL,0.0
-Sorghum,Makutano Kirinyaga,Wholesale,2026-09-01,45.0,0.0,132.47,NORMAL,0.0
-Sorghum,Maua,Retail,2026-09-01,80.0,55.0,95.0,NORMAL,0.0
-Sorghum,Maua,Wholesale,2026-09-01,65.0,31.11,83.37,NORMAL,0.0
-Sorghum,Muhoroni,Retail,2026-09-01,85.0,59.39,96.6,NORMAL,0.0
-Sorghum,Muhoroni,Wholesale,2026-09-01,72.5,41.09,96.31,NORMAL,0.0
-Sorghum,Mulot,Retail,2026-08-01,57.5,26.25,116.25,NORMAL,0.0
-Sorghum,Mulot,Wholesale,2026-08-01,70.0,5.56,94.44,NORMAL,0.0
-Sorghum,Mumias,Retail,2026-09-01,78.09,10.9,109.83,NORMAL,0.0
+Sorghum,Kalundu,Retail,2026-04-01,80.0,38.97,110.0,NORMAL,0.0
+Sorghum,Kalundu,Wholesale,2026-04-01,75.56,26.33,116.68,NORMAL,0.0
+Sorghum,Kangemi,Retail,2026-01-01,120.0,57.29,95.0,SPIKE,26.3
+Sorghum,Kangeta,Retail,2026-09-01,80.0,57.29,95.0,NORMAL,0.0
+Sorghum,Kangeta,Wholesale,2026-09-01,70.0,58.16,77.5,NORMAL,0.0
+Sorghum,Kapkwen,Retail,2026-02-01,90.0,33.09,157.5,NORMAL,0.0
+Sorghum,Kapkwen,Wholesale,2026-02-01,75.0,20.52,162.81,NORMAL,0.0
+Sorghum,Katito,Retail,2026-08-01,68.33,32.66,135.0,NORMAL,0.0
+Sorghum,Katito,Wholesale,2026-08-01,55.0,27.22,112.5,NORMAL,0.0
+Sorghum,Kawangware,Retail,2026-09-01,80.0,42.19,181.51,NORMAL,0.0
+Sorghum,Khayega,Retail,2026-09-01,115.38,46.19,168.45,NORMAL,0.0
+Sorghum,Khayega,Wholesale,2026-09-01,92.31,33.75,166.6,NORMAL,0.0
+Sorghum,Kibuye,Retail,2026-09-01,100.0,41.0,145.0,NORMAL,0.0
+Sorghum,Kimilili,Retail,2026-08-01,120.0,44.28,132.5,NORMAL,0.0
+Sorghum,Kimilili,Wholesale,2026-08-01,110.0,38.97,110.0,NORMAL,0.0
+Sorghum,Kisasi,Retail,2026-02-01,100.0,75.45,118.12,NORMAL,0.0
+Sorghum,Kisasi,Wholesale,2026-02-01,60.0,47.61,85.0,NORMAL,0.0
+Sorghum,Kisumu,Wholesale,2026-10-01,53.0,40.44,91.12,NORMAL,0.0
+Sorghum,Kitale Municipality,Retail,2026-03-01,100.0,76.84,115.0,NORMAL,0.0
+Sorghum,Kitale Municipality,Wholesale,2026-03-01,75.0,57.29,95.0,NORMAL,0.0
+Sorghum,Kitui,Wholesale,2025-11-01,68.0,28.33,83.33,NORMAL,0.0
+Sorghum,Kutus,Retail,2026-08-01,90.0,58.92,121.08,NORMAL,0.0
+Sorghum,Kutus,Wholesale,2026-08-01,76.5,52.54,95.11,NORMAL,0.0
+Sorghum,Mabera,Retail,2026-09-01,170.45,35.56,98.63,SPIKE,72.8
+Sorghum,Mabera,Wholesale,2026-09-01,147.73,28.27,89.28,SPIKE,65.5
+Sorghum,Makutano Kirinyaga,Retail,2026-09-01,60.0,19.87,156.25,NORMAL,0.0
+Sorghum,Makutano Kirinyaga,Wholesale,2026-09-01,45.0,10.29,132.47,NORMAL,0.0
+Sorghum,Maua,Retail,2026-09-01,80.0,57.29,95.0,NORMAL,0.0
+Sorghum,Maua,Wholesale,2026-09-01,65.0,35.95,83.37,NORMAL,0.0
+Sorghum,Muhoroni,Retail,2026-09-01,85.0,61.32,96.6,NORMAL,0.0
+Sorghum,Muhoroni,Wholesale,2026-09-01,72.5,45.66,96.31,NORMAL,0.0
+Sorghum,Mulot,Retail,2026-08-01,57.5,37.21,116.25,NORMAL,0.0
+Sorghum,Mulot,Wholesale,2026-08-01,70.0,19.74,94.44,NORMAL,0.0
+Sorghum,Mumias,Retail,2026-09-01,78.09,25.74,109.83,NORMAL,0.0
 Sorghum,Nairobi,Wholesale,2026-10-01,67.0,65.43,80.25,NORMAL,0.0
-Sorghum,Ngurubani,Retail,2026-09-01,110.0,0.0,183.75,NORMAL,0.0
-Sorghum,Ngurubani,Wholesale,2026-09-01,89.44,0.0,150.0,NORMAL,0.0
-Sorghum,Taveta,Wholesale,2026-07-01,60.0,6.89,107.86,NORMAL,0.0
-Sorghum (white),Kisumu,Wholesale,2026-08-01,51.11,31.87,103.54,NORMAL,0.0
-Sweet potatoes,Eldoret,Wholesale,2026-10-01,77.0,0.0,112.59,NORMAL,0.0
-Sweet potatoes,Kisumu,Wholesale,2026-10-01,40.0,8.38,67.38,NORMAL,0.0
-Sweet potatoes,Kitale,Wholesale,2026-03-01,65.0,31.02,80.9,NORMAL,0.0
-Sweet potatoes,Kitui,Wholesale,2025-11-01,60.0,28.96,84.66,NORMAL,0.0
-Sweet potatoes,Nairobi,Wholesale,2026-09-01,45.0,24.99,88.34,NORMAL,0.0
-Sweet potatoes,Taveta,Wholesale,2026-10-01,64.0,29.41,67.36,NORMAL,0.0
+Sorghum,Ngurubani,Retail,2026-09-01,110.0,10.53,183.75,NORMAL,0.0
+Sorghum,Ngurubani,Wholesale,2026-09-01,89.44,8.96,150.0,NORMAL,0.0
+Sorghum,Taveta,Wholesale,2026-07-01,60.0,22.88,107.86,NORMAL,0.0
+Sorghum (white),Kisumu,Wholesale,2026-08-01,51.11,39.4,103.54,NORMAL,0.0
+Sweet potatoes,Eldoret,Wholesale,2026-10-01,77.0,13.36,112.59,NORMAL,0.0
+Sweet potatoes,Kisumu,Wholesale,2026-10-01,40.0,16.86,67.38,NORMAL,0.0
+Sweet potatoes,Kitale,Wholesale,2026-03-01,65.0,35.53,80.9,NORMAL,0.0
+Sweet potatoes,Kitui,Wholesale,2025-11-01,60.0,34.45,84.66,NORMAL,0.0
+Sweet potatoes,Nairobi,Wholesale,2026-09-01,45.0,31.97,88.34,NORMAL,0.0
+Sweet potatoes,Taveta,Wholesale,2026-10-01,64.0,32.48,67.36,NORMAL,0.0
 Tea (Mombasa),Composite,Export,2026-06-01,2.27,1.98,2.42,NORMAL,0.0
-Tomatoes,Eldoret,Wholesale,2026-10-01,80.0,17.42,115.49,NORMAL,0.0
-Tomatoes,Kangemi,Wholesale,2026-07-01,45.0,26.62,88.95,NORMAL,0.0
-Tomatoes,Kathonzweni,Wholesale,2026-05-01,80.0,16.28,79.54,SPIKE,0.6
-Tomatoes,Kibuye,Wholesale,2026-10-01,140.0,18.32,222.25,NORMAL,0.0
-Wheat,Bondeni,Retail,2026-03-01,170.0,50.0,210.0,NORMAL,0.0
-Wheat,Bondeni,Wholesale,2026-03-01,150.0,21.88,186.88,NORMAL,0.0
-Wheat,Cheptiret,Retail,2026-09-01,85.0,0.0,144.0,NORMAL,0.0
-Wheat,Cheptiret,Wholesale,2026-09-01,50.0,0.0,132.5,NORMAL,0.0
-Wheat,Eldoret,Retail,2026-09-01,100.0,37.5,137.5,NORMAL,0.0
-Wheat,Eldoret,Wholesale,2026-10-01,74.0,31.06,125.36,NORMAL,0.0
-Wheat,Kagio,Retail,2026-08-01,125.0,70.0,150.0,NORMAL,0.0
-Wheat,Kagio,Wholesale,2026-08-01,100.0,62.5,122.5,NORMAL,0.0
+Tomatoes,Eldoret,Wholesale,2026-10-01,80.0,30.97,115.49,NORMAL,0.0
+Tomatoes,Kangemi,Wholesale,2026-07-01,45.0,33.28,88.95,NORMAL,0.0
+Tomatoes,Kathonzweni,Wholesale,2026-05-01,80.0,24.27,79.54,SPIKE,0.6
+Tomatoes,Kibuye,Wholesale,2026-10-01,140.0,49.7,222.25,NORMAL,0.0
+Wheat,Bondeni,Retail,2026-03-01,170.0,69.08,210.0,NORMAL,0.0
+Wheat,Bondeni,Wholesale,2026-03-01,150.0,45.89,186.88,NORMAL,0.0
+Wheat,Cheptiret,Retail,2026-09-01,85.0,24.97,144.0,NORMAL,0.0
+Wheat,Cheptiret,Wholesale,2026-09-01,50.0,18.95,132.5,NORMAL,0.0
+Wheat,Eldoret,Retail,2026-09-01,100.0,48.71,137.5,NORMAL,0.0
+Wheat,Eldoret,Wholesale,2026-10-01,74.0,42.11,125.36,NORMAL,0.0
+Wheat,Kagio,Retail,2026-08-01,125.0,76.07,150.0,NORMAL,0.0
+Wheat,Kagio,Wholesale,2026-08-01,100.0,66.61,122.5,NORMAL,0.0
 Wheat,Kibuye,Retail,2026-09-01,65.0,73.64,95.45,CRASH,11.7
-Wheat,Kitale,Wholesale,2026-03-01,150.0,15.62,152.62,NORMAL,0.0
-Wheat,Kitale Municipality,Retail,2026-03-01,175.0,59.38,204.38,NORMAL,0.0
-Wheat,Kitale Municipality,Wholesale,2026-03-01,150.0,25.0,185.0,NORMAL,0.0
-Wheat,Maua,Wholesale,2026-09-01,83.33,72.92,96.23,NORMAL,0.0
-Wheat,Nairobi,Wholesale,2026-10-01,72.0,39.38,96.38,NORMAL,0.0
-Wheat,Taveta,Wholesale,2025-11-01,80.0,46.67,68.89,SPIKE,16.1
+Wheat,Kitale,Wholesale,2026-03-01,150.0,36.08,152.62,NORMAL,0.0
+Wheat,Kitale Municipality,Retail,2026-03-01,175.0,75.08,204.38,NORMAL,0.0
+Wheat,Kitale Municipality,Wholesale,2026-03-01,150.0,47.66,185.0,NORMAL,0.0
+Wheat,Maua,Wholesale,2026-09-01,83.33,73.5,96.23,NORMAL,0.0
+Wheat,Nairobi,Wholesale,2026-10-01,72.0,44.28,96.38,NORMAL,0.0
+Wheat,Taveta,Wholesale,2025-11-01,80.0,47.61,68.89,SPIKE,16.1
 Wheat bran,Kibuye,Retail,2026-09-01,33.0,29.7,36.3,NORMAL,0.0
-Wheat flour,Ahero,Retail,2026-09-01,100.0,37.5,177.5,NORMAL,0.0
-Wheat flour,Ahero,Wholesale,2026-09-01,90.0,40.0,160.0,NORMAL,0.0
-Wheat flour,Kibuye,Retail,2026-09-01,92.5,54.27,139.44,NORMAL,0.0
-Wheat flour,Nairobi Supermarkets,Retail,2026-09-01,89.25,65.19,112.69,NORMAL,0.0
-White sorghum,Ahero,Retail,2026-04-01,80.0,22.5,122.5,NORMAL,0.0
-White sorghum,Ahero,Wholesale,2026-04-01,75.0,25.0,105.0,NORMAL,0.0
-White sorghum,Embu,Retail,2026-09-01,100.0,46.88,131.88,NORMAL,0.0
-White sorghum,Embu,Wholesale,2026-09-01,75.0,45.31,100.81,NORMAL,0.0
-White sorghum,Kagio,Retail,2026-08-01,120.0,87.5,110.0,SPIKE,9.1
-White sorghum,Kagio,Wholesale,2026-08-01,82.0,30.0,110.0,NORMAL,0.0
-White sorghum,Kisasi,Retail,2026-02-01,120.0,45.0,165.0,NORMAL,0.0
-White sorghum,Kisasi,Wholesale,2026-02-01,65.0,33.12,108.12,NORMAL,0.0
-White sorghum,Kutus,Retail,2026-08-01,90.0,41.02,116.38,NORMAL,0.0
-White sorghum,Kutus,Wholesale,2026-08-01,78.0,32.78,95.23,NORMAL,0.0
-White sorghum,Maua,Retail,2026-09-01,80.0,42.5,102.5,NORMAL,0.0
-White sorghum,Maua,Wholesale,2026-09-01,65.0,32.19,84.69,NORMAL,0.0
-White sorghum,Mumias,Retail,2026-06-01,90.48,57.63,88.2,SPIKE,2.6
-White sorghum,Nkubu,Retail,2026-09-01,80.0,55.0,95.0,NORMAL,0.0
+Wheat flour,Ahero,Retail,2026-09-01,100.0,54.98,177.5,NORMAL,0.0
+Wheat flour,Ahero,Wholesale,2026-09-01,90.0,54.01,160.0,NORMAL,0.0
+Wheat flour,Kibuye,Retail,2026-09-01,92.5,61.91,139.44,NORMAL,0.0
+Wheat flour,Nairobi Supermarkets,Retail,2026-09-01,89.25,67.92,112.69,NORMAL,0.0
+White sorghum,Ahero,Retail,2026-04-01,80.0,35.58,122.5,NORMAL,0.0
+White sorghum,Ahero,Wholesale,2026-04-01,75.0,34.54,105.0,NORMAL,0.0
+White sorghum,Embu,Retail,2026-09-01,100.0,54.98,131.88,NORMAL,0.0
+White sorghum,Embu,Wholesale,2026-09-01,75.0,49.69,100.81,NORMAL,0.0
+White sorghum,Kagio,Retail,2026-08-01,120.0,87.66,110.0,SPIKE,9.1
+White sorghum,Kagio,Wholesale,2026-08-01,82.0,38.97,110.0,NORMAL,0.0
+White sorghum,Kisasi,Retail,2026-02-01,120.0,58.46,165.0,NORMAL,0.0
+White sorghum,Kisasi,Wholesale,2026-02-01,65.0,40.97,108.12,NORMAL,0.0
+White sorghum,Kutus,Retail,2026-08-01,90.0,48.29,116.38,NORMAL,0.0
+White sorghum,Kutus,Wholesale,2026-08-01,78.0,38.86,95.23,NORMAL,0.0
+White sorghum,Maua,Retail,2026-09-01,80.0,47.6,102.5,NORMAL,0.0
+White sorghum,Maua,Wholesale,2026-09-01,65.0,36.96,84.69,NORMAL,0.0
+White sorghum,Mumias,Retail,2026-06-01,90.48,59.02,88.2,SPIKE,2.6
+White sorghum,Nkubu,Retail,2026-09-01,80.0,57.29,95.0,NORMAL,0.0
 White sorghum,Nkubu,Wholesale,2026-09-01,66.67,60.0,73.34,NORMAL,0.0

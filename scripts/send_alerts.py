@@ -152,8 +152,10 @@ def send_email(to: str, content: tuple[str, str], sender: str, password: str) ->
     """content is (plain text, HTML) from email_for."""
     import smtplib
     from email.message import EmailMessage
+    from email.utils import formatdate, make_msgid
     msg = EmailMessage()
     msg["Subject"], msg["From"], msg["To"] = "AgriPulse price alerts", f"AgriPulse <{sender}>", to
+    msg["Date"], msg["Message-ID"] = formatdate(localtime=True), make_msgid(domain=sender.split("@")[1])  # missing ones look like spam
     msg["List-Unsubscribe"] = f"<mailto:{sender}?subject=unsubscribe>"  # spam filters look for this
     msg.set_content(content[0])
     msg.add_alternative(content[1], subtype="html")
@@ -231,6 +233,8 @@ def main(args) -> int:
                 print(f"[fail] {channel} {mask(to)}: {type(e).__name__}", file=sys.stderr)
                 failed += 1
     print(f"[alerts] {len(alerts)} active alerts, {len(subs)} subscribers, sent {sent}, failed {failed}")
+    if failed:
+        print(f"::warning title=Price alerts::{failed} of {sent + failed} alert sends failed; see the Send price alerts log")
     return 1 if failed and not sent else 0
 
 
