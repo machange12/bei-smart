@@ -13,11 +13,13 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 from src.sell import DEFAULT_RATE, live_wholesale, market_coords, options  # noqa: E402
-from src.ui import inject_css, sidebar_brand, sidebar_footer  # noqa: E402
+from src.ui import inject_css, sidebar_brand, sidebar_footer, t  # noqa: E402
+from src.units import bag_kg, crop_name, fmt_price, month_year  # noqa: E402
 
 st.set_page_config(page_title="Where to sell | AgriPulse", page_icon="🚚", layout="wide")
 inject_css()
 sidebar_brand()
+lang = t("en", "sw")
 
 
 @st.cache_data(ttl="6h")
@@ -32,64 +34,95 @@ def load() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 prices, coords = load()
-st.subheader("Where to sell")
+st.subheader(t("Where to sell", "Wapi pa kuuza"))
 
 counts = prices.groupby("commodity")["market"].nunique()
-commodities = sorted(counts[counts >= 2].index)
+commodities = sorted(counts[counts >= 2].index, key=lambda c: crop_name(c, lang))
 if not commodities:
-    st.info("No commodity has current wholesale prices in two or more markets right now.")
+    st.info(t("No crop has current wholesale prices in two or more markets right now.",
+              "Hakuna zao lenye bei za jumla za sasa katika masoko mawili au zaidi kwa sasa."))
     st.stop()
 
-with st.sidebar:
-    st.markdown("#### Your produce")
-    commodity = st.selectbox("Commodity", commodities,
-                             index=commodities.index("Maize") if "Maize" in commodities else 0)
-    here = prices[prices["commodity"] == commodity]
-    origin = st.selectbox("Your nearest market", sorted(here["market"]))
-    kg = st.number_input("Load (kg)", min_value=1, value=900, step=90, help="A 90 kg bag x 10 = 900 kg")
-    rate = st.slider(
-        "Transport cost (KES per kg per 100 km)", 0.5, 5.0, DEFAULT_RATE, 0.1,
-        help="An estimate, not a quote. Around 1.5 is typical for a lorry on tarmac; "
-             "use a higher figure for small loads or rough roads.",
-    )
+c1, c2 = st.columns(2)
+commodity = c1.selectbox(t("Crop", "Zao"), commodities, format_func=lambda c: crop_name(c, lang),
+                         index=commodities.index("Maize") if "Maize" in commodities else 0)
+here = prices[prices["commodity"] == commodity]
+origin = c2.selectbox(t("Your nearest market", "Soko lililo karibu nawe"), sorted(here["market"]))
 
-ranked = options(here, coords, origin, rate)
+# Bagged crops are counted in bags, everything else in kg; sell.py works per kg throughout.
+bag = bag_kg(commodity)
+unit_kg = bag or 1
+unit = t(f"{bag} kg bag", f"gunia la kilo {bag}") if bag else t("kg", "kilo")
+c3, c4 = st.columns(2)
+qty = c3.number_input(t(f"How much to sell ({'bags' if bag else 'kg'})", f"Kiasi cha kuuza ({'magunia' if bag else 'kilo'})"),
+                      min_value=1, value=10 if bag else 900, step=1 if bag else 90, key=f"qty_{unit_kg}")
+per_unit = c4.number_input(
+    t(f"Transport cost (KES per {unit} for every 100 km)", f"Gharama ya usafiri (KES kwa {unit} kila km 100)"),
+    min_value=0.0, value=round(DEFAULT_RATE * unit_kg, 1), step=10.0 if bag else 0.1, key=f"rate_{unit_kg}",
+    help=t("An estimate, not a quote. About KES 135 per 90 kg bag per 100 km is typical for a lorry on tarmac; "
+           "use more for small loads or rough roads.",
+           "Makadirio tu, si bei kamili. Takriban KES 135 kwa gunia la kilo 90 kila km 100 ni kawaida kwa lori "
+           "kwenye lami; weka zaidi kwa mzigo mdogo au barabara mbaya."),
+)
+kg = qty * unit_kg
+
+ranked = options(here, coords, origin, per_unit / unit_kg)
 local = ranked[ranked["market"] == origin].iloc[0]
 best = ranked.iloc[0]
 
-col1, col2, col3 = st.columns(3)
-col1.metric(f"{origin} price", f"KES {local['price_per_kg']:.0f}/kg", help=f"Wholesale, {local['date']:%B %Y}")
+st.markdown(f"**{t('Price in', 'Bei')} {origin}:** {fmt_price(local['price_per_kg'], commodity, lang)} "
+            f"· {t('wholesale', 'jumla')}, {month_year(local['date'], lang)}")
 if best["market"] == origin:
-    col2.metric("Best option", "Sell locally")
-    col3.metric("Extra from hauling", "KES 0")
-    st.info(f"No other market pays enough for {commodity.lower()} to cover transport from {origin} at this rate.")
+    st.success(t(f"Sell in {origin}: no other market pays enough to cover transport at this rate.",
+                 f"Uza {origin}: hakuna soko lingine linalolipa vya kutosha kugharamia usafiri kwa kiwango hiki."))
 else:
-    col2.metric("Best market", best["market"], f"{best['km']:.0f} km away", delta_color="off")
-    col3.metric(f"Extra on {kg:,} kg", f"KES {best['net_gain'] * kg:,.0f}",
-                f"{best['net_gain']:+.1f} KES/kg after transport")
+    st.success(t(f"Best: {best['market']} ({best['km']:,.0f} km) — about KES {best['net_gain'] * kg:,.0f} "
+                 f"more for your load after transport.",
+                 f"Bora: {best['market']} (km {best['km']:,.0f}) — takriban KES {best['net_gain'] * kg:,.0f} "
+                 f"zaidi kwa mzigo wako baada ya usafiri."))
 
-table = ranked.assign(
-    market=ranked["market"] + ranked["approx"].map({True: " ~", False: ""}),
-    date=ranked["date"].dt.strftime("%b %Y"),
-    total=ranked["net_gain"] * kg,
-)[["market", "price_per_kg", "date", "km", "transport", "net_gain", "total"]]
-st.dataframe(
-    table, width="stretch", hide_index=True,
-    column_config={
-        "market": "Market",
-        "price_per_kg": st.column_config.NumberColumn("Wholesale price (KES/kg)", format="%.0f"),
-        "date": "Price as of",
-        "km": st.column_config.NumberColumn("Distance (km)", format="%.0f"),
-        "transport": st.column_config.NumberColumn("Transport (KES/kg)", format="%.1f"),
-        "net_gain": st.column_config.NumberColumn("Gain vs selling locally (KES/kg)", format="%+.1f"),
-        "total": st.column_config.NumberColumn(f"On {kg:,} kg (KES)", format="%+,.0f"),
-    },
-)
-st.caption(
-    "Prices are the latest monthly wholesale observations, not offers: confirm with a buyer before "
-    "you load. Distance is the straight line x 1.3. Markets marked ~ are placed at the centre of "
-    "their county, so their distances can be off by tens of km. "
-    "Transport is your estimate from the slider; it excludes cess, loading and losses on the road."
-)
+for col, (_, r) in zip(st.columns(3), ranked.head(3).iterrows()):
+    col.metric(
+        f"{r['market']} · {r['km']:,.0f} km",
+        f"KES {r['price_per_kg'] * unit_kg:,.0f} / {unit}",
+        t(f"{r['net_gain'] * unit_kg:+,.0f} KES / {unit} after transport",
+          f"{r['net_gain'] * unit_kg:+,.0f} KES / {unit} baada ya usafiri"),
+        help=f"KES {r['price_per_kg']:,.0f}/kg",
+    )
+
+with st.expander(t("All markets", "Masoko yote")):
+    table = ranked.assign(
+        market=ranked["market"] + ranked["approx"].map({True: " ~", False: ""}),
+        date=ranked["date"].map(lambda d: month_year(d, lang)),
+        price=ranked["price_per_kg"] * unit_kg,
+        transport=ranked["transport"] * unit_kg,
+        gain=ranked["net_gain"] * unit_kg,
+        total=ranked["net_gain"] * kg,
+    )[["market", "price", "price_per_kg", "date", "km", "transport", "gain", "total"]]
+    st.dataframe(
+        table, width="stretch", hide_index=True,
+        column_config={
+            "market": t("Market", "Soko"),
+            "price": st.column_config.NumberColumn(t(f"Price (KES / {unit})", f"Bei (KES / {unit})"), format="%,.0f"),
+            "price_per_kg": st.column_config.NumberColumn(t("Price (KES/kg)", "Bei (KES kwa kilo)"), format="%,.0f"),
+            "date": t("Price as of", "Bei ya"),
+            "km": st.column_config.NumberColumn(t("Distance (km)", "Umbali (km)"), format="%,.0f"),
+            "transport": st.column_config.NumberColumn(t(f"Transport (KES / {unit})", f"Usafiri (KES / {unit})"),
+                                                       format="%,.0f"),
+            "gain": st.column_config.NumberColumn(t(f"Extra vs selling locally (KES / {unit})",
+                                                    f"Ziada ukilinganisha na kuuza hapa (KES / {unit})"),
+                                                  format="%+,.0f"),
+            "total": st.column_config.NumberColumn(t("Extra on your load (KES)", "Ziada kwa mzigo wako (KES)"),
+                                                   format="%+,.0f"),
+        },
+    )
+st.caption(t(
+    "Prices are the latest monthly wholesale prices, not offers: confirm with a buyer before you load. "
+    "Distance is the straight line x 1.3. Markets marked ~ are placed at the centre of their county, so their "
+    "distances can be off by tens of km. Transport is your estimate; it leaves out cess, loading and losses.",
+    "Bei ni za jumla za mwezi uliopita, si ofa: thibitisha na mnunuzi kabla ya kupakia. Umbali ni mstari "
+    "ulionyooka x 1.3. Masoko yenye ~ yamewekwa katikati ya kaunti yao, hivyo umbali unaweza kukosea kwa km "
+    "kadhaa. Usafiri ni makadirio yako; haujumuishi ushuru (cess), upakiaji wala hasara njiani.",
+))
 
 sidebar_footer()

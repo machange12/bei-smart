@@ -12,10 +12,9 @@ import threading
 from pathlib import Path
 
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
 
-from src.units import unit_label
+from src.units import month_year as _month_year, unit_label
 
 APP_NAME = "AgriPulse"
 APP_TAGLINE = "Kenya food price forecasting and market intelligence."
@@ -24,14 +23,17 @@ APP_TAGLINE = "Kenya food price forecasting and market intelligence."
 GREEN_DARK = "#1B5E20"    # primary -- headings, historical price line
 GREEN_MID = "#388E3C"     # secondary
 GREEN_LIGHT = "#A5D6A7"   # fills, hover
-YELLOW = "#F9A825"        # accent -- forecast line
+YELLOW = "#B26A00"        # accent -- forecast line (dark amber: readable on white)
 YELLOW_LIGHT = "#FFF3CD"  # confidence band
 EARTH = "#795548"         # tertiary, sparing
 CREAM = "#FAF9F5"         # page background
 GREY = "#E0E0E0"          # gridlines, dividers
 
-CONFIDENCE_COLORS = {"high": GREEN_DARK, "medium": "#B8860B", "low": "#C0392B"}
+CONFIDENCE_COLORS = {"high": GREEN_DARK, "medium": "#8A6500", "low": "#C0392B"}
 STATUS_COLORS = {"SPIKE": "#C0392B", "CRASH": "#1565C0", "NORMAL": "#757575"}
+STATUS_WORDS = {"SPIKE": ("Above normal", "Juu ya kawaida"), "CRASH": ("Below normal", "Chini ya kawaida"),
+                "NORMAL": ("Normal", "Kawaida")}
+CONFIDENCE_WORDS = {"high": ("High", "Juu"), "medium": ("Medium", "Wastani"), "low": ("Low", "Chini")}
 # Routing strategy codes -> what a non-technical reader sees.
 STRATEGY_NAMES = {
     "ensemble": "blend of the 2 best models",
@@ -77,7 +79,8 @@ def _freshness_banner() -> None:
     """One slim line so nobody has to wonder how current the numbers are."""
     as_of = latest_prices()["date"].max()
     if pd.notna(as_of):
-        st.caption(f"📅 Data as of {as_of:%B %Y} · {REFRESH_NOTE}")
+        st.caption(t(f"📅 Data as of {month_year(as_of)} · {REFRESH_NOTE}",
+                     f"📅 Takwimu za {month_year(as_of)} · husasishwa kila tarehe 5 ya mwezi"))
 
 
 @st.cache_resource
@@ -104,7 +107,6 @@ def inject_css() -> None:
     st.markdown(
         f"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         .block-container {{
             max-width: 1150px;
             padding-top: 4rem;  /* clears the 60px top bar so the freshness line isn't hidden */
@@ -165,7 +167,7 @@ def inject_css() -> None:
         }}
         /* ---------- polish: type, motion, buttons, cards, tabs, links ---------- */
         html, body, .stApp, button, input, textarea, [data-baseweb] {{
-            font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }}
         :root {{
             --ap-ease: cubic-bezier(.2, .7, .2, 1);
@@ -184,12 +186,10 @@ def inject_css() -> None:
             border-radius: 10px;
             font-weight: 600;
             padding: 0.5rem 1.1rem;
-            transition: transform .15s var(--ap-ease), box-shadow .15s var(--ap-ease),
-                        background-color .15s, border-color .15s, color .15s;
+            transition: box-shadow .15s var(--ap-ease), background-color .15s, border-color .15s, color .15s;
         }}
         div[data-testid="stButton"] button:hover, div[data-testid="stDownloadButton"] button:hover,
         div[data-testid="stFormSubmitButton"] button:hover {{
-            transform: translateY(-1px);
             box-shadow: var(--ap-shadow-lift);
             border-color: {GREEN_MID};
         }}
@@ -212,11 +212,10 @@ def inject_css() -> None:
         div[data-testid="stMetric"], [class*="st-key-card_"], [class*="st-key-alert_"], div[data-testid="stForm"] {{
             border-radius: 14px !important;
             box-shadow: var(--ap-shadow);
-            transition: transform .2s var(--ap-ease), box-shadow .2s var(--ap-ease), border-color .2s;
+            transition: box-shadow .2s var(--ap-ease), border-color .2s;
         }}
         [class*="st-key-card_"], [class*="st-key-alert_"], div[data-testid="stForm"] {{ background: #FFFFFF; }}
         div[data-testid="stMetric"]:hover, [class*="st-key-card_"]:hover, [class*="st-key-alert_"]:hover {{
-            transform: translateY(-2px);
             box-shadow: var(--ap-shadow-lift);
             border-color: {GREEN_LIGHT} !important;
         }}
@@ -226,22 +225,28 @@ def inject_css() -> None:
             transform: none;
         }}
 
-        /* links that go somewhere: the arrow nudges on hover */
+        /* links that go somewhere: 44px tall so they are easy to tap */
         a[data-testid="stPageLink-NavLink"] {{
             border-radius: 8px;
             padding: 0.25rem 0.5rem;
             margin-left: -0.5rem;
-            transition: background-color .15s, padding-left .2s var(--ap-ease);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            transition: background-color .15s;
+        }}
+        div[role="radiogroup"] label, div[data-testid="stSegmentedControl"] button {{
+            min-height: 44px;
+            align-items: center;
         }}
         a[data-testid="stPageLink-NavLink"] p {{ color: {GREEN_DARK}; font-weight: 600; }}
-        a[data-testid="stPageLink-NavLink"]:hover {{ background: #F1F5EE; padding-left: 0.8rem; }}
+        a[data-testid="stPageLink-NavLink"]:hover {{ background: #F1F5EE; }}
 
         /* sidebar navigation */
         a[data-testid="stSidebarNavLink"] {{
             border-radius: 10px;
-            transition: background-color .15s, transform .15s var(--ap-ease);
+            transition: background-color .15s;
         }}
-        a[data-testid="stSidebarNavLink"]:hover {{ transform: translateX(3px); }}
         a[data-testid="stSidebarNavLink"][aria-current="page"] {{ background: #E3EEDD; }}
         a[data-testid="stSidebarNavLink"][aria-current="page"] span {{ font-weight: 600; color: {GREEN_DARK}; }}
 
@@ -306,8 +311,8 @@ def inject_css() -> None:
         }}
 
         /* chat button */
-        .st-key-chat_fab button {{ transition: transform .2s var(--ap-ease), box-shadow .2s var(--ap-ease); }}
-        .st-key-chat_fab button:hover {{ transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 22px rgba(0, 0, 0, .3); }}
+        .st-key-chat_fab button {{ transition: box-shadow .2s var(--ap-ease); }}
+        .st-key-chat_fab button:hover {{ box-shadow: 0 8px 22px rgba(0, 0, 0, .3); }}
 
         @media (prefers-reduced-motion: reduce) {{
             *, *::before, *::after {{ animation: none !important; transition: none !important; }}
@@ -330,15 +335,35 @@ def inject_css() -> None:
         """,
         unsafe_allow_html=True,
     )
-    # Every page calls inject_css() first, so the chat launcher and the
+    # Every page calls inject_css() first, so the language switch, chat launcher and
     # freshness line ride along everywhere -- even on pages that st.stop() early.
-    _freshness_banner()
+    banner_col, lang_col = st.columns([3, 1], vertical_alignment="center")
+    with lang_col:
+        _language_switch()
+    with banner_col:
+        _freshness_banner()
     _warm_chat()
     with st.container(key="chat_fab"):
-        st.html(CHAT_DRAG_JS, unsafe_allow_javascript=True)
+        # Drag script + the page's lang attribute, so screen readers pick the right voice.
+        st.html(CHAT_DRAG_JS + f"<script>document.documentElement.lang = '{st.session_state.lang}';</script>",
+                unsafe_allow_javascript=True)
         # Bold label so the mobile CSS can hide the words and keep the icon.
-        if st.button("💬 **Ask AgriPulse**", type="primary"):
-            _chat_dialog()
+        if st.button(t("💬 **Ask AgriPulse**", "💬 **Uliza AgriPulse**"), type="primary"):
+            st.dialog(t("Ask AgriPulse", "Uliza AgriPulse"), width="medium")(_chat_dialog)()
+
+
+def _language_switch() -> None:
+    """English | Kiswahili on the page itself (the sidebar starts closed on phones).
+    ?lang=sw / ?lang=en picks the language on load; the choice is mirrored back into
+    the URL so a shared link keeps it, and kept in session_state across pages."""
+    if st.session_state.get("lang") not in ("en", "sw"):
+        st.session_state.lang = "sw" if st.query_params.get("lang") == "sw" else "en"
+    st.session_state.lang = st.session_state.lang  # widget state is dropped on page change unless re-assigned
+    st.segmented_control("Language / Lugha", ["en", "sw"], key="lang", required=True,
+                         format_func={"en": "English", "sw": "Kiswahili"}.get,
+                         label_visibility="collapsed")
+    if st.query_params.get("lang") != st.session_state.lang:
+        st.query_params["lang"] = st.session_state.lang
 
 
 # Drag the chat window by its title. Installed once per browser tab; a new dialog
@@ -392,22 +417,23 @@ def _chat_meta(meta: dict) -> None:
         color = CONFIDENCE_COLORS.get(meta["confidence"], "#666666")
         st.markdown(
             f"<span style='background-color:{color};color:white;padding:2px 10px;"
-            f"border-radius:999px;font-size:0.8rem;'>Confidence: "
-            f"{meta['confidence'].upper()}</span>",
+            f"border-radius:999px;font-size:0.8rem;'>{confidence_text(meta['confidence'])}</span>",
             unsafe_allow_html=True,
         )
     if meta.get("sources"):
-        st.caption(f"Source: {', '.join(meta['sources'])} · status: {meta['status']}")
+        st.caption(t("Source", "Chanzo") + f": {', '.join(meta['sources'])} · "
+                   + t("status", "hali") + f": {status_label(meta['status'])}")
 
 
-@st.dialog("Ask AgriPulse", width="medium")
 def _chat_dialog() -> None:
-    """RAG chat in a modal. Dialogs rerun as fragments, so chatting doesn't
+    """RAG chat in a modal (wrapped in st.dialog at the call site so the title is translated). Dialogs rerun as fragments, so chatting doesn't
     close it; history lives in session_state and follows the user across pages."""
     from src.rag import pipeline  # lazy: chroma + embeddings only load once someone chats
 
-    st.caption("Ask about forecasts, price alerts, which market is cheapest, where a market is, "
-               "or how to use any page -- in English or Kiswahili.")
+    st.caption(t("Ask about forecasts, price alerts, which market is cheapest, where a market is, "
+                 "or how to use any page -- in English or Kiswahili.",
+                 "Uliza kuhusu utabiri, tahadhari za bei, soko lenye bei nafuu, soko liko wapi, "
+                 "au jinsi ya kutumia ukurasa wowote -- kwa Kiingereza au Kiswahili."))
     st.session_state.setdefault("chat_history", [])
     st.session_state.setdefault("pending_followup", None)
 
@@ -424,7 +450,7 @@ def _chat_dialog() -> None:
                 if turn["role"] == "assistant":
                     _chat_meta(turn.get("meta") or {})
 
-    user_input = st.chat_input("Ask a question...") or example_clicked
+    user_input = st.chat_input(t("Ask a question...", "Uliza swali...")) or example_clicked
     if not user_input:
         return
 
@@ -433,7 +459,7 @@ def _chat_dialog() -> None:
         with st.chat_message("user"):
             st.markdown(user_input)
         with st.chat_message("assistant"):
-            with st.spinner("Looking this up..."):
+            with st.spinner(t("Looking this up...", "Natafuta...")):
                 if st.session_state.pending_followup is not None:
                     # Answering last turn's follow-up (e.g. "which market?"), not a fresh question.
                     result = pipeline.continue_answer(st.session_state.pending_followup, user_input)
@@ -449,8 +475,23 @@ def _chat_dialog() -> None:
 
 
 def t(en: str, sw: str) -> str:
-    """The English or Kiswahili wording, per the sidebar language switch."""
-    return sw if st.session_state.get("lang") == "Kiswahili" else en
+    """The English or Kiswahili wording, per the language switch at the top of each page."""
+    return sw if st.session_state.get("lang") == "sw" else en
+
+
+def status_label(status: str) -> str:
+    """SPIKE / CRASH / NORMAL in words a farmer reads."""
+    return t(*STATUS_WORDS[status]) if status in STATUS_WORDS else str(status)
+
+
+def confidence_text(confidence: str) -> str:
+    level = t(*CONFIDENCE_WORDS[confidence]) if confidence in CONFIDENCE_WORDS else str(confidence).capitalize()
+    return t("Confidence", "Uhakika") + f": {level}"
+
+
+def month_year(d) -> str:
+    """'March 2026' / 'Machi 2026'."""
+    return _month_year(d, t("en", "sw"))
 
 
 def sidebar_brand() -> None:
@@ -458,11 +499,6 @@ def sidebar_brand() -> None:
     header that used to be repeated at the top of every page's main panel."""
     with st.sidebar:
         st.markdown(f"## 🌾 {APP_NAME}")
-        # Widget state is dropped on page change unless re-assigned, so keep the choice sticky.
-        if "lang" in st.session_state:
-            st.session_state["lang"] = st.session_state["lang"]
-        st.radio("Language / Lugha", ["English", "Kiswahili"], key="lang", horizontal=True,
-                 label_visibility="collapsed")
         st.caption(t(APP_TAGLINE, "Utabiri wa bei za chakula na taarifa za masoko Kenya."))
         st.divider()
 
@@ -471,7 +507,7 @@ def sidebar_footer() -> None:
     """Data source attribution as a caption at the bottom of the sidebar."""
     with st.sidebar:
         st.divider()
-        st.caption("Data sources: " + " · ".join(DATA_SOURCES))
+        st.caption(t("Data sources: ", "Vyanzo vya data: ") + " · ".join(DATA_SOURCES))
 
 
 def render_hero() -> None:
@@ -479,7 +515,7 @@ def render_hero() -> None:
     with a dark green overlay so white title text stays legible. Falls back
     to a plain gradient if the asset is ever missing, so a bad deploy never
     crashes the page over a missing image file."""
-    img_path = ASSETS_DIR / "hero.jpg"
+    img_path = ASSETS_DIR / "hero_small.jpg"  # ~35KB re-encode of hero.jpg; it is inlined on every load
     if img_path.exists():
         encoded = base64.b64encode(img_path.read_bytes()).decode()
         layers = (
@@ -509,7 +545,7 @@ def render_footer() -> None:
     """Kept for pages that want an end-of-page attribution line in addition
     to (or instead of) the sidebar footer."""
     st.divider()
-    st.caption("Data sources: " + " · ".join(DATA_SOURCES))
+    st.caption(t("Data sources: ", "Vyanzo vya data: ") + " · ".join(DATA_SOURCES))
 
 
 def render_header(page_title: str | None = None) -> None:
@@ -532,7 +568,7 @@ def confidence_badge(confidence: str) -> None:
             font-weight:600;
             font-size:0.9rem;
             display:inline-block;
-        ">Confidence: {confidence.upper()}</span>
+        ">{confidence_text(confidence)}</span>
         """,
         unsafe_allow_html=True,
     )
@@ -551,7 +587,7 @@ def status_badge(status: str) -> None:
             font-weight:600;
             font-size:0.8rem;
             display:inline-block;
-        ">{status}</span>
+        ">{status_label(status)}</span>
         """,
         unsafe_allow_html=True,
     )
@@ -562,9 +598,9 @@ def model_provenance_caption(strategy: str, test_mape: float, last_observed: str
     error (test MAPE, same term as the Forecast page), and -- when supplied --
     the last date it actually observed real data."""
     model = STRATEGY_NAMES.get(strategy, strategy)
-    text = f"Model: {model} · typical error ±{test_mape:.1f}%"
+    text = t(f"Model: {model} · typical error ±{test_mape:.1f}%", f"Modeli: {model} · kosa la kawaida ±{test_mape:.1f}%")
     if last_observed:
-        text += f" · last price observed {last_observed}"
+        text += t(f" · last price observed {last_observed}", f" · bei ya mwisho iliyoonekana {last_observed}")
     st.caption(text)
 
 
@@ -573,6 +609,8 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame) -> go.Figure:
     yellow forecast line, shaded confidence band, horizontal gridlines only.
     No title inside the figure -- callers use st.subheader above it instead
     so typography stays consistent with the rest of the page."""
+    import plotly.graph_objects as go  # lazy: only pages that draw the chart pay for plotly
+
     unit = unit_label(forecast["commodity"].iloc[0]) if "commodity" in forecast and len(forecast) else "kg"
     fig = go.Figure()
 
@@ -583,14 +621,14 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame) -> go.Figure:
             name=t("Past prices", "Bei zilizopita"),
             mode="lines",
             line=dict(color=GREEN_DARK, width=2),
-            hovertemplate="%{x|%b %Y}<br>KES %{y:.2f}<extra></extra>",
+            hovertemplate="%{x|%b %Y}<br>KES %{y:,.0f}<extra></extra>",
         )
     )
     fig.add_trace(
         go.Scatter(
             x=forecast["forecast_date"],
             y=forecast["forecast_upper"],
-            name="Upper bound",
+            name=t("Upper bound", "Kikomo cha juu"),
             mode="lines",
             line=dict(width=0),
             showlegend=False,
@@ -616,7 +654,7 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame) -> go.Figure:
             name=t("Forecast", "Utabiri"),
             mode="lines+markers",
             line=dict(color=YELLOW, width=2, dash="dash"),
-            hovertemplate="%{x|%b %Y}<br>KES %{y:.2f}<extra></extra>",
+            hovertemplate="%{x|%b %Y}<br>KES %{y:,.0f}<extra></extra>",
         )
     )
 

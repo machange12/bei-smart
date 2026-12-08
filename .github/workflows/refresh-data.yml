@@ -72,6 +72,9 @@ jobs:
       - name: Rebuild anomalies
         run: python scripts/rebuild_anomalies.py
 
+      - name: Update landing page prices
+        run: python scripts/build_landing.py
+
       - name: Send price alerts   # no-op until subscribers + AT_* / GMAIL_* secrets are set
         continue-on-error: true
         env:
@@ -101,7 +104,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app/data data/exports data/cleaned/bei_smart_forecasting_chained_all.csv \
                   data/external data/raw/kamis_prices.csv data/raw/wfp_food_prices_ken.csv \
-                  data/raw/fews_kenya_full.csv data/raw/new_sources/fpma_kenya_long.csv README.md
+                  data/raw/fews_kenya_full.csv data/raw/new_sources/fpma_kenya_long.csv README.md docs
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "data: monthly refresh $(date +%Y-%m-%d)"
           git pull --rebase origin main   # code may have landed during the long rebuild
