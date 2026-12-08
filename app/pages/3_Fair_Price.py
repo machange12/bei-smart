@@ -35,10 +35,13 @@ st.markdown(t("Tell us what a buyer is offering. We compare it with recent price
 
 crops = sorted(df["crop"].unique(), key=lambda c: crop_name(c, lang))
 c1, c2 = st.columns(2)
-crop = c1.selectbox(t("Crop", "Zao"), crops, index=crops.index("Maize") if "Maize" in crops else 0,
+mine = crop_group(st.session_state.get("my_crop", "Maize"))  # Home's choice, if any
+crop = c1.selectbox(t("Crop", "Zao"), crops, index=crops.index(mine) if mine in crops else 0,
                     format_func=lambda c: crop_name(c, lang))
 rows = df[df["crop"] == crop]
-market = c2.selectbox(t("Market", "Soko"), sorted(rows["market"].unique()))
+markets = sorted(rows["market"].unique())
+here = st.session_state.get("my_market")
+market = c2.selectbox(t("Market", "Soko"), markets, index=markets.index(here) if here in markets else 0)
 rows = rows[rows["market"] == market]
 
 varieties = sorted(rows["commodity"].unique())

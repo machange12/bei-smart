@@ -130,7 +130,7 @@ def predict(payload: dict, artifacts: dict) -> tuple[str, dict[str, float]]:
 st.subheader("Price Classification")
 st.page_link("pages/3_Fair_Price.py", icon="⚖️",
              label=t("Selling a crop? Check if a buyer's price is fair",
-                     "Unauza mazao? Angalia kama bei ya mnunuzi ni ya haki"))
+                     "Unauza mazao? Angalia kama bei ya mnunuzi ni ya haki"), width="stretch")
 st.markdown(
     "A quick indication of whether a commodity is **likely** cheap, average or expensive "
     "in a region right now, compared with the regional average for that month. Use it to shortlist where to "

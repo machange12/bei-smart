@@ -240,6 +240,12 @@ def inject_css() -> None:
             align-items: center;
         }}
         a[data-testid="stPageLink-NavLink"] p {{ color: {GREEN_DARK}; font-weight: 600; }}
+        /* long link labels wrap instead of being cut off on phones */
+        div[data-testid="stPageLink"], a[data-testid="stPageLink-NavLink"] {{ width: 100%; max-width: 100%; }}
+        a[data-testid="stPageLink-NavLink"] > * {{ flex: 1 1 auto; min-width: 0; }}
+        a[data-testid="stPageLink-NavLink"] p, a[data-testid="stPageLink-NavLink"] span {{
+            white-space: normal; overflow: visible; text-overflow: clip;
+        }}
         a[data-testid="stPageLink-NavLink"]:hover {{ background: #F1F5EE; }}
 
         /* sidebar navigation */
@@ -304,6 +310,9 @@ def inject_css() -> None:
             text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
             animation: ap-rise .6s var(--ap-ease) both;
         }}
+        .ap-hero .ap-credit, .ap-hero .ap-credit a {{
+            color: #fff; font-size: .7rem; opacity: .85; margin-top: .6rem;
+        }}
         .ap-hero .ap-tag {{
             color: #fff; font-size: 1.1rem; opacity: .95; margin-top: .25rem;
             text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
@@ -318,8 +327,8 @@ def inject_css() -> None:
             *, *::before, *::after {{ animation: none !important; transition: none !important; }}
         }}
         @media (max-width: 640px) {{
-            .ap-hero {{ height: 170px; }}
-            .ap-hero .ap-title {{ font-size: 1.8rem; }}
+            .ap-hero {{ display: none; }}  /* the answer, not a photo, belongs above the fold */
+            .block-container h1 {{ font-size: 1.9rem; }}
             .block-container {{
                 padding: 4rem 1rem 8rem;  /* bottom room so the chat button never hides the last row */
             }}
@@ -525,20 +534,19 @@ def render_hero() -> None:
     else:
         layers = f"linear-gradient(135deg, {GREEN_DARK}, {GREEN_MID})"
 
+    credit = ('<div class="ap-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Maize_farming_in_Kenya.jpg">'
+              '"Maize farming in Kenya"</a> by Kuza Kilimo, Wiki Loves Africa 2017 · CC BY-SA 4.0</div>'
+              if img_path.exists() else "")
     st.markdown(
         f"""
         <div class="ap-hero" style="background-image:{layers};">
             <div class="ap-title">🌾 {APP_NAME}</div>
             <div class="ap-tag">{t(APP_TAGLINE, "Utabiri wa bei za chakula na taarifa za masoko Kenya.")}</div>
+            {credit}
         </div>
         """,
         unsafe_allow_html=True,
     )
-    if img_path.exists():
-        st.caption(
-            "Photo: [\"Maize farming in Kenya\"](https://commons.wikimedia.org/wiki/File:Maize_farming_in_Kenya.jpg) "
-            "by Kuza Kilimo, Wiki Loves Africa 2017 · CC BY-SA 4.0"
-        )
 
 
 def render_footer() -> None:

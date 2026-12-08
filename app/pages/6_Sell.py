@@ -45,9 +45,14 @@ if not commodities:
 
 c1, c2 = st.columns(2)
 commodity = c1.selectbox(t("Crop", "Zao"), commodities, format_func=lambda c: crop_name(c, lang),
-                         index=commodities.index("Maize") if "Maize" in commodities else 0)
+                         index=commodities.index(st.session_state.get("my_crop", "Maize"))
+                         if st.session_state.get("my_crop", "Maize") in commodities
+                         else commodities.index("Maize") if "Maize" in commodities else 0)
 here = prices[prices["commodity"] == commodity]
-origin = c2.selectbox(t("Your nearest market", "Soko lililo karibu nawe"), sorted(here["market"]))
+markets = sorted(here["market"])
+mine = st.session_state.get("my_market")
+origin = c2.selectbox(t("Your nearest market", "Soko lililo karibu nawe"), markets,
+                      index=markets.index(mine) if mine in markets else 0)
 
 # Bagged crops are counted in bags, everything else in kg; sell.py works per kg throughout.
 bag = bag_kg(commodity)
@@ -58,7 +63,8 @@ qty = c3.number_input(t(f"How much to sell ({'bags' if bag else 'kg'})", f"Kiasi
                       min_value=1, value=10 if bag else 900, step=1 if bag else 90, key=f"qty_{unit_kg}")
 per_unit = c4.number_input(
     t(f"Transport cost (KES per {unit} for every 100 km)", f"Gharama ya usafiri (KES kwa {unit} kila km 100)"),
-    min_value=0.0, value=round(DEFAULT_RATE * unit_kg, 1), step=10.0 if bag else 0.1, key=f"rate_{unit_kg}",
+    min_value=0 if bag else 0.0, value=round(DEFAULT_RATE * unit_kg) if bag else DEFAULT_RATE,
+    step=10 if bag else 0.1, key=f"rate_{unit_kg}",
     help=t("An estimate, not a quote. About KES 135 per 90 kg bag per 100 km is typical for a lorry on tarmac; "
            "use more for small loads or rough roads.",
            "Makadirio tu, si bei kamili. Takriban KES 135 kwa gunia la kilo 90 kila km 100 ni kawaida kwa lori "
@@ -81,12 +87,13 @@ else:
                  f"Bora: {best['market']} (km {best['km']:,.0f}) — takriban KES {best['net_gain'] * kg:,.0f} "
                  f"zaidi kwa mzigo wako baada ya usafiri."))
 
+st.caption(t(f"Top markets, price per {unit}", f"Masoko bora, bei kwa {unit}"))
 for col, (_, r) in zip(st.columns(3), ranked.head(3).iterrows()):
     col.metric(
         f"{r['market']} · {r['km']:,.0f} km",
-        f"KES {r['price_per_kg'] * unit_kg:,.0f} / {unit}",
-        t(f"{r['net_gain'] * unit_kg:+,.0f} KES / {unit} after transport",
-          f"{r['net_gain'] * unit_kg:+,.0f} KES / {unit} baada ya usafiri"),
+        f"KES {r['price_per_kg'] * unit_kg:,.0f}",
+        t(f"{r['net_gain'] * unit_kg:+,.0f} after transport",
+          f"{r['net_gain'] * unit_kg:+,.0f} baada ya usafiri"),
         help=f"KES {r['price_per_kg']:,.0f}/kg",
     )
 

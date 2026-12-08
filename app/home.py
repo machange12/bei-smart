@@ -51,6 +51,7 @@ markets = sorted(forecasts.loc[forecasts["commodity"] == crop, "market"].unique(
 want = qp.get("market", "Eldoret")
 market = c2.selectbox(t("Market", "Soko"), markets, index=markets.index(want) if want in markets else 0)
 st.query_params.update(crop=crop, market=market)
+st.session_state.update(my_crop=crop, my_market=market)  # Fair price and Sell start here
 
 series = forecasts[(forecasts["commodity"] == crop) & (forecasts["market"] == market)]
 # Farmers sell wholesale; fall back to retail where that's the only price we track.
@@ -120,7 +121,7 @@ links = [("pages/3_Fair_Price.py", t("⚖️ Is this a fair price?", "⚖️ Je,
          ("pages/6_Sell.py", t("🚚 Where to sell for the most", "🚚 Wapi pa kuuza kwa bei bora")),
          ("pages/2_Alerts.py", t("🔔 Get price alerts by SMS", "🔔 Pata tahadhari za bei kwa SMS"))]
 for col, (page, label) in zip(st.columns(len(links)), links):
-    col.page_link(page, label=label)
-st.page_link("pages/7_About.py", label=t("About AgriPulse & how accurate it is →", "Kuhusu AgriPulse na usahihi wake →"))
+    col.page_link(page, label=label, width="stretch")
+st.page_link("pages/7_About.py", label=t("About AgriPulse & how accurate it is →", "Kuhusu AgriPulse na usahihi wake →"), width="stretch")
 
 sidebar_footer()
