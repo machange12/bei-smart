@@ -12,7 +12,7 @@ DATA_DIR = APP_DIR / "data"
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from src.sell import diesel_rate, latest_diesel, live_wholesale, market_coords, options  # noqa: E402
+from src.sell import FUEL_SHARE, VEHICLES, diesel_rate, latest_diesel, live_wholesale, market_coords, options  # noqa: E402
 from src.ui import inject_css, sidebar_brand, sidebar_footer, t  # noqa: E402
 from src.units import bag_kg, crop_name, fmt_price, month_year  # noqa: E402
 
@@ -58,22 +58,31 @@ origin = c2.selectbox(t("Your nearest market", "Soko lililo karibu nawe"), marke
 bag = bag_kg(commodity)
 unit_kg = bag or 1
 unit = t(f"{bag} kg bag", f"gunia la kilo {bag}") if bag else t("kg", "kilo")
+vehicle = st.segmented_control(
+    t("Vehicle", "Gari"), ["lorry", "canter"], default="lorry", key="vehicle",
+    format_func=lambda v: t("Lorry (about 10 t)", "Lori (takriban tani 10)") if v == "lorry"
+    else t("Canter / pickup (about 3 t)", "Canter / pick-up (takriban tani 3)"),
+) or "lorry"
 c3, c4 = st.columns(2)
 qty = c3.number_input(t(f"How much to sell ({'bags' if bag else 'kg'})", f"Kiasi cha kuuza ({'magunia' if bag else 'kilo'})"),
                       min_value=1, value=10 if bag else 900, step=1 if bag else 90, key=f"qty_{unit_kg}")
 diesel = latest_diesel()
-rate = diesel_rate(None if diesel is None else diesel["diesel_nairobi_ksh_l"])
+litres, payload = VEHICLES[vehicle]
+rate = diesel_rate(None if diesel is None else diesel["diesel_nairobi_ksh_l"], vehicle)
 fuel_note = ("" if diesel is None else
-             t(f" The default follows the diesel price: KES {diesel['diesel_nairobi_ksh_l']:,.0f}/L in Nairobi "
-               f"({month_year(diesel['month'])}, EPRA).",
-               f" Kiwango cha awali kinafuata bei ya dizeli: KES {diesel['diesel_nairobi_ksh_l']:,.0f} kwa lita Nairobi "
-               f"({month_year(diesel['month'], 'sw')}, EPRA)."))
+             t(f" Worked out from diesel at KES {diesel['diesel_nairobi_ksh_l']:,.0f}/L (Nairobi, "
+               f"{month_year(diesel['month'])}, EPRA): about {litres} L per 100 km carrying {payload:,} kg, "
+               f"coming back half-loaded, with fuel about {FUEL_SHARE:.0%} of the trip cost.",
+               f" Imekokotolewa kutoka bei ya dizeli KES {diesel['diesel_nairobi_ksh_l']:,.0f} kwa lita (Nairobi, "
+               f"{month_year(diesel['month'], 'sw')}, EPRA): takriban lita {litres} kila km 100 ikibeba kilo "
+               f"{payload:,}, ikirudi na nusu mzigo, na mafuta yakiwa takriban {FUEL_SHARE:.0%} ya gharama ya safari."))
 per_unit = c4.number_input(
     t(f"Transport cost (KES per {unit} for every 100 km)", f"Gharama ya usafiri (KES kwa {unit} kila km 100)"),
     min_value=0 if bag else 0.0, value=round(rate * unit_kg) if bag else round(rate, 2),
-    step=10 if bag else 0.1, key=f"rate_{unit_kg}",
-    help=t("An estimate, not a quote, for a lorry on tarmac; use more for small loads or rough roads.",
-           "Makadirio tu, si bei kamili, kwa lori kwenye lami; weka zaidi kwa mzigo mdogo au barabara mbaya.") + fuel_note,
+    step=10 if bag else 0.1, key=f"rate_{unit_kg}_{vehicle}",
+    help=t("An estimate, not a quote; use more for rough roads. Change it if you have a transporter's price.",
+           "Makadirio tu, si bei kamili; weka zaidi kwa barabara mbaya. Badilisha ukiwa na bei ya msafirishaji.")
+    + fuel_note,
 )
 kg = qty * unit_kg
 

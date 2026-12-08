@@ -12,17 +12,23 @@ from src.units import PER_HEAD
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 ROAD_FACTOR = 1.3      # road distance is roughly 1.3x the straight line
-DEFAULT_RATE = 1.5     # KES per kg per 100 km at DIESEL_REF; an assumption the user tunes on the page
-DIESEL_REF = 227.76    # Nairobi diesel KES/L when DEFAULT_RATE was pegged (EPRA, Dec 2026)
-# ponytail: fuel is ~40% of lorry running cost (assumed, not measured); tune if transporter quotes disagree
-FUEL_SHARE = 0.4
+DEFAULT_RATE = 1.5     # KES per kg per 100 km when there is no diesel price; the user tunes it on the page
+
+# Transport from diesel use. All assumptions, not measurements: tune them when transporter quotes disagree.
+VEHICLES = {  # name: (litres of diesel per 100 km, payload kg)
+    "lorry": (30, 10_000),   # ~10 t lorry
+    "canter": (15, 3_000),   # ~3 t canter / pickup
+}
+RETURN_FACTOR = 1.5    # 2.0 = comes back empty, 1.0 = full load both ways; assume half-loaded
+FUEL_SHARE = 0.4       # fuel as a share of the whole trip cost (driver, tyres, upkeep, margin)
 
 
-def diesel_rate(diesel: float | None) -> float:
-    """DEFAULT_RATE moved with the diesel price: only the fuel share of the cost follows it."""
+def diesel_rate(diesel: float | None, vehicle: str = "lorry") -> float:
+    """KES per kg per 100 km: diesel burnt per kg carried, grossed up for the non-fuel costs."""
     if not diesel:
         return DEFAULT_RATE
-    return DEFAULT_RATE * (1 - FUEL_SHARE + FUEL_SHARE * diesel / DIESEL_REF)
+    litres, payload = VEHICLES[vehicle]
+    return litres * diesel * RETURN_FACTOR / payload / FUEL_SHARE
 
 
 def latest_diesel() -> pd.Series | None:
@@ -91,6 +97,8 @@ if __name__ == "__main__":
     out = options(prices, coords, "A", rate=2.0)
     assert out["market"].tolist() == ["B", "A", "C"], out          # B pays, C does not cover the haul
     assert abs(out["net_gain"][0] - (10 - road_km(0, 36, 0, 37) / 100 * 2)) < 1e-9 and out["net_gain"][1] == 0
-    assert diesel_rate(None) == DEFAULT_RATE and diesel_rate(DIESEL_REF) == DEFAULT_RATE
-    assert abs(diesel_rate(DIESEL_REF * 1.5) - DEFAULT_RATE * 1.2) < 1e-9  # +50% diesel -> +20% transport
+    assert diesel_rate(None) == DEFAULT_RATE
+    assert abs(diesel_rate(200.0) - 30 * 200 * 1.5 / 10_000 / 0.4) < 1e-9          # 2.25 KES/kg/100 km
+    assert diesel_rate(200.0, "canter") > diesel_rate(200.0)                       # small loads cost more per kg
+    assert abs(diesel_rate(300.0) / diesel_rate(200.0) - 1.5) < 1e-9               # follows diesel 1:1
     print("sell ok")
