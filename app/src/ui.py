@@ -31,6 +31,24 @@ GREY = "#E0E0E0"          # gridlines, dividers
 
 CONFIDENCE_COLORS = {"high": GREEN_DARK, "medium": "#8A6500", "low": "#C0392B"}
 STATUS_COLORS = {"SPIKE": "#C0392B", "CRASH": "#1565C0", "NORMAL": "#757575"}
+# Custom-CSS colours per theme (Streamlit's own colours are in .streamlit/config.toml).
+THEMES = {
+    "light": {"card": "#FFFFFF", "border": GREY, "heading": GREEN_DARK, "label": EARTH,
+              "hover": "#F1F5EE", "current": "#E3EEDD", "line": GREEN_DARK, "grid": GREY},
+    "dark": {"card": "#1C2420", "border": "#2E3A33", "heading": "#81C784", "label": "#BCAAA4",
+             "hover": "#24302A", "current": "#2A3A30", "line": "#81C784", "grid": "#2E3A33"},
+}
+
+
+def _vars(theme: str) -> str:
+    return "".join(f"--ap-{k}: {v}; " for k, v in THEMES[theme].items())
+
+
+def is_dark() -> bool:
+    try:
+        return st.context.theme.type == "dark"
+    except Exception:
+        return False
 STATUS_WORDS = {"SPIKE": ("Above normal", "Juu ya kawaida"), "CRASH": ("Below normal", "Chini ya kawaida"),
                 "NORMAL": ("Normal", "Kawaida")}
 CONFIDENCE_WORDS = {"high": ("High", "Juu"), "medium": ("Medium", "Wastani"), "low": ("Low", "Chini")}
@@ -115,18 +133,18 @@ def inject_css() -> None:
             gap: 0.5rem;
         }}
         div[data-testid="stMetric"] {{
-            background-color: #FFFFFF;
-            border: 1px solid {GREY};
+            background-color: var(--ap-card);
+            border: 1px solid var(--ap-border);
             padding: 0.9rem 1rem;
         }}
         div[data-testid="stMetricLabel"] {{
-            color: {EARTH};
+            color: var(--ap-label);
         }}
         h1, h2, h3 {{
-            color: {GREEN_DARK};
+            color: var(--ap-heading);
         }}
         section[data-testid="stSidebar"] {{
-            border-right: 1px solid {GREY};
+            border-right: 1px solid var(--ap-border);
         }}
         .st-key-chat_fab {{
             position: fixed;
@@ -152,7 +170,7 @@ def inject_css() -> None:
             pointer-events: auto;
             width: min(640px, 94vw) !important;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
-            border: 1px solid {GREY};
+            border: 1px solid var(--ap-border);
         }}
         div[data-testid="stDialog"] [role="dialog"] h2 {{
             cursor: move;
@@ -169,6 +187,9 @@ def inject_css() -> None:
         html, body, .stApp, button, input, textarea, [data-baseweb] {{
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }}
+        :root {{ {_vars("light")} }}
+        @media (prefers-color-scheme: dark) {{ :root {{ {_vars("dark")} }} }}
+        {":root:root { " + _vars("dark") + "}" if is_dark() else ""}
         :root {{
             --ap-ease: cubic-bezier(.2, .7, .2, 1);
             --ap-shadow: 0 1px 2px rgba(27, 94, 32, .06), 0 4px 14px rgba(27, 94, 32, .07);
@@ -214,7 +235,7 @@ def inject_css() -> None:
             box-shadow: var(--ap-shadow);
             transition: box-shadow .2s var(--ap-ease), border-color .2s;
         }}
-        [class*="st-key-card_"], [class*="st-key-alert_"], div[data-testid="stForm"] {{ background: #FFFFFF; }}
+        [class*="st-key-card_"], [class*="st-key-alert_"], div[data-testid="stForm"] {{ background: var(--ap-card); }}
         div[data-testid="stMetric"]:hover, [class*="st-key-card_"]:hover, [class*="st-key-alert_"]:hover {{
             box-shadow: var(--ap-shadow-lift);
             border-color: {GREEN_LIGHT} !important;
@@ -239,22 +260,25 @@ def inject_css() -> None:
             min-height: 44px;
             align-items: center;
         }}
-        a[data-testid="stPageLink-NavLink"] p {{ color: {GREEN_DARK}; font-weight: 600; }}
+        a[data-testid="stPageLink-NavLink"] p {{ color: var(--ap-heading); font-weight: 600; }}
         /* long link labels wrap instead of being cut off on phones */
         div[data-testid="stPageLink"], a[data-testid="stPageLink-NavLink"] {{ width: 100%; max-width: 100%; }}
         a[data-testid="stPageLink-NavLink"] > * {{ flex: 1 1 auto; min-width: 0; }}
         a[data-testid="stPageLink-NavLink"] p, a[data-testid="stPageLink-NavLink"] span {{
             white-space: normal; overflow: visible; text-overflow: clip;
         }}
-        a[data-testid="stPageLink-NavLink"]:hover {{ background: #F1F5EE; }}
+        a[data-testid="stPageLink-NavLink"]:hover {{ background: var(--ap-hover); }}
+        /* selected segment (language, List/Map, vehicle): readable in both themes */
+        div[data-testid="stButtonGroup"] button[aria-checked="true"],
+        div[data-testid="stButtonGroup"] button[aria-checked="true"] * {{ color: var(--ap-heading) !important; font-weight: 600; }}
 
         /* sidebar navigation */
         a[data-testid="stSidebarNavLink"] {{
             border-radius: 10px;
             transition: background-color .15s;
         }}
-        a[data-testid="stSidebarNavLink"][aria-current="page"] {{ background: #E3EEDD; }}
-        a[data-testid="stSidebarNavLink"][aria-current="page"] span {{ font-weight: 600; color: {GREEN_DARK}; }}
+        a[data-testid="stSidebarNavLink"][aria-current="page"] {{ background: var(--ap-current); }}
+        a[data-testid="stSidebarNavLink"][aria-current="page"] span {{ font-weight: 600; color: var(--ap-heading); }}
 
         /* tabs */
         div[data-testid="stTabs"] [role="tab"] {{
@@ -263,7 +287,7 @@ def inject_css() -> None:
             border-radius: 10px 10px 0 0;
             transition: background-color .15s, color .15s;
         }}
-        div[data-testid="stTabs"] [role="tab"]:hover {{ background: #F1F5EE; }}
+        div[data-testid="stTabs"] [role="tab"]:hover {{ background: var(--ap-hover); }}
         div[data-testid="stTabs"] [role="tabpanel"] {{ animation: ap-rise .3s var(--ap-ease) both; }}
 
         /* inputs, expanders, tables, charts */
@@ -281,13 +305,13 @@ def inject_css() -> None:
             transition: box-shadow .2s var(--ap-ease);
         }}
         div[data-testid="stExpander"] summary {{ font-weight: 600; transition: background-color .15s; }}
-        div[data-testid="stExpander"] summary:hover {{ background: #F1F5EE; color: {GREEN_DARK}; }}
+        div[data-testid="stExpander"] summary:hover {{ background: var(--ap-hover); color: var(--ap-heading); }}
         div[data-testid="stDataFrame"], div[data-testid="stPlotlyChart"], div[data-testid="stCustomComponentV1"],
         iframe[title="streamlit_folium.st_folium"] {{
             border-radius: 12px;
             overflow: hidden;
         }}
-        div[data-testid="stPlotlyChart"] {{ box-shadow: var(--ap-shadow); background: #FFFFFF; padding: 0.5rem; }}
+        div[data-testid="stPlotlyChart"] {{ box-shadow: var(--ap-shadow); background: var(--ap-card); padding: 0.5rem; }}
         div[data-testid="stAlert"] {{ border-radius: 12px; animation: ap-rise .25s var(--ap-ease) both; }}
 
         /* hero */
@@ -628,7 +652,7 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame) -> go.Figure:
             y=history["price_per_kg"],
             name=t("Past prices", "Bei zilizopita"),
             mode="lines",
-            line=dict(color=GREEN_DARK, width=2),
+            line=dict(color=THEMES["dark" if is_dark() else "light"]["line"], width=2),
             hovertemplate="%{x|%b %Y}<br>KES %{y:,.0f}<extra></extra>",
         )
     )
@@ -667,14 +691,13 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame) -> go.Figure:
     )
 
     fig.update_layout(
-        template="plotly_white",
         height=450,
         hovermode="x unified",
         margin=dict(t=10, b=10, l=10, r=10),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
         xaxis=dict(showgrid=False, title=None),
-        yaxis=dict(showgrid=True, gridcolor=GREY, title=t(f"Price (KES/{unit})", f"Bei (KES/{unit})")),
-        plot_bgcolor="white",
-        paper_bgcolor="white",
+        yaxis=dict(showgrid=True, gridcolor=THEMES["dark" if is_dark() else "light"]["grid"], title=t(f"Price (KES/{unit})", f"Bei (KES/{unit})")),
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)",
     )
     return fig

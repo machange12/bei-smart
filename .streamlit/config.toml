@@ -1,9 +1,21 @@
 [theme]
+font = "sans serif"
+baseRadius = "medium"
+
+# Both variants defined -> the app follows the phone/computer setting,
+# and the ⋮ menu offers Light / Dark / System. Keep in step with THEMES in app/src/ui.py.
+[theme.light]
 primaryColor = "#1B5E20"
 backgroundColor = "#FAF9F5"
 secondaryBackgroundColor = "#F1F5EE"
 textColor = "#1A1A1A"
-font = "sans serif"
-baseRadius = "medium"
 borderColor = "#E0E0E0"
 linkColor = "#1B5E20"
+
+[theme.dark]
+primaryColor = "#2E7D32"
+backgroundColor = "#111613"
+secondaryBackgroundColor = "#1C2420"
+textColor = "#E6ECE7"
+borderColor = "#2E3A33"
+linkColor = "#81C784"
