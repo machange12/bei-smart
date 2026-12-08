@@ -12,7 +12,7 @@ DATA_DIR = APP_DIR / "data"
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from src.sell import DEFAULT_RATE, live_wholesale, market_coords, options  # noqa: E402
+from src.sell import diesel_rate, latest_diesel, live_wholesale, market_coords, options  # noqa: E402
 from src.ui import inject_css, sidebar_brand, sidebar_footer, t  # noqa: E402
 from src.units import bag_kg, crop_name, fmt_price, month_year  # noqa: E402
 
@@ -61,14 +61,19 @@ unit = t(f"{bag} kg bag", f"gunia la kilo {bag}") if bag else t("kg", "kilo")
 c3, c4 = st.columns(2)
 qty = c3.number_input(t(f"How much to sell ({'bags' if bag else 'kg'})", f"Kiasi cha kuuza ({'magunia' if bag else 'kilo'})"),
                       min_value=1, value=10 if bag else 900, step=1 if bag else 90, key=f"qty_{unit_kg}")
+diesel = latest_diesel()
+rate = diesel_rate(None if diesel is None else diesel["diesel_nairobi_ksh_l"])
+fuel_note = ("" if diesel is None else
+             t(f" The default follows the diesel price: KES {diesel['diesel_nairobi_ksh_l']:,.0f}/L in Nairobi "
+               f"({month_year(diesel['month'])}, EPRA).",
+               f" Kiwango cha awali kinafuata bei ya dizeli: KES {diesel['diesel_nairobi_ksh_l']:,.0f} kwa lita Nairobi "
+               f"({month_year(diesel['month'], 'sw')}, EPRA)."))
 per_unit = c4.number_input(
     t(f"Transport cost (KES per {unit} for every 100 km)", f"Gharama ya usafiri (KES kwa {unit} kila km 100)"),
-    min_value=0 if bag else 0.0, value=round(DEFAULT_RATE * unit_kg) if bag else DEFAULT_RATE,
+    min_value=0 if bag else 0.0, value=round(rate * unit_kg) if bag else round(rate, 2),
     step=10 if bag else 0.1, key=f"rate_{unit_kg}",
-    help=t("An estimate, not a quote. About KES 135 per 90 kg bag per 100 km is typical for a lorry on tarmac; "
-           "use more for small loads or rough roads.",
-           "Makadirio tu, si bei kamili. Takriban KES 135 kwa gunia la kilo 90 kila km 100 ni kawaida kwa lori "
-           "kwenye lami; weka zaidi kwa mzigo mdogo au barabara mbaya."),
+    help=t("An estimate, not a quote, for a lorry on tarmac; use more for small loads or rough roads.",
+           "Makadirio tu, si bei kamili, kwa lori kwenye lami; weka zaidi kwa mzigo mdogo au barabara mbaya.") + fuel_note,
 )
 kg = qty * unit_kg
 

@@ -12,7 +12,26 @@ from src.units import PER_HEAD
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 ROAD_FACTOR = 1.3      # road distance is roughly 1.3x the straight line
-DEFAULT_RATE = 1.5     # KES per kg per 100 km; an assumption the user tunes on the page
+DEFAULT_RATE = 1.5     # KES per kg per 100 km at DIESEL_REF; an assumption the user tunes on the page
+DIESEL_REF = 227.76    # Nairobi diesel KES/L when DEFAULT_RATE was pegged (EPRA, Dec 2026)
+# ponytail: fuel is ~40% of lorry running cost (assumed, not measured); tune if transporter quotes disagree
+FUEL_SHARE = 0.4
+
+
+def diesel_rate(diesel: float | None) -> float:
+    """DEFAULT_RATE moved with the diesel price: only the fuel share of the cost follows it."""
+    if not diesel:
+        return DEFAULT_RATE
+    return DEFAULT_RATE * (1 - FUEL_SHARE + FUEL_SHARE * diesel / DIESEL_REF)
+
+
+def latest_diesel() -> pd.Series | None:
+    """Newest row of app/data/diesel_pump.csv (scripts/fetch_diesel.py), or None."""
+    path = DATA_DIR / "diesel_pump.csv"
+    if not path.exists():
+        return None
+    d = pd.read_csv(path, parse_dates=["month"]).sort_values("month")
+    return d.iloc[-1] if len(d) else None
 FRESH_MONTHS = 2       # a price older than this is not "where to sell now"
 
 
@@ -72,4 +91,6 @@ if __name__ == "__main__":
     out = options(prices, coords, "A", rate=2.0)
     assert out["market"].tolist() == ["B", "A", "C"], out          # B pays, C does not cover the haul
     assert abs(out["net_gain"][0] - (10 - road_km(0, 36, 0, 37) / 100 * 2)) < 1e-9 and out["net_gain"][1] == 0
+    assert diesel_rate(None) == DEFAULT_RATE and diesel_rate(DIESEL_REF) == DEFAULT_RATE
+    assert abs(diesel_rate(DIESEL_REF * 1.5) - DEFAULT_RATE * 1.2) < 1e-9  # +50% diesel -> +20% transport
     print("sell ok")

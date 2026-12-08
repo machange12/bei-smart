@@ -19,6 +19,7 @@ jobs:
       # offline assert-based demos; scrape_kamis --demo hits the network, RAG tests need models
       - run: |
           python scripts/send_alerts.py --demo
+          python scripts/fetch_diesel.py --demo
           python app/src/subscribe.py
           python scripts/rebuild_anomalies.py --demo
           python scripts/build_weekly.py --demo

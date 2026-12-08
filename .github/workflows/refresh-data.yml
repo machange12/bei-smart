@@ -50,6 +50,10 @@ jobs:
         continue-on-error: true   # falls back to the committed copy
         run: python scripts/ingest_fpma.py --refresh
 
+      - name: Fetch diesel price (EPRA)   # Sell page transport default; laptop job pulls it too
+        continue-on-error: true
+        run: python scripts/fetch_diesel.py
+
       - name: Fetch external features
         run: python scripts/fetch_external_features.py
 
