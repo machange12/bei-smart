@@ -6,8 +6,8 @@ rolling_12m_avg, latitude, longitude) -- that's model plumbing, not
 something a user should have to think about. This page asks for only the
 two things that actually vary by question (commodity, region) and fills
 the rest from a representative market per region, the current date, and
-recent historical averages. The "Show what's being sent" expander keeps
-this transparent rather than hiding it outright.
+recent historical averages. Farmers checking a real offer are pointed to
+the Fair Price page, which uses actual market prices.
 
 Prediction runs directly in this process (loading the ~13MB classifier
 artifacts once via st.cache_resource) rather than calling out to the
@@ -33,7 +33,7 @@ MODELS_DIR = APP_DIR / "models"
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from src.ui import inject_css, sidebar_brand, sidebar_footer  # noqa: E402
+from src.ui import inject_css, sidebar_brand, sidebar_footer, t  # noqa: E402
 
 st.set_page_config(page_title="Classify | AgriPulse", page_icon="🔮", layout="wide")
 inject_css()
@@ -128,6 +128,9 @@ def predict(payload: dict, artifacts: dict) -> tuple[str, dict[str, float]]:
 
 
 st.subheader("Price Classification")
+st.page_link("pages/3_Fair_Price.py", icon="⚖️",
+             label=t("Selling a crop? Check if a buyer's price is fair",
+                     "Unauza mazao? Angalia kama bei ya mnunuzi ni ya haki"), width="stretch")
 st.markdown(
     "A quick indication of whether a commodity is **likely** cheap, average or expensive "
     "in a region right now, compared with the regional average for that month. Use it to shortlist where to "
@@ -179,9 +182,6 @@ if submitted:
         "latitude": defaults["latitude"],
         "longitude": defaults["longitude"],
     }
-
-    with st.expander("What was sent to the model"):
-        st.json(payload)
 
     try:
         predicted_class, probabilities = predict(payload, artifacts)

@@ -39,13 +39,13 @@ TEXT = {
     "en": {"SPIKE": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% above normal",
            "CRASH": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% below normal",
            "NORMAL": "{c} {m} {pt} KES {p:.0f}/{u}, normal",
-           "Wholesale": "wholesale", "Retail": "retail", "head": "head", "more": "More",
+           "Wholesale": "wholesale", "Retail": "retail", "head": "head", "more": "More", "stop": "Stop",
            "calm": "AgriPulse: you're subscribed. No recent prices for your picks yet; "
                    "they'll come with the next monthly update"},
     "sw": {"SPIKE": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% juu ya kawaida",
            "CRASH": "{c} {m} {pt} KES {p:.0f}/{u}, {d:.0f}% chini ya kawaida",
            "NORMAL": "{c} {m} {pt} KES {p:.0f}/{u}, kawaida",
-           "Wholesale": "jumla", "Retail": "rejareja", "head": "kichwa", "more": "Zaidi",
+           "Wholesale": "jumla", "Retail": "rejareja", "head": "kichwa", "more": "Zaidi", "stop": "Jiondoe",
            "calm": "AgriPulse: umejiunga. Bado hakuna bei za karibuni za bidhaa zako; "
                    "zitakuja na taarifa ya mwezi ujao"},
 }
@@ -129,13 +129,13 @@ def message_for(sub: dict, rows: pd.DataFrame) -> str | None:
                                 u=t["head"] if r.commodity == "Goats" else "kg", d=r.deviation_pct)
              for r in a.head(MAX_ALERTS).itertuples()]
     extra = f" (+{len(a) - MAX_ALERTS})" if len(a) > MAX_ALERTS else ""
-    return f"AgriPulse: {'; '.join(lines)}{extra}. {t['more']}: {APP_URL}"
+    return f"AgriPulse: {'; '.join(lines)}{extra}. {t['more']}: {APP_URL}. {t['stop']}: {APP_URL}/Alerts"
 
 
 def welcome_for(sub: dict, alerts: pd.DataFrame) -> str:
     """First text right after sign-up: the latest alerts for their picks, or an all-clear."""
     t = TEXT.get(sub.get("lang", "en"), TEXT["en"])
-    return message_for(sub, alerts) or f"{t['calm']}. {t['more']}: {APP_URL}"
+    return message_for(sub, alerts) or f"{t['calm']}. {t['more']}: {APP_URL}. {t['stop']}: {APP_URL}/Alerts"
 
 
 def send_sms(phone: str, text: str, username: str, api_key: str) -> str:
@@ -152,8 +152,10 @@ def send_email(to: str, content: tuple[str, str], sender: str, password: str) ->
     """content is (plain text, HTML) from email_for."""
     import smtplib
     from email.message import EmailMessage
+    from email.utils import formatdate, make_msgid
     msg = EmailMessage()
     msg["Subject"], msg["From"], msg["To"] = "AgriPulse price alerts", f"AgriPulse <{sender}>", to
+    msg["Date"], msg["Message-ID"] = formatdate(localtime=True), make_msgid(domain=sender.split("@")[1])  # missing ones look like spam
     msg["List-Unsubscribe"] = f"<mailto:{sender}?subject=unsubscribe>"  # spam filters look for this
     msg.set_content(content[0])
     msg.add_alternative(content[1], subtype="html")
@@ -231,6 +233,8 @@ def main(args) -> int:
                 print(f"[fail] {channel} {mask(to)}: {type(e).__name__}", file=sys.stderr)
                 failed += 1
     print(f"[alerts] {len(alerts)} active alerts, {len(subs)} subscribers, sent {sent}, failed {failed}")
+    if failed:
+        print(f"::warning title=Price alerts::{failed} of {sent + failed} alert sends failed; see the Send price alerts log")
     return 1 if failed and not sent else 0
 
 
@@ -245,12 +249,12 @@ def demo() -> None:
     al = active_alerts(an)
     assert al["market"].tolist() == ["Kitale", "Busia"]          # NORMAL and the stale Goats row dropped
     en = message_for({"phone": "x", "markets": ["kitale"]}, al)
-    assert en == f"AgriPulse: Maize Kitale wholesale KES 62/kg, 18% above normal. More: {APP_URL}", en
+    assert en == f"AgriPulse: Maize Kitale wholesale KES 62/kg, 18% above normal. More: {APP_URL}. Stop: {APP_URL}/Alerts", en
     assert "12% chini ya kawaida" in message_for({"lang": "sw", "commodities": ["Maize"]}, al)
     assert message_for({"commodities": ["Rice"]}, al) is None
     upd = message_for({"markets": ["Kitale"]}, updates(an))  # monthly update: alert first, then normal prices
     assert upd == (f"AgriPulse: Maize Kitale wholesale KES 62/kg, 18% above normal; "
-                   f"Beans Kitale retail KES 150/kg, normal. More: {APP_URL}"), upd
+                   f"Beans Kitale retail KES 150/kg, normal. More: {APP_URL}. Stop: {APP_URL}/Alerts"), upd
     assert welcome_for({"commodities": ["Rice"]}, al).startswith("AgriPulse: you're subscribed")
     assert welcome_for({"markets": ["Kitale"]}, al) == en
     assert PHONE_RE.match("+254712345678") and not PHONE_RE.match("0712345678")

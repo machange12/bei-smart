@@ -20,7 +20,8 @@ if str(APP_DIR) not in sys.path:
 
 from src import subscribe  # noqa: E402
 from src.sell import market_coords  # noqa: E402
-from src.ui import SERIES_KEY, inject_css, sidebar_brand, sidebar_footer, status_badge, t  # noqa: E402
+from src.ui import (SERIES_KEY, inject_css, month_year, sidebar_brand, sidebar_footer,  # noqa: E402
+                    status_badge, status_label, t)
 from src.units import unit_label  # noqa: E402
 
 st.set_page_config(page_title="Alerts | AgriPulse", page_icon="🚨", layout="wide")
@@ -63,10 +64,10 @@ volatility["region"] = volatility["region"].replace("—", "Unknown").fillna("Un
 
 st.subheader(t("Price Alerts", "Tahadhari za Bei"))
 
-with st.sidebar:
-    st.markdown(t("#### Filters", "#### Chuja"))
-    selected_regions = st.multiselect(t("County", "Kaunti"), sorted(anomalies["region"].dropna().unique()))
-    selected_commodities = st.multiselect(t("Commodity", "Bidhaa"), sorted(anomalies["commodity"].unique()))
+# Filters sit in the page, not the sidebar: on a phone the sidebar starts closed.
+filter_cols = st.columns(2)
+selected_commodities = filter_cols[0].multiselect(t("Commodity", "Bidhaa"), sorted(anomalies["commodity"].unique()))
+selected_regions = filter_cols[1].multiselect(t("County", "Kaunti"), sorted(anomalies["region"].dropna().unique()))
 
 filtered = anomalies
 if selected_regions:
@@ -87,13 +88,13 @@ def alert_card(row) -> None:
             status_badge(row["status"])
         unit = unit_label(row["commodity"])
         where = t("above", "juu ya") if row["status"] == "SPIKE" else t("below", "chini ya")
+        st.markdown(f"**KES {row['latest_price']:,.0f}/{unit}**")
         st.caption(
-            f"KES {row['latest_price']:.0f}/{unit} · "
-            + t(f"normal range KES {row['normal_low']:.0f}–{row['normal_high']:.0f} · "
-                f"{row['deviation_pct']:.0f}% {where} it",
-                f"kawaida KES {row['normal_low']:.0f}–{row['normal_high']:.0f} · "
-                f"{row['deviation_pct']:.0f}% {where} kawaida")
-            + f" · {row['latest_date']:%b %Y}"
+            t(f"normal range KES {row['normal_low']:,.0f}–{row['normal_high']:,.0f} · "
+              f"{row['deviation_pct']:.0f}% {where} it",
+              f"kawaida KES {row['normal_low']:,.0f}–{row['normal_high']:,.0f} · "
+              f"{row['deviation_pct']:.0f}% {where} kawaida")
+            + f" · {month_year(row['latest_date'])}"
         )
         if (row["commodity"], row["market"], row["pricetype"]) in served_series():
             st.page_link("pages/1_Forecast.py", label=t("See the forecast →", "Angalia utabiri →"),
@@ -117,7 +118,7 @@ if focus and not spot.empty:
         fmap = folium.Map(location=[lat, lon], zoom_start=12)
         folium.Marker([lat, lon], tooltip=focus,
                       popup=folium.Popup(f"<b>{focus}</b><br>" + "<br>".join(
-                          f"{r.commodity} ({r.pricetype}): KES {r.latest_price:.0f} · {r.status}"
+                          f"{r.commodity} ({r.pricetype}): KES {r.latest_price:,.0f} · {status_label(r.status)}"
                           for r in here.itertuples()), max_width=320)).add_to(fmap)
         st_folium(fmap, use_container_width=True, height=360, returned_objects=[], key="focus_map")
         st.link_button(t("Open in Google Maps", "Fungua kwenye Google Maps"),
@@ -126,9 +127,12 @@ elif focus:
     st.info(t(f"No map location for “{focus}”. Showing all markets.",
               f"Hakuna mahali pa “{focus}” kwenye ramani. Masoko yote yanaonyeshwa."))
 
-list_tab, map_tab = st.tabs([t("List", "Orodha"), t("Map", "Ramani")])
+# Not st.tabs: tabs render every panel, so the heavy map would load even if never opened.
+view = st.segmented_control(t("View", "Mwonekano"), ["list", "map"], default="list", required=True,
+                            format_func={"list": t("List", "Orodha"), "map": t("Map", "Ramani")}.get,
+                            label_visibility="collapsed", key="alerts_view")
 
-with list_tab:
+if view == "list":
     if active.empty:
         st.info(t("No unusual prices for the selected filters.", "Hakuna bei zisizo za kawaida kwa chaguo hili."))
     for _, row in active.head(TOP_N).iterrows():
@@ -138,8 +142,8 @@ with list_tab:
             for _, row in active.iloc[TOP_N:].iterrows():
                 alert_card(row)
 
-with map_tab:
-    st.markdown(t("🔴 Spike (unusually high) · 🔵 Crash (unusually low) · 🟢 Normal",
+else:
+    st.markdown(t("🔴 Unusually high · 🔵 Unusually low · 🟢 Normal",
                   "🔴 Bei juu isivyo kawaida · 🔵 Bei chini isivyo kawaida · 🟢 Kawaida"))
 
     def worst(statuses: pd.Series) -> str:
@@ -158,7 +162,7 @@ with map_tab:
         folium.CircleMarker(
             location=[row["lat"], row["lon"]], radius=8 if row["status"] != "NORMAL" else 5,
             color=color, fill=True, fill_color=color, fill_opacity=0.8,
-            popup=folium.Popup(f"<b>{row['market']}</b><br>{row['status']}<br>{detail}", max_width=300),
+            popup=folium.Popup(f"<b>{row['market']}</b><br>{status_label(row['status'])}<br>{detail}", max_width=300),
         ).add_to(fmap)
     st_folium(fmap, use_container_width=True, height=560, returned_objects=[])
     st.caption(t(f"{len(by_market)} of {filtered['market'].nunique()} monitored markets are on the map; "
@@ -185,7 +189,8 @@ if subscribe.configured():
         sold_in = anomalies[anomalies["commodity"].isin(want_commodities)] if want_commodities else anomalies
         want_markets = c2.multiselect(t("Markets (empty = all)", "Masoko (wazi = yote)"),
                                       sorted(sold_in["market"].unique()))
-        sms_lang = st.radio(t("Message language", "Lugha ya ujumbe"), ["English", "Kiswahili"], horizontal=True)
+        sms_lang = st.radio(t("Message language", "Lugha ya ujumbe"), ["English", "Kiswahili"], horizontal=True,
+                            index=int(st.session_state.lang == "sw"))
         consent = st.checkbox(t("I agree to receive price alerts on this number / email.",
                                 "Nakubali kupokea tahadhari za bei kwenye namba / barua pepe hii."))
         b1, b2 = st.columns(2)
@@ -232,7 +237,8 @@ LABELS = {
     "trend": t("Trend", "Mwelekeo"),
 }
 with st.expander(t(f"All monitored prices ({len(filtered)})", f"Bei zote zinazofuatiliwa ({len(filtered)})")):
-    st.dataframe(filtered, width="stretch", hide_index=True, column_config=LABELS)
+    st.dataframe(filtered.assign(status=filtered["status"].map(status_label)),
+                 width="stretch", hide_index=True, column_config=LABELS)
     scope = "_".join(selected_regions + selected_commodities) or "all"
     st.download_button(
         t("⬇️ Download this table (CSV)", "⬇️ Pakua jedwali (CSV)"),

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriPulse: bei za mazao kwa SMS / crop prices by SMS</title>
+<meta name="description" content="Free monthly crop prices by SMS or email for Kenyan farmers and traders. Bei za mazao kila mwezi kwa SMS, bure.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgriPulse">
+<meta property="og:title" content="AgriPulse: crop prices by SMS, free / bei za mazao kwa SMS, bure">
+<meta property="og:description" content="Maize, beans, sorghum and goat prices at your market. One SMS a month. Know the price before you sell.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2314532d'/%3E%3Cpath d='M3 12l3-4 3 2 4-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--g:#14532d;--bg:#fff;--fg:#000;--mut:#333;--line:#999;--bad:#9b1c1c;--ok:#14532d}
+@media (prefers-color-scheme:dark){:root{--g:#86efac;--bg:#000;--fg:#fff;--mut:#ddd;--line:#666;--bad:#fca5a5;--ok:#86efac}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,footer{max-width:640px;margin:auto;padding:16px}
+h1{color:var(--g);font-size:1.7rem;line-height:1.2;margin:.3em 0}
+h2{font-size:1.3rem;margin:1.6em 0 .4em;border-top:2px solid var(--line);padding-top:.8em}
+.lang{display:flex;gap:8px;justify-content:flex-end}
+button,.btn{min-height:48px;min-width:44px;font:inherit;border-radius:8px;cursor:pointer}
+.lang button{padding:0 14px;border:2px solid var(--g);background:var(--bg);color:var(--fg)}
+.lang button[aria-pressed=true]{background:var(--g);color:var(--bg);font-weight:700}
+form{border:3px solid var(--g);border-radius:12px;padding:16px;margin:16px 0}
+label{display:block;font-weight:700;margin-top:14px}
+input,select{width:100%;min-height:48px;font:inherit;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input:focus,select:focus,button:focus,a:focus{outline:3px solid var(--g);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.chk input{width:28px;min-height:28px;flex:none;margin:6px 0 0}
+.cta{width:100%;margin-top:16px;border:0;background:var(--g);color:var(--bg);font-weight:700;font-size:1.1rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#msg{font-weight:700;min-height:1.5em}.bad{color:var(--bad)}.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:700}th.n{text-align:right}
+ol{padding-left:1.4em}li{margin:.4em 0}
+small,.mut{color:var(--mut)}a{color:var(--g);font-weight:700}
+.links a{display:inline-block;min-height:44px;padding:10px 0;margin-right:16px}
+footer{border-top:2px solid var(--line);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<div class="lang"><button type="button" data-l="sw" aria-pressed="true" lang="sw">Kiswahili</button><button type="button" data-l="en" aria-pressed="false" lang="en">English</button></div>
+
+<h1 data-sw="Jua bei kabla ya kuuza" data-en="Know the price before you sell">Jua bei kabla ya kuuza</h1>
+<p data-sw="Bei za mahindi, maharagwe, mtama na mbuzi kwenye soko lako. SMS moja kwa mwezi. Bure." data-en="Maize, bean, sorghum and goat prices at your market. One SMS a month. Free.">Bei za mahindi, maharagwe, mtama na mbuzi kwenye soko lako. SMS moja kwa mwezi. Bure.</p>
+
+<form id="f" novalidate>
+  <label for="phone" data-sw="Namba ya simu" data-en="Mobile number">Namba ya simu</label>
+  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678">
+  <label for="email" data-sw="Au barua pepe (si lazima)" data-en="Or email (optional)">Au barua pepe (si lazima)</label>
+  <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="jina@mfano.com">
+  <label for="crop" data-sw="Zao" data-en="Crop">Zao</label>
+  <select id="crop">
+    <option value="Maize">Mahindi / Maize</option>
+    <option value="Beans rosecoco">Maharagwe (rosecoco) / Beans</option>
+    <option value="Sorghum">Mtama / Sorghum</option>
+    <option value="Finger millet">Wimbi / Finger millet</option>
+    <option value="Green grams">Ndengu / Green grams</option>
+    <option value="Goats">Mbuzi / Goats</option>
+    <option value="">Yote / All</option>
+  </select>
+  <label for="market" data-sw="Soko lako (si lazima)" data-en="Your market (optional)">Soko lako (si lazima)</label>
+  <select id="market"><option value="">Yote / All</option><option>Bungoma</option><option>Eldoret</option><option>Embu</option><option>Garissa</option><option>Gikomba</option><option>Kakamega</option><option>Kibuye</option><option>Kisumu</option><option>Kitale</option><option>Kongowea</option><option>Machakos</option><option>Meru</option><option>Nairobi</option><option>Nakuru</option><option>Nyeri</option></select>
+  <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+  <label class="chk"><input id="ok" type="checkbox">
+    <span data-sw="Nakubali kupokea bei kwa SMS au barua pepe. Naweza kujiondoa wakati wowote." data-en="I agree to get prices by SMS or email. I can stop any time.">Nakubali kupokea bei kwa SMS au barua pepe. Naweza kujiondoa wakati wowote.</span></label>
+  <button class="cta" data-sw="Nitumie bei" data-en="Send me prices">Nitumie bei</button>
+  <p id="msg" role="status" aria-live="polite"></p>
+</form>
+
+<h2 data-sw="Bei za mwezi huu" data-en="This month's prices">Bei za mwezi huu</h2>
+<!-- PRICES:START -->
+<table><tr><th><span data-sw="Zao" data-en="Crop">Zao</span></th><th class="n"><span data-sw="Bei ya wastani" data-en="Typical price">Bei ya wastani</span></th><th><span data-sw="Hali" data-en="Status">Hali</span></th></tr>
+<tr><td><b data-sw="Mahindi" data-en="Maize">Mahindi</b><br><small data-sw="kwa gunia 90 kg" data-en="per 90 kg bag">kwa gunia 90 kg</small></td><td class="n">KES 4,050</td><td><span data-sw="Kawaida (masoko 28)" data-en="Normal (28 markets)">Kawaida (masoko 28)</span></td></tr>
+<tr><td><b data-sw="Maharagwe (rosecoco)" data-en="Beans (rosecoco)">Maharagwe (rosecoco)</b><br><small data-sw="kwa gunia 90 kg" data-en="per 90 kg bag">kwa gunia 90 kg</small></td><td class="n">KES 11,739</td><td><span data-sw="Kawaida (1 kati ya 15 masoko si kawaida)" data-en="Normal (1 of 15 markets unusual)">Kawaida (1 kati ya 15 masoko si kawaida)</span></td></tr>
+<tr><td><b data-sw="Mtama" data-en="Sorghum">Mtama</b><br><small data-sw="kwa gunia 90 kg" data-en="per 90 kg bag">kwa gunia 90 kg</small></td><td class="n">KES 6,165</td><td><span data-sw="Kawaida (1 kati ya 14 masoko si kawaida)" data-en="Normal (1 of 14 markets unusual)">Kawaida (1 kati ya 14 masoko si kawaida)</span></td></tr>
+<tr><td><b data-sw="Wimbi" data-en="Finger millet">Wimbi</b><br><small data-sw="kwa gunia 90 kg" data-en="per 90 kg bag">kwa gunia 90 kg</small></td><td class="n">KES 11,250</td><td><span data-sw="Kawaida (1 kati ya 7 masoko si kawaida)" data-en="Normal (1 of 7 markets unusual)">Kawaida (1 kati ya 7 masoko si kawaida)</span></td></tr>
+<tr><td><b data-sw="Ndengu" data-en="Green grams">Ndengu</b><br><small data-sw="kwa gunia 90 kg" data-en="per 90 kg bag">kwa gunia 90 kg</small></td><td class="n">KES 13,095</td><td><span data-sw="Kawaida (masoko 4)" data-en="Normal (4 markets)">Kawaida (masoko 4)</span></td></tr>
+<tr><td><b data-sw="Mbuzi" data-en="Goats">Mbuzi</b><br><small data-sw="kwa kichwa" data-en="per head">kwa kichwa</small></td><td class="n">KES 6,436</td><td><span data-sw="Kawaida (3 kati ya 22 masoko si kawaida)" data-en="Normal (3 of 22 markets unusual)">Kawaida (3 kati ya 22 masoko si kawaida)</span></td></tr></table>
+<p class="mut"><small data-sw="Bei za jumla (mbuzi: rejareja), wastani wa masoko ya Kenya, hadi 10/2026. Sasisho: kila tarehe 5." data-en="Wholesale prices (goats: retail), median across Kenyan markets, to Oct 2026. Updated on the 5th of each month.">Bei za jumla (mbuzi: rejareja), wastani wa masoko ya Kenya, hadi 10/2026. Sasisho: kila tarehe 5.</small></p>
+<!-- PRICES:END -->
+
+<h2 data-sw="Inavyofanya kazi" data-en="How it works">Inavyofanya kazi</h2>
+<ol>
+  <li data-sw="Jiandikishe hapo juu: namba ya simu, zao na soko." data-en="Sign up above: your number, crop and market.">Jiandikishe hapo juu: namba ya simu, zao na soko.</li>
+  <li data-sw="Kila tarehe 5 tunakusanya bei mpya za masoko ya Kenya." data-en="On the 5th of each month we collect new prices from Kenyan markets.">Kila tarehe 5 tunakusanya bei mpya za masoko ya Kenya.</li>
+  <li data-sw="Unapata SMS moja: bei ya zao lako na kama iko juu, chini au kawaida." data-en="You get one SMS: your crop's price and whether it is high, low or normal.">Unapata SMS moja: bei ya zao lako na kama iko juu, chini au kawaida.</li>
+</ol>
+
+<h2 data-sw="Kwa washirika na vyama vya ushirika" data-en="For partners and co-ops">Kwa washirika na vyama vya ushirika</h2>
+<p data-sw="Maafisa ugani, vyama vya ushirika na kaunti: dashibodi kamili ina ramani, utabiri wa miezi ijayo na bei za masoko 100+. Ni nzito zaidi, inahitaji intaneti nzuri." data-en="Extension officers, co-ops and counties: the full dashboard has maps, forecasts for the coming months and prices for 100+ markets. It is heavier and needs a good connection.">Maafisa ugani, vyama vya ushirika na kaunti: dashibodi kamili ina ramani, utabiri wa miezi ijayo na bei za masoko 100+. Ni nzito zaidi, inahitaji intaneti nzuri.</p>
+<p class="links"><a href="https://bei-smart.streamlit.app" data-sw="Fungua dashibodi kamili" data-en="Open the full dashboard">Fungua dashibodi kamili</a></p>
+<p><span data-sw="Vyanzo vya data:" data-en="Data sources:">Vyanzo vya data:</span> KAMIS (Wizara ya Kilimo / Ministry of Agriculture), WFP, FEWS NET, FAO FPMA.</p>
+<p data-sw="Usahihi: bei ni za soko halisi, si makadirio. &quot;Juu&quot; au &quot;chini&quot; inamaanisha bei iko nje ya kiwango cha kawaida cha soko hilo kwa miaka iliyopita. Bei ya soko lako siku ya kuuza inaweza kutofautiana." data-en="Accuracy: prices are reported market prices, not estimates. &quot;High&quot; or &quot;low&quot; means the price is outside that market's normal range from past years. The price at your market on the day you sell can differ.">Usahihi: bei ni za soko halisi, si makadirio. "Juu" au "chini" inamaanisha bei iko nje ya kiwango cha kawaida cha soko hilo kwa miaka iliyopita. Bei ya soko lako siku ya kuuza inaweza kutofautiana.</p>
+</main>
+
+<footer>
+<h2 data-sw="Faragha" data-en="Privacy">Faragha</h2>
+<p data-sw="Tunatumia namba au barua pepe yako kukutumia bei tu. Hatuiuzi wala kuishiriki. Hakuna mtu mwingine anayeweza kuiona." data-en="We use your number or email only to send you prices. We never sell or share it. No one else can see it.">Tunatumia namba au barua pepe yako kukutumia bei tu. Hatuiuzi wala kuishiriki. Hakuna mtu mwingine anayeweza kuiona.</p>
+<p><a href="https://bei-smart.streamlit.app/Alerts" data-sw="Kuacha ujumbe: jiondoe kwenye ukurasa wa Tahadhari." data-en="To stop messages: unsubscribe on the Alerts page.">Kuacha ujumbe: jiondoe kwenye ukurasa wa Tahadhari.</a></p>
+<p class="mut"><small>AgriPulse · <a href="https://bei-smart.streamlit.app">bei-smart.streamlit.app</a></small></p>
+</footer>
+
+<script>
+var API="https://prphmchdrrqthqpzbnue.supabase.co/rest/v1/rpc/",KEY="sb_publishable_MOEod6XpGd2dF4tGZQc7ww_5OFcdtot",lang="sw",t0=Date.now();
+var T={sw:{phone:"Weka namba ya Kenya (mfano 0712 345 678) au barua pepe sahihi.",agree:"Tafadhali weka alama kwenye kisanduku cha kukubali.",wait:"Subiri sekunde chache, kisha jaribu tena.",
+ ok:"Umejiunga! Utapata bei na taarifa ya mwezi ujao.",fail:"Haikufanikiwa. Jaribu tena baadaye.",net:"Hakuna mtandao. Jaribu tena.",send:"Inatuma..."},
+ en:{phone:"Enter a Kenyan number (e.g. 0712 345 678) or a valid email.",agree:"Please tick the box to agree.",wait:"Wait a few seconds, then try again.",
+ ok:"Subscribed! You'll get prices with the next monthly update.",fail:"Did not go through. Please try again later.",net:"No connection. Please try again.",send:"Sending..."}};
+function $(i){return document.getElementById(i)}
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll("[data-sw]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)});
+ document.querySelectorAll("[data-l]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")==l)});}
+document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){setLang(b.getAttribute("data-l"))}});
+if(/^en/i.test(navigator.language||""))setLang("en");
+// mirrors normalise_phone / valid_email in app/src/subscribe.py
+function phone(raw){var m=(raw||"").replace(/[\s\-()]/g,"").match(/^(?:\+?254|0)?([17]\d{8})$/);return m?"+254"+m[1]:null}
+function email(raw){var e=(raw||"").trim().toLowerCase();return e.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?e:null}
+function say(el,k,good){el.textContent=T[lang][k];el.className=good?"ok":"bad"}
+function rpc(fn,body,el,okKey){say(el,"send",true);
+ return fetch(API+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(function(r){say(el,r.ok?okKey:"fail",r.ok)},function(){say(el,"net",false)});}
+$("f").onsubmit=function(e){e.preventDefault();var msg=$("msg");
+ if($("website").value)return say(msg,"ok",true);           // honeypot: bots fill it, people never see it
+ if(Date.now()-t0<3000)return say(msg,"wait",false);         // humans take longer than 3 s to fill a form
+ var p=phone($("phone").value),m=email($("email").value);
+ if((!p&&$("phone").value.trim())||($("email").value.trim()&&!m)||(!p&&!m))return say(msg,"phone",false);
+ if(!$("ok").checked)return say(msg,"agree",false);
+ var c=$("crop").value,k=$("market").value;
+ rpc("subscribe_sms",{p_phone:p,p_email:m,p_commodities:c?[c]:[],p_markets:k?[k]:[],p_lang:lang},msg,"ok");};
+</script>
+</body>
+</html>

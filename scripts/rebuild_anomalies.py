@@ -8,7 +8,9 @@ Rule per (commodity, market, pricetype):
   - need n >= 24 monthly obs and staleness <= 12 months
   - divide out the series' usual calendar-month pattern (seasonal_factors), the
     idea behind WFP's ALPS indicator: a normal lean-season rise is not a spike
-  - build IQR band from the 36 months before the latest (at least +/-10% of median): lower = max(Q1 - 1.5*IQR, 0), upper = Q3 + 1.5*IQR
+  - build IQR band from the 36 months before the latest (at least +/-10% of median):
+    lower = exp(logQ1 - 1.5*logIQR) on log prices, so it never clips to 0 on noisy series;
+    upper = Q3 + 1.5*IQR on plain prices, keeping spike sensitivity
   - skip flat / zero-variance series
   - status: SPIKE if latest > upper, CRASH if < lower, else NORMAL
 
@@ -17,6 +19,7 @@ Column contract matches what app/pages/2_Alerts.py (list and map) expects.
 from __future__ import annotations
 import pathlib
 import shutil
+import numpy as np
 import pandas as pd
 
 from rebuild_forecasts import SETTLEMENT_RE
@@ -70,20 +73,22 @@ def build(df: pd.DataFrame, seasonal: bool = True) -> pd.DataFrame:
         hist = adj.iloc[:-1].tail(BAND_MONTHS)
         q1, q3 = hist.quantile(0.25), hist.quantile(0.75)
         iqr = q3 - q1
+        logh = np.log(hist)  # prices > 0; log lower bound stays > 0 on noisy series
+        lq1, lq3 = logh.quantile(0.25), logh.quantile(0.75)
         if iqr <= 0 or hist.std() == 0:
             continue
 
         # Flat KAMIS series give a band a few shillings wide, so a 5% wobble
         # reads as a CRASH. Every band spans at least +/-10% of the median.
         med = hist.median()
-        lower = max(min(q1 - 1.5 * iqr, med * (1 - MIN_BAND)), 0.0) * scale
+        lower = min(np.exp(lq1 - 1.5 * (lq3 - lq1)), med * (1 - MIN_BAND)) * scale
         upper = max(q3 + 1.5 * iqr, med * (1 + MIN_BAND)) * scale
         latest = g.iloc[-1]
         price = float(latest["price_per_kg"])
 
         if price > upper:
             status, dev = "SPIKE", round((price - upper) / upper * 100, 1)
-        elif price < lower and lower > 0:
+        elif price < lower:
             status, dev = "CRASH", round((lower - price) / lower * 100, 1)
         else:
             status, dev = "NORMAL", 0.0
@@ -111,6 +116,11 @@ def demo() -> None:
     jump = g.iloc[:-1].copy()
     jump.loc[jump.index[-1], "price_per_kg"] = 100.0  # November, normally ~52
     assert build(jump)["status"].iloc[0] == "SPIKE"
+    noisy = g.assign(price_per_kg=[[20.0, 60.0, 150.0, 300.0, 40.0][i % 5] for i in range(len(g))])
+    assert build(noisy)["normal_low"].iloc[0] > 0  # linear Q1 - 1.5*IQR < 0 here
+    h = noisy["price_per_kg"].iloc[:-1].tail(BAND_MONTHS)  # upper keeps the linear rule
+    q1, q3 = h.quantile(0.25), h.quantile(0.75)
+    assert build(noisy, seasonal=False)["normal_high"].iloc[0] == round(max(q3 + 1.5 * (q3 - q1), h.median() * (1 + MIN_BAND)), 2)
     print("demo ok")
 
 

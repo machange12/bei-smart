@@ -1,0 +1,29 @@
+name: Checks
+
+on: [push, pull_request]
+
+jobs:
+  self-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install pandas requests streamlit   # streamlit: subscribe.py imports it
+
+      # offline assert-based demos; scrape_kamis --demo hits the network, RAG tests need models
+      - run: |
+          python scripts/send_alerts.py --demo
+          python scripts/fetch_diesel.py --demo
+          python app/src/subscribe.py
+          python scripts/rebuild_anomalies.py --demo
+          python scripts/build_weekly.py --demo
+          python scripts/ingest_fpma.py --demo
+          python scripts/update_readme_stats.py --demo
+          python scripts/build_chained_all.py --demo
+          cd app && python -m src.sell

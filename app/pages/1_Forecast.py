@@ -26,6 +26,7 @@ from src.ui import (  # noqa: E402
     forecast_chart,
     inject_css,
     model_provenance_caption,
+    month_year,
     sidebar_brand,
     sidebar_footer,
     t,
@@ -117,12 +118,12 @@ horizon = pick_cols[3].radio(t("Months ahead", "Miezi ijayo"), horizons, horizon
 
 # Mirror the selection into the URL so the address bar is a shareable link.
 link_params = {"commodity": commodity, "market": market, "pricetype": pricetype, "horizon": horizon}
-st.query_params.from_dict({k: str(v) for k, v in link_params.items()})
+st.query_params.from_dict({**{k: str(v) for k, v in link_params.items()}, "lang": st.session_state.lang})
 
 subset = scoped[scoped["horizon_months"] == horizon].sort_values("forecast_date")
 
 if subset.empty:
-    st.warning("No forecast available for this combination.")
+    st.warning(t("No forecast available for this combination.", "Hakuna utabiri kwa chaguo hili."))
     st.stop()
 
 # Confidence: prefer routing.json, fall back to the CSV's own columns --
@@ -145,20 +146,18 @@ hist_subset = historical[
 ].sort_values("date")
 
 last_observed = hist_subset["date"].max()
-last_observed_str = last_observed.strftime("%B %Y") if pd.notna(last_observed) else None
-
-st.plotly_chart(forecast_chart(hist_subset, subset), width="stretch")
+last_observed_str = month_year(last_observed) if pd.notna(last_observed) else None
 
 metric_cols = st.columns(3)
 forecast_at_horizon = subset.iloc[-1]
 current_price = hist_subset["price_per_kg"].iloc[-1] if not hist_subset.empty else None
 delta = None
 if current_price is not None:
-    delta = f"{forecast_at_horizon['forecast_price_kes'] - current_price:+.2f} KES"
+    delta = f"{forecast_at_horizon['forecast_price_kes'] - current_price:+,.0f} KES"
 
 metric_cols[0].metric(
     t(f"Forecast in {horizon} months", f"Utabiri baada ya miezi {horizon}"),
-    f"KES {forecast_at_horizon['forecast_price_kes']:.2f}/{unit_label(commodity)}",
+    f"KES {forecast_at_horizon['forecast_price_kes']:,.0f}/{unit_label(commodity)}",
     delta=delta,
 )
 with metric_cols[1]:
@@ -175,17 +174,25 @@ metric_cols[2].metric(
 
 model_provenance_caption(strategy, test_mape, last_observed_str)
 
+# Numbers first; the chart (and the Plotly bundle it pulls into the browser) only on request.
+if st.toggle(t("Show price chart", "Onyesha chati ya bei"), key="fc_chart"):
+    st.plotly_chart(forecast_chart(hist_subset, subset), width="stretch")
+
 # Newest weekly reading, when KAMIS has one from the latest month onwards.
 weekly = load_weekly()
 weekly = weekly[(weekly["commodity"] == commodity) & (weekly["market"] == market)
                 & (weekly["pricetype"] == pricetype)].sort_values("week")
 if not weekly.empty and current_price and weekly["week"].iloc[-1] >= last_observed:
     wk = weekly.iloc[-1]
-    st.caption(
-        f"🗓️ Latest week (from {wk['week']:%d %b %Y}): KES {wk['price']:.0f}/{unit_label(commodity)}, "
-        f"{(wk['price'] / current_price - 1) * 100:+.0f}% against the {last_observed_str} monthly price · "
-        f"KAMIS daily reports, {int(wk['days'])} day{'s' if wk['days'] != 1 else ''}"
-    )
+    change = (wk["price"] / current_price - 1) * 100
+    st.caption(t(
+        f"🗓️ Latest week (from {wk['week']:%d %b %Y}): KES {wk['price']:,.0f}/{unit_label(commodity)}, "
+        f"{change:+.0f}% against the {last_observed_str} monthly price · "
+        f"KAMIS daily reports, {int(wk['days'])} day{'s' if wk['days'] != 1 else ''}",
+        f"🗓️ Wiki ya karibuni (kuanzia {wk['week']:%d/%m/%Y}): KES {wk['price']:,.0f}/{unit_label(commodity)}, "
+        f"{change:+.0f}% ukilinganisha na bei ya mwezi {last_observed_str} · "
+        f"ripoti za kila siku za KAMIS, siku {int(wk['days'])}",
+    ))
 
 export = pd.concat(
     [
@@ -200,7 +207,7 @@ export = pd.concat(
 slug = re.sub(r"[^a-z0-9]+", "_", f"{commodity} {market} {pricetype} {horizon}m".lower()).strip("_")
 dl_col, link_col = st.columns(2)
 dl_col.download_button(
-    "⬇️ Download this forecast (CSV)",
+    t("⬇️ Download this forecast (CSV)", "⬇️ Pakua utabiri huu (CSV)"),
     export.to_csv(index=False),
     file_name=f"agripulse_forecast_{slug}.csv",
     mime="text/csv",
@@ -208,7 +215,7 @@ dl_col.download_button(
 with link_col:
     query = "?" + urlencode(st.query_params.to_dict())
     base = (st.context.url or "").split("?")[0]
-    st.caption("🔗 Copy link to this forecast")
+    st.caption(t("🔗 Copy link to this forecast", "🔗 Nakili kiungo cha utabiri huu"))
     st.code(base + query, language=None, wrap_lines=True)
 
 sidebar_footer()
